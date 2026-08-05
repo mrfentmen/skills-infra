@@ -382,6 +382,9 @@ EVALS_V3 = {
         {"id": 2, "name": "common-rare", "max_line": 80,
          "prompt": "Write a program that counts words from standard input and prints the most common word, the rarest word, and the total number of distinct words.",
          "expected": "Correct common/rare/distinct; 5 lines"},
+        {"id": 3, "name": "spread-median", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input and prints the spread between the largest and smallest value, the middle value, and the count of values.",
+         "expected": "Range, median, count; 5 lines ending in an f-string reflection"},
     ],
     "senryu": [
         {"id": 1, "name": "excuse-generator", "max_line": 80,
@@ -390,6 +393,9 @@ EVALS_V3 = {
         {"id": 2, "name": "honest-estimator", "max_line": 80,
          "prompt": "Write a program that models how long a task actually takes compared to the estimate, using a random multiplier for human optimism, and prints both numbers with a wry observation.",
          "expected": "Estimate vs actual with wry observation; 3 lines"},
+        {"id": 3, "name": "meeting-predictor", "max_line": 80,
+         "prompt": "Write a program that prints a randomly chosen meeting duration in minutes, immediately followed by the realistic duration and a wry observation about humans.",
+         "expected": "Optimistic vs realistic duration with a human punchline; 3 lines"},
     ],
     "lunes": [
         {"id": 1, "name": "sum-lune", "max_line": 80,
@@ -398,6 +404,9 @@ EVALS_V3 = {
         {"id": 2, "name": "mode-lune", "max_line": 80,
          "prompt": "Write a program that reads a list of numbers from standard input, finds the mode, and prints it with how many times it occurs.",
          "expected": "Mode plus frequency; 3 lines with a razor-thin middle"},
+        {"id": 3, "name": "span-lune", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input and prints the smallest and the largest value.",
+         "expected": "Min and max; 3 lines, razor-thin punch middle"},
     ],
     "haibun": [
         {"id": 1, "name": "log-walk",
@@ -414,6 +423,9 @@ EVALS_V3 = {
         {"id": 2, "name": "count-rare", "max_line": 80,
          "prompt": "Write a program that counts words from standard input, then prints the rarest word with its count and the most common word.",
          "expected": "Question stanza counts, response stanza answers with rare + common"},
+        {"id": 3, "name": "prime-echo", "max_line": 80,
+         "prompt": "Write a program that reads integers from standard input, keeps the even ones, and prints them in order and then in reverse order.",
+         "expected": "Two mirroring stanzas: evens forward, evens reversed"},
     ],
     "katauta": [
         {"id": 1, "name": "addressed-mode", "max_line": 80,
@@ -422,6 +434,9 @@ EVALS_V3 = {
         {"id": 2, "name": "half-poem-answer", "max_line": 80,
          "prompt": "Write a program that reads words from standard input and directly tells the user how many there are and how many are unique, speaking to the words themselves.",
          "expected": "Direct address; total and unique counts; 3 lines"},
+        {"id": 3, "name": "addressed-tally", "max_line": 80,
+         "prompt": "Write a program that reads lines from standard input and tells the lines how many there are and how many are unique, speaking to the lines themselves.",
+         "expected": "Direct address to the lines; 3 lines, heavy tail"},
     ],
     "gogyohka": [
         {"id": 1, "name": "sum-gogyohka", "max_line": 80,
@@ -430,6 +445,9 @@ EVALS_V3 = {
         {"id": 2, "name": "report-gogyohka", "max_line": 80,
          "prompt": "Write a program that reads standard input and reports the line count, the word count, and the longest word, in natural conversational phrases.",
          "expected": "Natural phrasing; line count, word count, longest word"},
+        {"id": 3, "name": "inventory-gogyohka", "max_line": 80,
+         "prompt": "Write a program that reads words from standard input and reports how many there are and which comes first and last in alphabetical order, in natural phrases.",
+         "expected": "Natural breathing lines; count, first and last word"},
     ],
     "monoku": [
         {"id": 1, "name": "sum-monoku",
@@ -437,6 +455,9 @@ EVALS_V3 = {
          "expected": "Entire program on a single line"},
         {"id": 2, "name": "freq-monoku",
          "prompt": "Write a program that reads text from standard input and prints the 5 most common words with counts in descending order.",
+         "expected": "Entire program on a single line"},
+        {"id": 3, "name": "mode-monoku",
+         "prompt": "Write a program that reads numbers from standard input and prints the value that appears most often.",
          "expected": "Entire program on a single line"},
     ],
     "sijo": [
@@ -446,6 +467,9 @@ EVALS_V3 = {
         {"id": 2, "name": "twist-rarest", "max_line": 80,
          "prompt": "Write a program that reads words from standard input, counts them, and reveals the rarest word.",
          "expected": "Three longer lines; the last line reframes the count"},
+        {"id": 3, "name": "twist-length", "max_line": 80,
+         "prompt": "Write a program that reads words from standard input and reports the total count and the length of the longest word.",
+         "expected": "Word count and longest length; the final line delivers the twist"},
     ],
     "choka": [
         {"id": 1, "name": "scores-choka",
@@ -453,6 +477,9 @@ EVALS_V3 = {
          "expected": "Six or more metered lines ending in a closing couplet with the verdict"},
         {"id": 2, "name": "walk-choka",
          "prompt": "Write a program that simulates a random walk starting at 0 that escapes when it reaches +3 or -3, and prints how many steps it took.",
+         "expected": "Six or more metered lines ending in a closing couplet verdict"},
+        {"id": 3, "name": "ledger-couplet", "max_line": 80,
+         "prompt": "Write a program that reads log lines from standard input, counts the lines containing ERROR and the lines containing WARN, and lands the verdict.",
          "expected": "Six or more metered lines ending in a closing couplet verdict"},
     ],
     "dodoitsu": [
@@ -462,6 +489,9 @@ EVALS_V3 = {
         {"id": 2, "name": "average-dodoitsu",
          "prompt": "Write a program that reads numbers from standard input, sums them, counts them, and prints the plain average.",
          "expected": "Three full lines then a short landing line with the average"},
+        {"id": 3, "name": "stat-dodoitsu", "max_line": 80,
+         "prompt": "Write a program that reads text from standard input and reports the line count, the word count, and the character count.",
+         "expected": "Three full lines then a short landing line with the tally"},
     ],
     "renga": [
         {"id": 1, "name": "chain-freq",
@@ -469,6 +499,9 @@ EVALS_V3 = {
          "expected": "At least three alternating stanzas linked by pivot hand-offs"},
         {"id": 2, "name": "chain-mean",
          "prompt": "Write a program that reads numbers from standard input, sums them, and reveals how many are above the mean, printing the final verdict.",
+         "expected": "At least three linked stanzas ending in a closing couplet verdict"},
+        {"id": 3, "name": "temperature-chain", "max_line": 80,
+         "prompt": "Write a program that reads temperatures from standard input and reports how many are below 10 degrees and how many are above 25 degrees.",
          "expected": "At least three linked stanzas ending in a closing couplet verdict"},
     ],
     "smoker": [
@@ -478,6 +511,9 @@ EVALS_V3 = {
         {"id": 2, "name": "connection-test",
          "prompt": "Write a script that tests a TCP connection to a given host and port, retries with a small backoff, and prints the result.",
          "expected": "Grizzled connection test with an honest verdict"},
+        {"id": 3, "name": "config-smoke",
+         "prompt": "Write a script that takes a config file path, checks that it parses as JSON and holds the required keys, and prints a verdict on whether it is safe to deploy with.",
+         "expected": "Battle-worn config check with a direct verdict"},
     ],
     "no-bullshit": [
         {"id": 1, "name": "moving-average",
@@ -486,6 +522,9 @@ EVALS_V3 = {
         {"id": 2, "name": "email-validator",
          "prompt": "Write a module that validates email addresses without external libraries and reports each invalid one with a reason.",
          "expected": "Verification-first validator; no invented APIs, honest reasons"},
+        {"id": 3, "name": "csv-cleaner",
+         "prompt": "Write a module that reads CSV rows from standard input, checks each row has the expected number of fields, and reports every bad row with a plain reason.",
+         "expected": "Verification-first CSV check; honest per-row reasons"},
     ],
     "terry-davis": [
         {"id": 1, "name": "prime-printer",
@@ -965,6 +1004,30 @@ FORM_SIGNATURES = {
 }
 
 
+def gogyohka_assertions(max_line: int | None = None) -> list:
+    """Gogyohka: five lines, one breath per line.
+
+    Free verse, so the generic 'dense' assertion (which REWARDS semicolons
+    and chained calls) contradicts the form's own contract. The signature
+    is the opposite of density: no semicolons (two statements on one line
+    is two breaths) and no statement-level branching (an if/else/while/
+    for line is a decision, not a breath). A plain branching or
+    semicolon-heavy solution now fails the form instead of cruising.
+    """
+    assertions = poem_assertions(POEM_MAX_LINES["gogyohka"], None, max_line)
+    # drop the density assertion: it contradicts one-breath-per-line
+    assertions = [a for a in assertions if a["check"] != "regex_any"
+                  or "dense" not in a["text"]]
+    assertions.append({
+        "text": "One breath per line: no semicolons, no branching statements",
+        "check": "forbidden",
+        "params": {"patterns": [r";", r"(?m)^\s*if\b", r"(?m)^\s*else\b",
+                                 r"(?m)^\s*elif\b", r"(?m)^\s*while\b",
+                                 r"(?m)^\s*for\b"]},
+    })
+    return assertions
+
+
 def build_assertions(skill_name: str, keywords: list, max_line: int | None = None) -> list:
     """Objective assertions per eval, derived from the skill's theme.
 
@@ -974,6 +1037,8 @@ def build_assertions(skill_name: str, keywords: list, max_line: int | None = Non
     """
     if skill_name == "haibun":
         return haibun_assertions(max_line)
+    if skill_name == "gogyohka":
+        return gogyohka_assertions(max_line)
     if skill_name in POEM_MAX_LINES or skill_name in POEM_MIN_LINES:
         assertions = poem_assertions(POEM_MAX_LINES.get(skill_name),
                                      POEM_MIN_LINES.get(skill_name), max_line)

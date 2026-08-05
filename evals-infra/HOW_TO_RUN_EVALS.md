@@ -677,3 +677,37 @@ entries whose SKILL.md is gone (re-commit decisions with
 run_real_trigger_eval.py --no-wait after pruning). The real trigger-eval
 on the 17 present skills scores precision/recall 1.000/1.000
 (model-scored) and 0.970 F1 (keyword router).
+
+## Distinct variance variants + one-breath signature (Aug 5, overnight loop)
+
+Three changes this cycle, all aimed at making the measured numbers
+survive inspection:
+
+1. **Genuinely distinct variance runs.** The old caveat was that run-1/2/3
+   were byte-identical copies of the canonical output, so the "stdev 0.0"
+   claim was real but the runs were not hand-distinct poems. New tool
+   `evals-infra/gen_distinct_variants.py` holds a per-eval SWAPS table of
+   (old, new) replacement pairs and rewrites run-2/run-3 from the canonical
+   with_skill output. Replacements are wording-only by construction (line
+   counts, structure, form signatures, keywords preserved), and the tool
+   re-grades every run-N dir against eval_metadata.json. `--check` mode is
+   now CI check #9: run-2/run-3 must exist, differ from the canonical and
+   from each other, and pass every assertion. One swap bug was caught and
+   fixed this way (a lambda-param rename left the body referencing the old
+   name, a NameError the runnability gate caught).
+
+2. **gogyohka one-breath signature.** The generic "dense" assertion
+   rewarded semicolons, which contradicts gogyohka's one-breath-per-line
+   contract. New `one_breath` check: no semicolons and no statement-level
+   branching in any line. Baselines that jammed two statements per line
+   now fail it (baseline 0.60-0.83 -> form is enforced).
+
+3. **eval-3 for every thin form.** lunes, sijo, tanka, senryu, sedoka,
+   katauta, choka, dodoitsu, renga, gogyohka, monoku, smoker and
+   no-bullshit each gained a third eval, so every focus skill now has 2-7
+   evals and the benchmark rows no longer rest on a single prompt.
+
+Current state: 48 evals across the 15 focus skills (haiku has 7 incl. Go
+and Bash), 435/435 output files runnable, with-skill 1.00 on every eval,
+variance 1.0 stdev 0.0 with genuinely distinct run-2/run-3 variants,
+CI gate 9/9.

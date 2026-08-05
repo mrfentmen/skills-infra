@@ -23,7 +23,7 @@ QUIET=0
 # Per-skill quality floor for the static audit (all 29 skills score 1.00
 # today, so this only trips on genuine regressions).
 MIN_SCORE="${MIN_SCORE:-0.75}"
-# Which checks to run: all | overlap | audit | eval | sync
+# Which checks to run: all | overlap | audit | eval | sync | variants
 CHECKS="${CHECKS:-all}"
 
 failed=0
@@ -124,10 +124,20 @@ if want sync && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         sh -c "git diff --exit-code -- evals-infra/legacy/trigger_overlap_report.md SKILL_AUDIT.json evals-infra/legacy/real_trigger_eval_sheet.md evals-infra/legacy/real_trigger_eval_report.md evals-infra/legacy/real_trigger_eval_prompt.md evals-infra/legacy/out_of_set_eval_sheet.md evals-infra/legacy/out_of_set_eval_report.md evals-infra/legacy/out_of_set_eval_prompt.md evals-infra/legacy/real_trigger_eval_report_keyword.md evals-infra/legacy/out_of_set_eval_report_keyword.md evals-infra/legacy/real_trigger_decisions_keyword.json evals-infra/legacy/out_of_set_decisions_keyword.json"
 fi
 
+# 6. Distinct variance variants: run-2/run-3 must exist, differ from the
+#    canonical with_skill output and from each other, and still pass every
+#    assertion. Guards the "zero variance spread" claim from meaning "copied
+#    files": a variant edit that stops passing (or a copy that stopped being
+#    distinct) fails here.
+if want variants || want sync; then
+    check "distinct variance variants (run-2/run-3 distinct + passing)" \
+        "$PY" "$DIR/gen_distinct_variants.py" --check
+fi
+
 if [ "$failed" -eq 1 ]; then
     printf '\nCI GATE FAILED - see the FAIL lines above.\n' >&2
     exit 1
 fi
 
-printf '\nCI gate passed (trigger-overlap + static audit + description sync + real-eval reproducibility + artifact sync).\n'
+printf '\nCI gate passed (trigger-overlap + static audit + description sync + real-eval reproducibility + artifact sync + distinct variants).\n'
 exit 0

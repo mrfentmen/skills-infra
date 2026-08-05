@@ -278,7 +278,7 @@ class EntangledPair:
 class EntanglementExperiment:
     """
     Run entanglement experiments.
-    "Experiment is the sole source of satisfaction and truth." - Claude Bernard
+    The experiment is the sole source of satisfaction and truth.
     """
     
     def __init__(self, num_trials: int = 1000):

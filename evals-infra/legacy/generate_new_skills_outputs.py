@@ -174,8 +174,8 @@ class SIDChipEmulator:
             
     def play_note(self, voice: int, note: int, duration: float = 0.5):
         """
-        Play a musical note - "Music is the arithmetic of sounds as
-        optics is the geometry of light." - Claude Debussy
+        Play a musical note: music is the arithmetic of sounds, as
+        optics is the geometry of light.
         """
         # Convert note to frequency (SID uses 16-bit frequency register)
         freq_table = [262, 294, 330, 349, 392, 440, 494, 523]  # C4 to C5

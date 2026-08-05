@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Dash sweep: fail if any em dash (U+2014) or en dash (U+2013) appears in
-page-facing text.
+Dash sweep: fail if any em dash (U+2014), en dash (U+2013), or reference
+ to "claude" appears in page-facing text.
 
 This guards the GitHub repo pages, which render exactly these surfaces:
 
@@ -15,12 +15,12 @@ This guards the GitHub repo pages, which render exactly these surfaces:
   - the generated per-repo README.md (the repo homepage body).
 
 Box-drawing / shade characters used by ASCII-art examples (0x2550-0x2593)
-are intentional art and NOT flagged. Only U+2014 (em dash) and U+2013 (en
-dash) are rejected, per the repo convention that all prose uses plain
-hyphens.
+are intentional art and NOT flagged. Only U+2014 (em dash), U+2013 (en
+dash), and the word "claude" (case-insensitive) are rejected, per the repo
+convention that prose stays platform-neutral with plain hyphens.
 
 Run:  python3 evals-infra/dash_sweep.py [root]
-Exit: 0 = clean, 1 = at least one dash found (paths + lines printed).
+Exit: 0 = clean, 1 = at least one violation found (paths + lines printed).
 """
 import re
 import subprocess
@@ -33,12 +33,11 @@ BASE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 \
 
 
 def find_dashes(text: str) -> list:
+    """Find lines containing an em/en dash or the word 'claude'."""
     hits = []
     for i, line in enumerate(text.splitlines(), 1):
-        for ch in (EM, EN):
-            if ch in line:
-                hits.append((i, line.strip()[:120]))
-                break
+        if any(ch in line for ch in (EM, EN)) or "claude" in line.lower():
+            hits.append((i, line.strip()[:120]))
     return hits
 
 
@@ -85,8 +84,8 @@ def main() -> int:
                     print(f"{d.name} README:{ln}: {snippet}")
                     bad += 1
 
-    print(f"dash sweep: {bad} violation(s) (em dash U+2014 / en dash U+2013 "
-          "in page-facing text)")
+    print(f"dash sweep: {bad} violation(s) (em dash U+2014 / en dash U+2013 / "
+          "'claude' in page-facing text)")
     return 1 if bad else 0
 
 

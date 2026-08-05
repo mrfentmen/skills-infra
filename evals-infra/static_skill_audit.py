@@ -131,10 +131,20 @@ def audit_skill(skill: str, path: Path | None = None) -> dict:
                                            or (BASE / skill / "scripts").exists())
     # 9. no_mock_code: the skill must explicitly forbid mock / fake / pseudo
     # output. The canonical phrasing lives in the Minimum Requirements
-    # section of every SKILL.md; any variant containing these terms counts.
+    # section of every SKILL.md. Scoped to that section so an incidental
+    # phrase elsewhere (e.g. "no pseudo-random" in a generative-art skill,
+    # "mock" as a testing keyword) cannot satisfy it by accident.
+    req_sec = ""
+    m_sec = re.search(r"## Minimum Requirements[^\n]*\n(.*?)(?=^## |\Z)",
+                      text, re.DOTALL | re.MULTILINE)
+    if m_sec:
+        req_sec = m_sec.group(1).lower()
+    # The rule bans MOCK CODE, so the terms must attach to 'code' (or use
+    # the canonical phrasing); "no pseudo-random numbers" or "no fake data"
+    # must NOT satisfy it.
     result["checks"]["no_mock_code"] = bool(re.search(
-        r"no mock|no fake|no pseudo|mock, fake, or pseudo|never present fake|not (a|an) mock",
-        lower))
+        r"mock, fake, or pseudo|no mock code|no fake code|no pseudo code|never present fake",
+        req_sec))
     return result
 
 

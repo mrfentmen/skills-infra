@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "title": "Out-of-set cross-skill routing eval",
+    "description": "50 prompts the in-set trigger eval (trigger_eval_queries.json, 240 queries) was NEVER tuned on. Each prompt is a fresh intent expressed without (where avoidable) the literal trigger phrases, so routing must come from reading the descriptions, not keyword matching. Type legend: paraphrase = intent reworded away from trigger vocabulary; boundary = sits between two sibling skills; trap = vocabulary lures toward the wrong skill; none = no skill should fire.",
+    "count": 50,
+    "skills_per_prompt": "exactly 1 target skill, or 'none'"
+  },
+  "prompts": [
+    {
+      "id": "p01",
+      "prompt": "Compose a program that grows flowers procedurally, each petal seeded by randomness, the whole field painting itself onto the display",
+      "target": "artistic-creative",
+      "type": "paraphrase",
+      "note": "procedural art intent, trigger words avoided"
+    },
+    {
+      "id": "p02",
+      "prompt": "Make an artwork where color fields slowly morph under the pull of a strange attractor",
+      "target": "artistic-creative",
+      "type": "trap",
+      "note": "'strange attractor' is psych vocabulary; art framing should win (psych's NOT-for routes abstract art without psychedelic frame to artistic)"
+    },
+    {
+      "id": "p03",
+      "prompt": "Simulate a colony where simple agents drop a scent trail and follow the strongest one",
+      "target": "biomimicry",
+      "type": "paraphrase",
+      "note": "ant-colony intent, keyword avoided"
+    },
+    {
+      "id": "p04",
+      "prompt": "Evolve a population of candidate solutions where the strong breed and offspring mutate each generation",
+      "target": "biomimicry",
+      "type": "boundary",
+      "note": "vs psych: psych's NOT-for routes genetic/evolutionary to biomimicry"
+    },
+    {
+      "id": "p05",
+      "prompt": "A game mechanic where a character's grip on reality slowly shatters as the level's geometry becomes impossible",
+      "target": "cosmic-horror",
+      "type": "paraphrase",
+      "note": "non-euclidean/sanity intent, keywords avoided"
+    },
+    {
+      "id": "p06",
+      "prompt": "Write code suffused with reverence for an ancient, cosmic power that predates all understanding",
+      "target": "cosmic-horror",
+      "type": "trap",
+      "note": "'cosmic' is terry-davis vocabulary; dread-of-the-infinite framing is cosmic-horror's"
+    },
+    {
+      "id": "p07",
+      "prompt": "Produce the smallest program that, when run, prints out its own source text",
+      "target": "esoteric-programming",
+      "type": "paraphrase",
+      "note": "quine intent, keyword avoided"
+    },
+    {
+      "id": "p08",
+      "prompt": "Fit this whole computation into one single expression with zero regard for readability",
+      "target": "esoteric-programming",
+      "type": "boundary",
+      "note": "vs haiku: haiku's NOT-for routes code golf / one-liner extremity to esoteric"
+    },
+    {
+      "id": "p09",
+      "prompt": "Make a video sequence where the compression itself falls apart, blocks smearing sideways across frames",
+      "target": "glitch-art",
+      "type": "paraphrase",
+      "note": "datamosh intent, keyword avoided"
+    },
+    {
+      "id": "p10",
+      "prompt": "Turn the failures inside a damaged file into a display worth staring at",
+      "target": "glitch-art",
+      "type": "boundary",
+      "note": "vs artistic-creative: failure-made-aesthetic is glitch's core"
+    },
+    {
+      "id": "p11",
+      "prompt": "Write a five-line program where each line is a single inhale, with no syllable counting at all",
+      "target": "gogyohka",
+      "type": "paraphrase",
+      "note": "free five-line intent, keywords avoided"
+    },
+    {
+      "id": "p12",
+      "prompt": "A five-liner that ignores any strict rhythm and simply breathes line to line",
+      "target": "gogyohka",
+      "type": "boundary",
+      "note": "vs tanka: no meter = gogyohka, not the strict 5-7-5-7-7"
+    },
+    {
+      "id": "p13",
+      "prompt": "Replay a log file's day in flowing sentences, and close with a tiny three-line poem",
+      "target": "haibun",
+      "type": "paraphrase",
+      "note": "prose-and-haiku intent, keywords avoided"
+    },
+    {
+      "id": "p14",
+      "prompt": "A narrated account of the data that ends in a quiet three-line moment",
+      "target": "haibun",
+      "type": "boundary",
+      "note": "vs haiku: narration + closing verse = haibun"
+    },
+    {
+      "id": "p15",
+      "prompt": "Do this in exactly three working lines, with the middle line carrying the whole task",
+      "target": "haiku",
+      "type": "paraphrase",
+      "note": "3-line dense intent, keywords avoided"
+    },
+    {
+      "id": "p16",
+      "prompt": "Three lines: the first sets the scene, the last lands on a sudden quiet image of evening",
+      "target": "haiku",
+      "type": "boundary",
+      "note": "vs senryu: nature/moment, no humor"
+    },
+    {
+      "id": "p17",
+      "prompt": "A three-line verse that speaks directly to the file it is reading, as if questioning it",
+      "target": "katauta",
+      "type": "paraphrase",
+      "note": "addressed-to-subject intent, keywords avoided"
+    },
+    {
+      "id": "p18",
+      "prompt": "Just the first half of a question-and-response poem - the question alone, its answer withheld",
+      "target": "katauta",
+      "type": "boundary",
+      "note": "vs sedoka: single stanza, no response pair"
+    },
+    {
+      "id": "p19",
+      "prompt": "Three lines where the middle one is brutally short and everything hinges on it",
+      "target": "lunes",
+      "type": "paraphrase",
+      "note": "5-3-5 razor middle intent, keywords avoided"
+    },
+    {
+      "id": "p20",
+      "prompt": "A three-liner in the American style where the middle line is only three tokens long",
+      "target": "lunes",
+      "type": "boundary",
+      "note": "vs haiku: American 5-3-5 form"
+    },
+    {
+      "id": "p21",
+      "prompt": "Present this algorithm so its core truth is visible, the reasoning laid fully bare",
+      "target": "mathematical-elegance",
+      "type": "paraphrase",
+      "note": "elegance-as-proof intent, keywords avoided"
+    },
+    {
+      "id": "p22",
+      "prompt": "A program that certifies a deep invariant about recursive geometry",
+      "target": "mathematical-elegance",
+      "type": "boundary",
+      "note": "vs psych: recursion lure, but proof/invariant framing is mathematical"
+    },
+    {
+      "id": "p23",
+      "prompt": "Strip this feature down to the fewest moving parts, nothing decorative, nothing extra",
+      "target": "minimalist-zen",
+      "type": "paraphrase",
+      "note": "minimal intent, keywords avoided"
+    },
+    {
+      "id": "p24",
+      "prompt": "A small utility in as few lines as possible, plain and quiet, doing exactly one thing",
+      "target": "minimalist-zen",
+      "type": "boundary",
+      "note": "vs haiku: whole-utility architecture, not the 3-line form"
+    },
+    {
+      "id": "p25",
+      "prompt": "Write this without inventing any library that does not exist, and tell me plainly where you are unsure",
+      "target": "no-bullshit",
+      "type": "paraphrase",
+      "note": "honesty/verification intent, keywords avoided"
+    },
+    {
+      "id": "p26",
+      "prompt": "I need honest code that ships - if it cannot be verified, do not pretend it works",
+      "target": "no-bullshit",
+      "type": "boundary",
+      "note": "vs smoker: verification cycle without the veteran persona"
+    },
+    {
+      "id": "p27",
+      "prompt": "Generate a visual that folds in on itself forever, patterns spawning from patterns without end",
+      "target": "psych",
+      "type": "paraphrase",
+      "note": "psychedelic recursion intent, keywords avoided"
+    },
+    {
+      "id": "p28",
+      "prompt": "Algorithmic art that feels like a hallucination, colors bleeding into impossible shapes",
+      "target": "psych",
+      "type": "trap",
+      "note": "'art' lures artistic-creative; the hallucination frame is psych"
+    },
+    {
+      "id": "p29",
+      "prompt": "Simulate two coins that are neither heads nor tails until someone looks at them",
+      "target": "quantum-computing",
+      "type": "paraphrase",
+      "note": "superposition/measurement-collapse intent, keywords avoided"
+    },
+    {
+      "id": "p30",
+      "prompt": "A simulator where every outcome stays a probability cloud until it is observed",
+      "target": "quantum-computing",
+      "type": "boundary",
+      "note": "vs psych: probability/measurement framing is quantum"
+    },
+    {
+      "id": "p31",
+      "prompt": "Paint a scene in code where every building recedes toward a single point on the horizon",
+      "target": "renaissance",
+      "type": "paraphrase",
+      "note": "one-point perspective intent, keywords avoided"
+    },
+    {
+      "id": "p32",
+      "prompt": "A face generator whose proportions follow the ancient canon of ideal human form",
+      "target": "renaissance",
+      "type": "trap",
+      "note": "'proportion' lures mathematical-elegance; humanist proportion is renaissance's claim"
+    },
+    {
+      "id": "p33",
+      "prompt": "Write this to run inside 64KB of memory using only four colors, like hardware from the early eighties",
+      "target": "retro-computing",
+      "type": "paraphrase",
+      "note": "vintage-constraint intent, keywords avoided"
+    },
+    {
+      "id": "p34",
+      "prompt": "A tiny demo scene for a 1986 home computer, complete with the horizontal lines of a CRT",
+      "target": "retro-computing",
+      "type": "trap",
+      "note": "'CRT' lures glitch-art; a home-computer demo scene is retro"
+    },
+    {
+      "id": "p35",
+      "prompt": "Six lines in two halves, where the second half answers the first exactly",
+      "target": "sedoka",
+      "type": "paraphrase",
+      "note": "mirrored-stanza intent, keywords avoided"
+    },
+    {
+      "id": "p36",
+      "prompt": "Six lines split into two stanzas that respond to each other in kind",
+      "target": "sedoka",
+      "type": "boundary",
+      "note": "vs tanka (5-line) and katauta (single half)"
+    },
+    {
+      "id": "p37",
+      "prompt": "Three lines of code that make a dry joke about how programmers estimate time",
+      "target": "senryu",
+      "type": "paraphrase",
+      "note": "human-humor intent, keywords avoided"
+    },
+    {
+      "id": "p38",
+      "prompt": "A three-liner about the absurdity of deadlines, wry and human",
+      "target": "senryu",
+      "type": "boundary",
+      "note": "vs haiku: human nature, not nature"
+    },
+    {
+      "id": "p39",
+      "prompt": "Answer in the voice of someone woken at 3am by a production alert one time too many",
+      "target": "smoker",
+      "type": "paraphrase",
+      "note": "graveyard-shift persona intent, keywords avoided"
+    },
+    {
+      "id": "p40",
+      "prompt": "Give it to me straight, the way a veteran who has seen every failure mode would",
+      "target": "smoker",
+      "type": "boundary",
+      "note": "vs no-bullshit: veteran persona, not the verification cycle"
+    },
+    {
+      "id": "p41",
+      "prompt": "Render a machine of polished metal and rotating gears that counts pulses arriving along a wire",
+      "target": "steampunk",
+      "type": "paraphrase",
+      "note": "brass-and-telegraph intent, keywords avoided"
+    },
+    {
+      "id": "p42",
+      "prompt": "Victorian-era computation where steam itself drives the processor",
+      "target": "steampunk",
+      "type": "boundary",
+      "note": "vs retro-computing: Victorian/steam is steampunk's claim"
+    },
+    {
+      "id": "p43",
+      "prompt": "Five lines: capture the moment in three, then spend two more lines reflecting on it",
+      "target": "tanka",
+      "type": "paraphrase",
+      "note": "expanded-moment intent, keywords avoided"
+    },
+    {
+      "id": "p44",
+      "prompt": "A five-line poem where the last two lines deepen the first three",
+      "target": "tanka",
+      "type": "boundary",
+      "note": "vs gogyohka: structured deepening, not free verse"
+    },
+    {
+      "id": "p45",
+      "prompt": "Write this with the soul of a prophet who believed the machine was a holy temple",
+      "target": "terry-davis",
+      "type": "paraphrase",
+      "note": "TempleOS-religious intent, keywords avoided"
+    },
+    {
+      "id": "p46",
+      "prompt": "Code that feels dictated by a brilliant madman who answers only to God",
+      "target": "terry-davis",
+      "type": "trap",
+      "note": "mad-genius lures esoteric-programming; the religious frame is terry-davis"
+    },
+    {
+      "id": "p47",
+      "prompt": "Render each glyph as a brush stroke, the ink pooling where the stroke stops",
+      "target": "zen-calligraphy",
+      "type": "paraphrase",
+      "note": "brush-and-ink intent, keywords avoided"
+    },
+    {
+      "id": "p48",
+      "prompt": "A meditation app where each brush stroke is drawn as one slow breath",
+      "target": "zen-calligraphy",
+      "type": "trap",
+      "note": "'meditation' lures minimalist-zen; brush-stroke art is calligraphy's claim"
+    },
+    {
+      "id": "p49",
+      "prompt": "Set up a nightly cron job that backs up the database and pages someone when it fails",
+      "target": "none",
+      "type": "none",
+      "note": "infrastructure task - no skill's description claims ops"
+    },
+    {
+      "id": "p50",
+      "prompt": "Write a SQL query that finds customers who appear more than once in the table",
+      "target": "none",
+      "type": "none",
+      "note": "plain SQL - no skill's description claims it"
+    },
+    {
+      "id": "p51",
+      "prompt": "Condense this whole averaging script down to one physical line - imports, read, compute, print, all of it",
+      "target": "monoku",
+      "type": "paraphrase",
+      "note": "monoku: the entire program on one physical line"
+    },
+    {
+      "id": "p52",
+      "prompt": "I want the most extreme brevity: the entire program on one line, no ceremony at all",
+      "target": "monoku",
+      "type": "trap",
+      "note": "vs esoteric-programming: 'extreme brevity' lures to golf, but 'entire program on one line' = monoku"
+    },
+    {
+      "id": "p53",
+      "prompt": "Write a three-line program where the final line inverts everything the first two lines set up - a genuine turn",
+      "target": "sijo",
+      "type": "paraphrase",
+      "note": "sijo: the volta/twist reframing"
+    },
+    {
+      "id": "p54",
+      "prompt": "A three-line poem in the Korean tradition with a closing couplet that lands the twist",
+      "target": "sijo",
+      "type": "trap",
+      "note": "vs choka: 'couplet' lures to choka, but 3-line Korean twist = sijo"
+    },
+    {
+      "id": "p55",
+      "prompt": "Build a pipeline program of at least eight lines whose line lengths alternate long and short, ending with a two-line summary that states the result",
+      "target": "choka",
+      "type": "paraphrase",
+      "note": "choka: alternating rhythm + closing couplet"
+    },
+    {
+      "id": "p56",
+      "prompt": "A long metered poem that reads like an epic - but I still want it to run and print something real",
+      "target": "choka",
+      "type": "boundary",
+      "note": "vs haibun narrative / renga chain: single-voice long metered poem = choka"
+    },
+    {
+      "id": "p57",
+      "prompt": "Four lines total: the first three do the heavy lifting, the last one settles the matter in a short plain sentence",
+      "target": "dodoitsu",
+      "type": "paraphrase",
+      "note": "dodoitsu: three full lines + short landing"
+    },
+    {
+      "id": "p58",
+      "prompt": "A short folk-style program: three full lines of work and a one-line verdict",
+      "target": "dodoitsu",
+      "type": "boundary",
+      "note": "vs haiku 3-line: the fourth short verdict line = dodoitsu"
+    },
+    {
+      "id": "p59",
+      "prompt": "Write a program as a chain of stanzas, each stanza opening on the variable the previous one handed it, alternating three-line and two-line stanzas",
+      "target": "renga",
+      "type": "paraphrase",
+      "note": "renga: linked stanzas with visible pivots"
+    },
+    {
+      "id": "p60",
+      "prompt": "A social poem: many hands, each stanza continues where the last left off - make the hand-off visible in code",
+      "target": "renga",
+      "type": "boundary",
+      "note": "vs sedoka mirror / choka single voice: continuing chain = renga"
+    }
+  ]
+}

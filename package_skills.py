@@ -20,6 +20,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 #   per-skill repo: <root>/.github/scripts/package_skills.py     -> parent.parent
 if SCRIPT_DIR.name == "scripts" and (SCRIPT_DIR.parent.parent / "SKILL.md").exists():
     BASE = SCRIPT_DIR.parent.parent
+elif any(d.is_dir() and (d / "SKILL.md").exists()
+         for d in SCRIPT_DIR.iterdir()):
+    BASE = SCRIPT_DIR  # the script lives at the monorepo root itself
 else:
     BASE = SCRIPT_DIR.parent
 if (BASE / "SKILL.md").exists():

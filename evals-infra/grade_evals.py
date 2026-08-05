@@ -23,7 +23,11 @@ def check_assertion(assertion: dict, content: str) -> dict:
     if check == "keywords":
         keywords = [k.lower() for k in params.get("keywords", [])]
         min_count = params.get("min_count", 2)
-        found = [k for k in keywords if k in lowered]
+        # Word-boundary matching: `sid` must not match inside "inside",
+        # `gate` must not match inside "aggregate". re.escape handles
+        # keywords with spaces/hyphens ("wave function", "8-bit", "5-7-5").
+        found = [k for k in keywords
+                 if re.search(r"\b" + re.escape(k) + r"\b", lowered)]
         passed = len(found) >= min_count
         evidence = (f"found {len(found)}/{min_count} required keywords: "
                     + ", ".join(found[:6]))
@@ -33,7 +37,8 @@ def check_assertion(assertion: dict, content: str) -> dict:
         passed = len(matched) > 0
         evidence = ("matched: " + matched[0]) if matched else "no pattern matched"
     elif check == "line_count":
-        max_lines = params.get("max", 5)
+        max_lines = params.get("max")
+        min_lines = params.get("min")
         lines = [l for l in content.splitlines() if l.strip()]
         fences = [i for i, l in enumerate(lines) if l.strip().startswith("```")]
         if len(fences) >= 2:
@@ -43,13 +48,33 @@ def check_assertion(assertion: dict, content: str) -> dict:
                                  for j in range(0, len(fences) - 1, 2))]
         else:
             code_lines = lines
-        passed = len(code_lines) <= max_lines
-        evidence = f"{len(code_lines)} code lines (max {max_lines})"
+        n = len(code_lines)
+        if min_lines is not None and max_lines is not None:
+            passed = min_lines <= n <= max_lines
+            evidence = f"{n} code lines (min {min_lines}, max {max_lines})"
+        elif min_lines is not None:
+            passed = n >= min_lines
+            evidence = f"{n} code lines (min {min_lines})"
+        else:
+            max_lines = max_lines if max_lines is not None else 5
+            passed = n <= max_lines
+            evidence = f"{n} code lines (max {max_lines})"
     elif check == "forbidden":
         patterns = params.get("patterns", [])
         hits = [p for p in patterns if re.search(p, content, re.IGNORECASE)]
         passed = len(hits) == 0
         evidence = ("forbidden: " + ", ".join(hits)) if hits else "no placeholders found"
+    elif check == "max_line_length":
+        max_len = params.get("max", 80)
+        lines = [l for l in content.splitlines() if l.strip()]
+        fences = [i for i, l in enumerate(lines) if l.strip().startswith("```")]
+        if len(fences) >= 2:
+            lines = [l for k, l in enumerate(lines)
+                     if any(fences[j] < k < fences[j + 1]
+                            for j in range(0, len(fences) - 1, 2))]
+        longest = max((len(l) for l in lines), default=0)
+        passed = longest <= max_len
+        evidence = f"longest line {longest} chars (max {max_len})"
     else:
         passed, evidence = False, f"unknown check {check}"
 

@@ -1,5 +1,5 @@
 """
-ascii_canvas.py — shared ASCII rendering helper for themed skills.
+ascii_canvas.py, shared ASCII rendering helper for themed skills.
 
 Drop-in module: copy it next to your code, or reference it from the code you
 produce. Implements the line/circle/rect primitives that themed skills kept
@@ -41,7 +41,7 @@ class Canvas:
 
     def line(self, x1: int, y1: int, x2: int, y2: int,
              pressure: float = 1.0, char: Optional[str] = None) -> None:
-        """Bresenham's line algorithm — the classic every theme redraws."""
+        """Bresenham's line algorithm, the classic every theme redraws."""
         dx, dy = abs(x2 - x1), -abs(y2 - y1)
         sx = 1 if x1 < x2 else -1
         sy = 1 if y1 < y2 else -1

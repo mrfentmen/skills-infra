@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Real trigger-eval: precision/recall of the trigger-eval query set when scored
-by an actual MODEL reading the descriptions — not by keyword simulation.
+by an actual MODEL reading the descriptions, not by keyword simulation.
 
 Protocol
 --------
@@ -9,24 +9,27 @@ Protocol
     -> writes evals-infra/legacy/real_trigger_eval_sheet.md
        (every skill's frontmatter description + its 10 queries, numbered,
        with NO ground-truth flags). Queries are DETERMINISTICALLY SHUFFLED
-       per skill (seed = skill name) so position carries no signal — the
+       per skill (seed = skill name) so position carries no signal, the
        5-true/5-false ordering of the source JSON is destroyed.
 2)  A model reads ONLY the sheet and marks each query "trigger / don't
     trigger" for that skill, producing a decisions JSON keyed by sheet
     position (1..10):
-       { "<skill>": {"1": 1, "2": 0, ...} }        (1/0 or yes/no)
+       { "<skill>": {"1": 1, "2": 0...} }        (1/0 or yes/no)
        or the compact form: { "<skill>": "1111100000" }  (10 chars, 0/1)
 3)  python3 evals-infra/real_trigger_eval.py grade [decisions.json]
     -> applies the SAME seeded shuffle to map sheet positions back to the
        source query order, compares against should_trigger ground truth,
        computes per-skill precision / recall / F1 and macro-averaged
-       aggregates (full set + original-17 subset — the 7 poetic forms
+       aggregates (full set + original-17 subset, the 7 poetic forms
        added later are tagged NEWER_FORMS),
        writes evals-infra/legacy/real_trigger_eval_report.md
 
 The decisions file is a durable artifact: anyone can re-score the sheet with
 a different (e.g. genuinely blind) model and re-grade without rerunning
 the scoring.
+
+For a one-command version of all three steps (sheet -> score -> grade) with
+an optional pluggable scorer, see run_real_trigger_eval.py.
 
 Scoring note: TP = predicted trigger AND should_trigger; FP = predicted
 trigger, should not; FN = should trigger, not predicted. Precision with no
@@ -47,7 +50,7 @@ REPORT = LEGACY / "real_trigger_eval_report.md"
 # Forms added after the original 17-skill set. Original-17 subset = all
 # skills minus these (haiku was already in the original 17).
 NEWER_FORMS = {"tanka", "senryu", "lunes", "katauta", "sedoka", "haibun",
-               "gogyohka"}
+               "gogyohka", "monoku", "sijo", "choka", "dodoitsu", "renga"}
 
 
 def shuffled_indices(name: str, n: int):
@@ -66,7 +69,7 @@ def emit_sheet() -> None:
            "Score each query against the skill description shown above it.",
            "Mark YES if the description would fire on that request, NO if not.",
            "Ground-truth answers are intentionally NOT shown, and the query",
-           "order is scrambled per skill — position carries no signal.",
+           "order is scrambled per skill, position carries no signal.",
            ""]
     for name, spec in sorted(skills.items()):
         qs = spec["eval_queries"]
@@ -96,7 +99,7 @@ def parse_decision(v):
     raise ValueError(f"cannot parse decision: {v!r}")
 
 
-def grade(decisions_path: Path) -> None:
+def grade(decisions_path: Path, report_path: Path = REPORT) -> None:
     skills = load_data()
     try:
         decisions = json.loads(decisions_path.read_text())
@@ -174,7 +177,7 @@ def grade(decisions_path: Path) -> None:
               "|---|---|---|---|---|",
               f"| **Full set** | {len(rows)} | {p_all:.3f} | {r_all:.3f} | "
               f"{f_all:.3f} |",
-              f"| **Original 17** (excl. 7 poetic forms) | {len(orig_rows)} | "
+              f"| **Original 17** (excl. 12 poetic forms) | {len(orig_rows)} | "
               f"{p_17:.3f} | {r_17:.3f} | {f_17:.3f} |",
               ""]
 
@@ -212,22 +215,27 @@ def grade(decisions_path: Path) -> None:
               "",
               "- Scores reflect the model that authored the decisions file. If",
               "  that model built or previously reviewed the query set, this is",
-              "  an UPPER bound — a genuinely blind model will usually score",
+              "  an UPPER bound, a genuinely blind model will usually score",
               "  lower. Re-score the sheet with any other model and re-run",
               "  `grade` to compare.",
               "- The sheet shuffles queries per skill (deterministic seed =",
               "  skill name), so positional patterns in the source JSON cannot",
               "  leak through the ordering.",
-              "- 'Original 17' = current set minus the 7 poetic forms added",
+              "- 'Original 17' = current set minus the 12 poetic forms added",
               "  later (tanka, senryu, lunes, katauta, sedoka, haibun,",
-              "  gogyohka); haiku was part of the original 17."]
-    REPORT.write_text("\n".join(lines))
+              "  gogyohka, monoku, sijo, choka, dodoitsu, renga); haiku was",
+              "  part of the original 17."]
+    report_path.write_text("\n".join(lines))
 
     print(f"FULL  set ({len(rows)}): precision {p_all:.3f} | recall "
           f"{r_all:.3f} | F1 {f_all:.3f}")
     print(f"ORIG  subset ({len(orig_rows)}): precision {p_17:.3f} | recall "
           f"{r_17:.3f} | F1 {f_17:.3f}")
-    print(f"Per-skill table + disagreements in {REPORT.relative_to(BASE.parent)}")
+    try:
+        rel = report_path.relative_to(BASE.parent)
+    except ValueError:  # decisions file outside the project (e.g. /tmp)
+        rel = report_path
+    print(f"Per-skill table + disagreements in {rel}")
 
 
 def main() -> None:

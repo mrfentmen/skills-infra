@@ -24,14 +24,14 @@ BASE = Path(__file__).resolve().parent.parent
 # --------------------------------------------------------------------------
 DATA = {
     "terry-davis": {
-        "boundary_sentence": "This skill is NOT for practical production code — if the user wants production-ready, honest engineering, use no-bullshit instead; if they want surreal or psychedelic output, use psych.",
+        "boundary_sentence": "This skill is NOT for practical production code, if the user wants production-ready, honest engineering, use no-bullshit instead; if they want surreal or psychedelic output, use psych.",
         "boundaries": [
             "production-ready, practical engineering without theatrics -> no-bullshit",
             "surreal, trippy, or psychedelic visuals -> psych",
             "minimal, dependency-free tooling -> minimalist-zen",
         ],
         "requirements": [
-            "at least 2 cosmic or divine variable/type names (GodPointer, DivineArray, HolyCVar, ...)",
+            "at least 2 cosmic or divine variable/type names (GodPointer, DivineArray, HolyCVar...)",
             "at least 1 religious or devotional comment (blessed, holy, temple, repent)",
             "at least 1 unconventional pattern (goto, eval, deep recursion, inline asm, odd indentation)",
             "a working entry point or demonstration",
@@ -79,9 +79,9 @@ fn trip(depth: u32, hue: f32) -> f32 {
 ```""",
     },
     "no-bullshit": {
-        "boundary_sentence": "This skill is NOT for stylized or themed code — if the user wants a theme (retro, quantum, zen, ...), use that theme's skill; if they want the shortest possible code, use esoteric-programming.",
+        "boundary_sentence": "This skill is NOT for stylized or themed code, if the user wants a theme (retro, quantum, zen...), use that theme's skill; if they want the shortest possible code, use esoteric-programming.",
         "boundaries": [
-            "stylized or themed code -> the matching theme skill (retro-computing, quantum-computing, zen-calligraphy, ...)",
+            "stylized or themed code -> the matching theme skill (retro-computing, quantum-computing, zen-calligraphy...)",
             "shortest-possible / golfed code -> esoteric-programming",
             "artistic or generative output -> artistic-creative",
         ],
@@ -89,7 +89,7 @@ fn trip(depth: u32, hue: f32) -> f32 {
             "an explicit inspection step: what you checked before writing",
             "a numbered plan",
             "honest verification: what was tested, and what remains unverified",
-            "no 'this should work' — every claim must be backed by a check you actually made",
+            "no 'this should work', every claim must be backed by a check you actually made",
         ],
         "js": """```javascript
 // No magic. Check the input, own the failure.
@@ -143,8 +143,8 @@ pub fn parse(input: &str) -> Result<Config, String> {
             "modern, dependency-light tooling -> minimalist-zen",
         ],
         "requirements": [
-            "a hardware reference: port, register, memory address, or chip name (SID, CIA, VIC, 0xd400, ...)",
-            "a limited palette or resolution mention (<= 16 colors, 40 columns, 320x200, ...)",
+            "a hardware reference: port, register, memory address, or chip name (SID, CIA, VIC, 0xd400...)",
+            "a limited palette or resolution mention (<= 16 colors, 40 columns, 320x200...)",
             "ASCII or terminal output whenever the task is visual",
             "retro vocabulary: poke, raster, sprite, chip, scanline",
         ],
@@ -285,7 +285,7 @@ impl Qubit {
             "psychedelic aesthetics -> psych",
         ],
         "requirements": [
-            "an esolang or golf/quine concept named in the output (Brainfuck, Befunge, Malbolge, ...)",
+            "an esolang or golf/quine concept named in the output (Brainfuck, Befunge, Malbolge...)",
             "code that is appropriately minimal or tricky for the ask (golf, quine, interpreter)",
             "a short comment explaining why the trick works",
         ],
@@ -310,7 +310,7 @@ fn rev(s: &str) -> String { s.chars().rev().collect() }
 ```""",
     },
     "biomimicry": {
-        "boundary_sentence": "This skill is NOT for psychedelic/emergent aesthetics (use psych) — it is for algorithms modeled on life: evolution, swarms, neural nets, ecosystems.",
+        "boundary_sentence": "This skill is NOT for psychedelic/emergent aesthetics (use psych), it is for algorithms modeled on life: evolution, swarms, neural nets, ecosystems.",
         "boundaries": [
             "psychedelic / emergent aesthetics -> psych",
             "pure-math elegance -> mathematical-elegance",
@@ -341,7 +341,7 @@ pub fn select<T>(mut pop: Vec<(T, f64)>, k: usize) -> Vec<T> {
 ```""",
     },
     "glitch-art": {
-        "boundary_sentence": "This skill is NOT for intentional pixel-art generators (use retro-computing or artistic-creative) — it is for breaking images/data on purpose and loving the artifacts.",
+        "boundary_sentence": "This skill is NOT for intentional pixel-art generators (use retro-computing or artistic-creative), it is for breaking images/data on purpose and loving the artifacts.",
         "boundaries": [
             "intentional pixel art generators -> retro-computing or artistic-creative",
             "abstract generative art -> artistic-creative",
@@ -485,15 +485,15 @@ impl Haiku {
     },
 }
 
-BOUNDARIES_BLOCK = """## Boundaries — when NOT to use this skill (use a different skill instead)
+BOUNDARIES_BLOCK = """## Boundaries, when NOT to use this skill (use a different skill instead)
 
 This skill is **not for** every request in its neighborhood. When the user
-asks for one of the following, **instead use** the listed skill — the goal is
+asks for one of the following, **instead use** the listed skill, the goal is
 that two skills never coin-flip on the same prompt:
 
 - {items}
 
-The point of these lines is not to be restrictive — it is so that two skills
+The point of these lines is not to be restrictive, it is so that two skills
 never coin-flip on the same prompt. If two skills could both claim a request,
 pick the one whose name matches the dominant theme and say so in your reply.
 
@@ -521,8 +521,8 @@ is the same spirit in JavaScript and Rust:
 
 {rust}
 
-If the user is working in another language (Go, C, Bash, TypeScript, ...),
-translate the same patterns — the theme lives in structure and vocabulary, not
+If the user is working in another language (Go, C, Bash, TypeScript...),
+translate the same patterns, the theme lives in structure and vocabulary, not
 in one language.
 
 """
@@ -533,10 +533,10 @@ This skill shares a small toolkit with the other themed skills. When your
 output needs ASCII rendering, line drawing, decorative headers, or randomness,
 reuse these instead of rewriting them from scratch:
 
-- `shared/ascii_canvas.py` — ASCII canvas with Bresenham lines, circles,
+- `shared/ascii_canvas.py`, ASCII canvas with Bresenham lines, circles,
   rectangles, and ink-density characters (█ ▓ ▒ ░)
-- `shared/box_drawing.py` — box-drawing headers and sections (╔══╗ ║ ╚══╝)
-- `shared/rng.py` — seeded RNG, gaussian/choice helpers, and value noise
+- `shared/box_drawing.py`, box-drawing headers and sections (╔══╗ ║ ╚══╝)
+- `shared/rng.py`, seeded RNG, gaussian/choice helpers, and value noise
 
 Reference them from the code you produce (copy the relevant function into the
 answer, or point to the file) so every themed skill outputs consistent,
@@ -581,7 +581,7 @@ def insert_block(text: str, block: str) -> str:
     Idempotent: no-op if the Boundaries section already exists, so re-running
     the enhancer never duplicates sections.
     """
-    if "## Boundaries —" in text:
+    if "## Boundaries, " in text:
         return text
     m = re.search(r"(?m)^## When to Use", text)
     if m:

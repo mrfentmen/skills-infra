@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Verify that every eval output — with_skill AND without_skill — actually runs.
+Verify that every eval output, with_skill AND without_skill, actually runs.
 
 This is the "it must actually work" gate that the keyword assertions can't
 check. For each output file it:
 
-  - detects the language by extension (.py, .c, .js)
+  - detects the language by extension (.py.c.js)
   - compiles C files to a temp binary
   - runs the program with a per-run timeout, probing stdin progressively:
     empty -> numbers -> words (stdin-reading programs legitimately need input)
@@ -15,13 +15,13 @@ check. For each output file it:
     two servers in the eval set were additionally verified by hand.
   - records ran/exit/error per file in runnability.json next to grading.json
 
-Caveats: timeout means "presumed hung", not "proven broken" — a
+Caveats: timeout means "presumed hung", not "proven broken", a
 slow-but-working program that exceeds the timeout on all probes is reported
 non-runnable, so raise --timeout for such cases. Outputs are executed FOR
 REAL (e.g. the haiku server binds port 8000), so don't run the check while
 a conflicting process already holds that resource.
 
-Scores are NOT changed by this script — it reports verification only.
+Scores are NOT changed by this script, it reports verification only.
 
 Usage:  python3 evals-infra/check_runnability.py [--timeout SECONDS] [--root DIR]
 """
@@ -36,7 +36,11 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 NUM_INPUT = "1\n2\n3\n4\n5\n"
 WORD_INPUT = "the quick brown fox jumps\n"
-SERVER_MARKERS = ("serve_forever",)
+SERVER_MARKERS = ("serve_forever")
+# Only source files are checked; by-product artifacts (tune.wav, frames.png,
+# output.bin …) that programs legitimately write next to their source must
+# not count against the gate.
+CODE_EXTS = (".py", ".js", ".c")
 
 
 def prepare(path: Path):
@@ -131,7 +135,8 @@ def main() -> None:
             eval_dir = meta_path.parent
             for variant in ("with_skill", "without_skill"):
                 out_dir = eval_dir / variant / "outputs"
-                files = sorted(out_dir.glob("*")) if out_dir.exists() else []
+                files = sorted(f for f in out_dir.glob("*")
+                               if f.suffix.lower() in CODE_EXTS) if out_dir.exists() else []
                 if not files:
                     continue
                 results = [check_file(f, args.timeout, tmpdirs) for f in files]

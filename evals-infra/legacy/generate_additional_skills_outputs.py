@@ -31,7 +31,7 @@ def generate_quantum_computing_outputs():
  - Measurement and wave function collapse
  - Entanglement creation
  
- "In quantum computing, we don't compute with bits—we dance with possibilities."
+ "In quantum computing, we don't compute with bits, we dance with possibilities."
 """
 
 import math
@@ -216,7 +216,7 @@ if __name__ == "__main__":
  - EPR paradox explanation
  - Hidden variable tests
  
- "Entanglement is not a connection—it's a shared existence."
+ "Entanglement is not a connection, it's a shared existence."
 """
 
 import math
@@ -287,7 +287,7 @@ class EntanglementExperiment:
     def test_correlation(self):
         """
         Test correlation between entangled particles.
-        "Correlation is not causation—unless it's quantum."
+        "Correlation is not causation, unless it's quantum."
         """
         results = []
         for _ in range(self.num_trials):
@@ -368,7 +368,7 @@ if __name__ == "__main__":
  - Diffusion operator
  - Quadratic speedup demonstration
  
- "Grover's algorithm finds the needle in the haystack—quantumly."
+ "Grover's algorithm finds the needle in the haystack, quantumly."
 """
 
 import math
@@ -378,7 +378,7 @@ from typing import List, Callable
 class QuantumOracle:
     """
     The oracle marks the target state.
-    "The oracle knows the answer—it just won't tell you directly."
+    "The oracle knows the answer, it just won't tell you directly."
     """
     
     def __init__(self, target: int, num_qubits: int):
@@ -439,7 +439,7 @@ def grovers_algorithm(oracle: QuantumOracle, num_iterations: int = None):
 if __name__ == "__main__":
     print("╔══════════════════════════════════════════════════════════════╗")
     print("║         GROVER'S QUANTUM SEARCH ALGORITHM                  ║")
-    print("║    \"To find the needle in the haystack—quantumly\"         ║")
+    print("║    \"To find the needle in the haystack, quantumly\"         ║")
     print("╚══════════════════════════════════════════════════════════════╝")
     print()
     
@@ -501,7 +501,7 @@ from typing import List
 class QuantumRNG:
     """
     Quantum Random Number Generator.
-    "In quantum mechanics, randomness is fundamental—not a limitation of knowledge."
+    "In quantum mechanics, randomness is fundamental, not a limitation of knowledge."
     """
     
     def __init__(self):
@@ -614,7 +614,7 @@ if __name__ == "__main__":
         '''#!/usr/bin/env python3
 """
  QUANTUM TELEPORTATION PROTOCOL
- "Teleportation is not about moving bodies through space—it's about moving information." - Bennett
+ "Teleportation is not about moving bodies through space, it's about moving information." - Bennett
  
  This simulates quantum teleportation with:
  - Bell state creation
@@ -660,7 +660,7 @@ def bell_state():
 def teleport_state(state_to_teleport: Qubit):
     """
     Teleport a quantum state using entanglement.
-    "The state is not copied—it's transferred."
+    "The state is not copied, it's transferred."
     """
     print("Step 1: Create entangled pair (Alice and Bob)")
     alice_qubit, bob_qubit = bell_state()
@@ -748,7 +748,7 @@ def generate_esoteric_programming_outputs():
 class BrainfuckInterpreter:
     """
     Interpreter for the Brainfuck language.
-    "In the beginning, there was > < + - . , [ ] and it was good."
+    "In the beginning, there was > < + - ., [ ] and it was good."
     """
     
     def __init__(self, tape_size=30000):
@@ -888,8 +888,8 @@ def whitespace_hello():
 
 def intercal_hello():
     """Hello World in INTERCAL"""
-    # INTERCAL: DO ,1 #666 DO ,1 #812 DO ,1 #728 ...
-    return "DO ,1 #666 DO ,1 #812 DO ,1 #728 PLEASE DO ,1 #756 DO ,1 #800 DO ,1 #697"
+    # INTERCAL: DO,1 #666 DO,1 #812 DO,1 #728 ...
+    return "DO,1 #666 DO,1 #812 DO,1 #728 PLEASE DO,1 #756 DO,1 #800 DO,1 #697"
 
 # THE HELLO WORLD COLLECTION
 if __name__ == "__main__":
@@ -920,7 +920,7 @@ if __name__ == "__main__":
         '''#!/usr/bin/env python3
 """
  CODE GOLF: REVERSE A STRING
- "In code golf, less is more—literally."
+ "In code golf, less is more, literally."
  
  Solutions in various languages:
  - Python
@@ -996,7 +996,7 @@ if __name__ == "__main__":
         print(f"  {name}: {code}")
     print()
     
-    print("The shortest solution is not always the best—but it is the most fun.")
+    print("The shortest solution is not always the best, but it is the most fun.")
 ''',
         
         # Eval 4: Quine
@@ -1064,7 +1064,7 @@ if __name__ == "__main__":
  An obfuscated calculator that adds two numbers.
  Uses confusing syntax and variable names.
  
- "The best obfuscated code is readable to no one—including the author."
+ "The best obfuscated code is readable to no one, including the author."
 """
 
 # Obfuscated variable names
@@ -1161,7 +1161,7 @@ from typing import List, Callable
 class GeneticAlgorithm:
     """
     Evolution in a box.
-    "Survival of the fittest—the ultimate optimization algorithm."
+    "Survival of the fittest, the ultimate optimization algorithm."
     """
     
     def __init__(self, fitness_fn: Callable, gene_pool: List, 
@@ -1338,7 +1338,7 @@ class Boid:
     def align(self, boids: List['Boid']):
         """
         Alignment: steer towards average heading.
-        "Follow the crowd—most of the time."
+        "Follow the crowd, most of the time."
         """
         avg_vx, avg_vy = 0, 0
         count = 0
@@ -1373,7 +1373,7 @@ class Boid:
     def cohesion(self, boids: List['Boid']):
         """
         Cohesion: move towards average position.
-        "Stay together—strength in numbers."
+        "Stay together, strength in numbers."
         """
         center_x, center_y = 0, 0
         count = 0
@@ -1808,7 +1808,7 @@ if __name__ == "__main__":
     print()
     
     print("Ants find the shortest path through collective intelligence.")
-    print("Simple rules, complex solutions—that's swarm intelligence.")
+    print("Simple rules, complex solutions, that's swarm intelligence.")
 ''',
         
         # Eval 5: Ecosystem simulation
@@ -2944,7 +2944,7 @@ if __name__ == "__main__":
         '''#!/usr/bin/env python3
 """
  STEAM PRESSURE SYSTEM
- "Pressure makes diamonds—and powers the empire."
+ "Pressure makes diamonds, and powers the empire."
  
  This simulates a steam pressure system with:
  - Pressure generation
@@ -3052,7 +3052,7 @@ def draw_pressure_history(pressure: SteamPressure, width: int = 60, height: int 
 if __name__ == "__main__":
     print("╔══════════════════════════════════════════════════════════════╗")
     print("║         STEAM PRESSURE SYSTEM                              ║")
-    print("║    \"Pressure makes diamonds—and powers the empire\"        ║")
+    print("║    \"Pressure makes diamonds, and powers the empire\"        ║")
     print("╚══════════════════════════════════════════════════════════════╝")
     print()
     
@@ -3509,7 +3509,7 @@ if __name__ == "__main__":
         '''#!/usr/bin/env python3
 """
  NON-EUCLIDEAN GEOMETRY SIMULATOR
- "The angles are wrong—terribly, impossibly wrong."
+ "The angles are wrong, terribly, impossibly wrong."
  
  This simulates non-Euclidean spaces with:
  - Hyperbolic geometry
@@ -3619,7 +3619,7 @@ def generate_escher_tessellation(width: int = 40, height: int = 15) -> str:
 if __name__ == "__main__":
     print("╔══════════════════════════════════════════════════════════════╗")
     print("║         NON-EUCLIDEAN GEOMETRY SIMULATOR                   ║")
-    print("║    \"The angles are wrong—terribly, impossibly wrong\"      ║")
+    print("║    \"The angles are wrong, terribly, impossibly wrong\"      ║")
     print("╚══════════════════════════════════════════════════════════════╝")
     print()
     
@@ -3814,7 +3814,7 @@ if __name__ == "__main__":
  - Cosmic horror aesthetics
  - Mind-breaking patterns
  
- "The AI is not evil—it simply operates on principles beyond human comprehension."
+ "The AI is not evil, it simply operates on principles beyond human comprehension."
 """
 
 import random
@@ -4823,7 +4823,7 @@ from typing import List, Tuple
 
 class BrushStroke:
     """
-    A single brush stroke—simple yet profound.
+    A single brush stroke, simple yet profound.
     "Each stroke is a meditation."
     """
     

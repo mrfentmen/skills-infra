@@ -1,4 +1,4 @@
-# Audit & Package — runs on every push to a per-skill repo.
+# Audit & Package, runs on every push to a per-skill repo.
 #
 # 1. Static audit: scores SKILL.md on 8 objective dimensions. If the score
 #    falls below AUDIT_MIN_SCORE the run fails RED and nothing is published

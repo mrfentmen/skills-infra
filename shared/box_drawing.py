@@ -1,5 +1,5 @@
 """
-box_drawing.py — shared decorative header helpers for themed skills.
+box_drawing.py, shared decorative header helpers for themed skills.
 
 Builds the ╔══╗ / ║ ║ / ╚══╝ headers that several themed skills kept
 reimplementing by hand. Copy next to your code or reference from outputs.

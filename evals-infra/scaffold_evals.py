@@ -8,6 +8,8 @@ eval_metadata.json containing 4 objective, keyword-based assertions so the
 grading step is scriptable and reusable across iterations.
 """
 import json
+import re
+import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent  # .../skills
@@ -15,16 +17,23 @@ BASE = Path(__file__).resolve().parent.parent  # .../skills
 # skill -> (evals, theme keywords for assertions)
 SKILLS = {
     "retro-computing": {
+        # Design note (leak fix): prompts are THEME-NEUTRAL, they describe
+        # the task (a grid animation, a square-wave music player) without
+        # naming the theme, so a no-skill baseline cannot learn the theme
+        # vocabulary from the prompt. Keywords are THEME-DISTINCTIVE only:
+        # generic words a competent baseline uses naturally for these tasks
+        # (memory, pixel, chip) were dropped, leaving vocabulary only a
+        # retro/8-bit-styled solution would produce.
         "evals": [
             {"id": 1, "name": "sprite-animation",
-             "prompt": "Write a Commodore64 style sprite animation in C with direct memory access",
-             "expected": "C code using direct video memory, sprite routines, and sound chip programming"},
+             "prompt": "Write a C program that animates a small 8x8 monochrome image across a 40-column character grid. The image is stored as bit masks; each frame shifts it one column and redraws the grid to stdout, looping at roughly 60 frames per second.",
+             "expected": "C code animating an 8x8 bit-mask image across a 40-column grid with a ~60 fps loop"},
             {"id": 3, "name": "sid-music-player",
-             "prompt": "Write an 8-bit style music player using SID chip emulation",
-             "expected": "Code that generates chiptune music with simple waveforms and effects"},
+             "prompt": "Write a Python program that generates music from three square-wave voices plus one noise voice, sequenced from a compact note table, and renders the result to a WAV file.",
+             "expected": "Code synthesizing three square-wave voices + noise from a note table into a WAV file"},
         ],
-        "keywords": ["sprite", "chip", "memory", "palette", "8-bit", "sid",
-                     "peek", "poke", "raster", "scanline", "c64", "commodore", "pixel"],
+        "keywords": ["sprite", "8-bit", "sid", "peek", "poke", "raster",
+                     "scanline", "c64", "commodore", "palette"],
     },
     "mathematical-elegance": {
         "evals": [
@@ -63,16 +72,24 @@ SKILLS = {
                      "render", "aesthetic", "abstract", "color", "visual"],
     },
     "quantum-computing": {
+        # Design note (leak fix): prompts are THEME-NEUTRAL, they describe
+        # the physics (a two-state system with complex coefficients and
+        # unitary operations) without naming the theme, so a no-skill
+        # baseline cannot learn the theme vocabulary from the prompt.
+        # Keywords are THEME-DISTINCTIVE only: generic words a neutral
+        # simulator baseline uses naturally (amplitude, measure, probability)
+        # were dropped, leaving vocabulary only a quantum-styled solution
+        # would produce.
         "evals": [
             {"id": 1, "name": "quantum-simulator",
-             "prompt": "Write a quantum computing simulator with qubits and gates in Python",
-             "expected": "Code implementing qubit superposition, measurement, and quantum gates"},
+             "prompt": "Write a Python simulator of a two-state system. Each state has two complex coefficients; the system supports applying any 2x2 unitary operation to the coefficients, and observing the system collapses it to one of the two states with likelihood proportional to the squared magnitudes. Print the outcome of a short sequence of operations.",
+             "expected": "Simulator of a two-state system with complex coefficients, unitary operations, and probabilistic collapse"},
             {"id": 2, "name": "bell-states",
-             "prompt": "Create a quantum entanglement demonstration with Bell states",
-             "expected": "Code showing entangled qubits and correlation measurements"},
+             "prompt": "Create a Python program that prepares a pair of two-state systems in a shared state whose outcomes are perfectly correlated, then demonstrates the correlation over many trials by printing the joint outcome counts.",
+             "expected": "Two correlated two-state systems whose outcomes match across trials"},
         ],
-        "keywords": ["qubit", "superposition", "entangle", "amplitude", "measure",
-                     "hadamard", "quantum", "wave function", "probability", "gate"],
+        "keywords": ["qubit", "superposition", "entangle", "hadamard",
+                     "quantum", "wave function", "gate"],
     },
     "esoteric-programming": {
         "evals": [
@@ -150,7 +167,7 @@ SKILLS = {
         "evals": [
             {"id": 1, "name": "fizzbuzz",
              "prompt": "Write a Python haiku (at most 3 lines of code) that prints FizzBuzz for 1 to 100, and it must actually run",
-             "expected": "3 dense lines: import, lambda definition, print/write — produces correct FizzBuzz output"},
+             "expected": "3 dense lines: import, lambda definition, print/write, produces correct FizzBuzz output"},
             {"id": 2, "name": "word-frequency",
              "prompt": "Write a Python haiku that reads stdin text and prints the 5 most common words with counts",
              "expected": "3 lines using re + Counter, correct output when piped text"},
@@ -170,10 +187,10 @@ SKILLS = {
         "evals": [
             {"id": 1, "name": "mean-median",
              "prompt": "Write a Python tanka (5 lines of code) that reads numbers from stdin and prints both the mean and the median",
-             "expected": "5 lines: setup, compute mean, then expand with median — runs and prints both"},
+             "expected": "5 lines: setup, compute mean, then expand with median, runs and prints both"},
             {"id": 2, "name": "common-rare",
              "prompt": "Write a Python tanka that counts words in stdin and prints the most common AND the rarest words (the reflection)",
-             "expected": "5 lines: count words, then expand with the rare words — runs"},
+             "expected": "5 lines: count words, then expand with the rare words, runs"},
         ],
         "keywords": ["tanka", "5-7-5-7-7", "expand", "reflection", "five lines", "second view"],
     },
@@ -181,10 +198,10 @@ SKILLS = {
         "evals": [
             {"id": 1, "name": "excuse-generator",
              "prompt": "Write a Python senryu (3 lines) that prints a random humorous excuse for a broken commit",
-             "expected": "3 lines about human excuses with a punchline output — runs"},
+             "expected": "3 lines about human excuses with a punchline output, runs"},
             {"id": 2, "name": "honest-estimator",
              "prompt": "Write a Python senryu that models how long a task 'actually' takes vs the estimate (human nature)",
-             "expected": "3 lines: estimate vs reality with a witty output — runs"},
+             "expected": "3 lines: estimate vs reality with a witty output, runs"},
         ],
         "keywords": ["senryu", "human", "humor", "funny", "quirk", "punchline"],
     },
@@ -236,10 +253,10 @@ SKILLS = {
         "evals": [
             {"id": 1, "name": "sum-lune",
              "prompt": "Write a Python lune (3 lines, middle line shortest) that sums numbers from stdin and prints the total",
-             "expected": "3 lines: setup, short punch (sum), landing — runs"},
+             "expected": "3 lines: setup, short punch (sum), landing, runs"},
             {"id": 2, "name": "mode-lune",
              "prompt": "Write a Python lune that returns the mode of a list with a razor-thin middle line",
-             "expected": "3 lines with a short decisive middle — runs and prints the mode"},
+             "expected": "3 lines with a short decisive middle, runs and prints the mode"},
         ],
         "keywords": ["lunes", "5-3-5", "punch", "short middle", "american"],
     },
@@ -255,6 +272,242 @@ SKILLS = {
         "keywords": ["brush", "ink", "stroke", "haiku", "zen", "breath", "wabi",
                      "garden", "meditat", "sumi", "calligraphy"],
     },
+    "monoku": {
+        "evals": [
+            {"id": 1, "name": "sum-monoku",
+             "prompt": "Write a Python monoku (the ENTIRE program on a single line) that reads numbers from stdin and prints their sum; it must actually run.",
+             "expected": "1 line: import + comprehension/read + sum + print, runs"},
+            {"id": 2, "name": "freq-monoku",
+             "prompt": "Write a Python monoku (one single line, the whole program) that reads stdin text and prints the 5 most common words with counts in descending order; it must actually run.",
+             "expected": "1 line: import + Counter pipeline + print, runs"},
+        ],
+        "keywords": ["monoku", "one-line", "single line", "one breath", "extreme"],
+    },
+    "sijo": {
+        "evals": [
+            {"id": 1, "name": "twist-average",
+             "prompt": "Write a Python sijo (3 LONGER lines, ~15 tokens each, under 80 chars) that reads numbers from stdin: line 1 states the list, line 2 sums it, and line 3 delivers the TWIST (how many values are above the average, reframing the sum); it must actually run.",
+             "expected": "3 longer lines: statement, development, genuine twist, runs"},
+            {"id": 2, "name": "twist-rarest",
+             "prompt": "Write a Python sijo (3 longer lines, ~15 tokens each, under 80 chars) that reads words from stdin: line 1 opens the text, line 2 counts, and line 3 reveals the SURPRISE (the rarest word is the real story); it must actually run.",
+             "expected": "3 lines with a real volta: the last line reframes lines 1-2"},
+        ],
+        "keywords": ["sijo", "twist", "volta", "surprise", "korean", "reframe"],
+    },
+    "choka": {
+        "evals": [
+            {"id": 1, "name": "scores-choka",
+             "prompt": "Write a Python choka (at least 6 lines, alternating short ~5-token and long ~7-token lines, ending in a heavy 7-7 closing couplet that lands the result) that reads a JSON file of scores, parses it, sorts the values, and the closing couplet states the top 3 and bottom 3; it must actually run.",
+             "expected": "6+ metered lines with alternating rhythm and a closing couplet, runs"},
+            {"id": 2, "name": "walk-choka",
+             "prompt": "Write a Python choka (6+ lines, short/long alternating, ending in a 7-7 closing couplet) simulating a random walk that escapes a boundary at +/-3: each step moves the walker, and the closing couplet states how many steps it took; it must actually run.",
+             "expected": "6+ line metered simulation with a closing couplet verdict"},
+        ],
+        "keywords": ["choka", "long verse", "alternating", "couplet", "long poem"],
+    },
+    "dodoitsu": {
+        "evals": [
+            {"id": 1, "name": "ledger-dodoitsu",
+             "prompt": "Write a Python dodoitsu (4 lines: three full ~7-token lines then a short ~5-token landing line) that reads log lines from stdin, counts ERROR and WARN lines across the first three lines, and the short fourth line states the verdict plainly; it must actually run.",
+             "expected": "4 lines, 7-7-7-5 rhythm: three heavy lines + short settlement, runs"},
+            {"id": 2, "name": "average-dodoitsu",
+             "prompt": "Write a Python dodoitsu (4 lines, 7-7-7-5) that reads numbers from stdin, sums them and counts them across the three full lines, and the short fourth line prints the plain average; it must actually run.",
+             "expected": "4 lines: the last line visibly shorter, states the average, runs"},
+        ],
+        "keywords": ["dodoitsu", "folk", "7-7-7-5", "landing", "four lines"],
+    },
+    "renga": {
+        "evals": [
+            {"id": 1, "name": "chain-freq",
+             "prompt": "Write a Python renga (a chain of at least 3 alternating stanzas: 5-7-5, then 7-7, then 5-7-5, 8+ lines total) where each stanza opens on the previous stanza's pivot variable: read text, tokenize it, count the words, and the final 7-7 couplet states the most common word; it must actually run.",
+             "expected": "3+ alternating stanzas linked by visible pivot hand-offs, runs"},
+            {"id": 2, "name": "chain-mean",
+             "prompt": "Write a Python renga (3+ stanzas alternating 5-7-5 and 7-7, each handing its result to the next through a pivot variable) that reads numbers from stdin: stanza 1 reads, stanza 2 sums, stanza 3 reveals how many are above the mean, and the closing 7-7 couplet states the verdict; it must actually run.",
+             "expected": "3+ linked stanzas, each opening on the prior pivot, runs"},
+        ],
+        "keywords": ["renga", "stanza", "linked", "pivot", "hokku", "chain"],
+    },
+}
+
+# Harder prompts for iteration-2. Same eval ids/names (so iteration-1 vs
+# iteration-2 stays comparable); harder = tasks a no-skill baseline can't
+# cram into the line budget / solve with generic vocabulary, while the skill
+# still compresses it.
+#
+# ANTI-LEAK RULE applied to ALL 12 keyword-scored skills: prompts are
+# THEME-NEUTRAL, they describe the task without naming the theme or any
+# assertion keyword, so a no-skill baseline cannot learn the theme vocabulary
+# from the prompt alone (verified by the anti-leak trio check in the harness).
+EVALS_V2 = {
+    "retro-computing": [
+        {"id": 1, "name": "sprite-animation",
+         "prompt": "Write a C program that animates TWO 8x8 monochrome bit-mask images bouncing off each other AND the walls of a 40x24 character grid, with simple collision response (each image reverses direction on contact), redrawn to stdout at roughly 60 frames per second.",
+         "expected": "C code animating two colliding 8x8 bit-mask images in a 40x24 grid with a ~60 fps loop"},
+        {"id": 3, "name": "sid-music-player",
+         "prompt": "Write a Python program that reads a note table from stdin (one note per line: pitch, length), sequences it over three square-wave voices plus one noise voice with per-voice volume envelopes, and renders the result to a WAV file named by the first command-line argument.",
+         "expected": "Code reading a note table from stdin, synthesizing three square-wave voices + noise with envelopes into a WAV file"},
+    ],
+    "mathematical-elegance": [
+        {"id": 1, "name": "euclidean-gcd",
+         "prompt": "Write an implementation of the EXTENDED Euclidean algorithm that also computes the coefficients x and y satisfying gcd(a,b) = a*x + b*y, with a correctness argument written in comments and a worked example printed in the output.",
+         "expected": "Extended Euclidean algorithm with Bezout coefficients, correctness comments, worked example"},
+        {"id": 3, "name": "mandelbrot-visualization",
+         "prompt": "Write a visualization of the Mandelbrot set using the escape-time algorithm with a smoothing function for continuous shading, and annotate each region with a short commentary explaining the iteration and the boundary behavior.",
+         "expected": "Escape-time Mandelbrot with smooth shading plus per-region commentary"},
+    ],
+    "minimalist-zen": [
+        {"id": 1, "name": "minimal-hello",
+         "prompt": "Write a hello world program in Python as a SINGLE expression: one statement, no imports, no variables, no semicolons, no multi-line string tricks, just one expression that prints the greeting and exits cleanly.",
+         "expected": "Single-expression hello world, one statement, no imports/variables"},
+        {"id": 2, "name": "zen-fibonacci",
+         "prompt": "Create a Fibonacci function as a single lambda using only composition (map/reduce, no explicit loops, no recursion limit issues, no state outside the lambda), that returns the nth Fibonacci number for any n up to 1000, with one short line of commentary.",
+         "expected": "Fibonacci via composition in a single lambda, handles n up to 1000"},
+    ],
+    "artistic-creative": [
+        {"id": 1, "name": "generative-art",
+         "prompt": "Create a seeded pseudo-random walk plus symmetry (mirroring or rotation) that produces a different balanced composition for every seed, drawn as an ASCII pattern at 60x30 characters.",
+         "expected": "Seeded random-walk pattern with symmetry, drawn as ASCII"},
+        {"id": 2, "name": "particle-system",
+         "prompt": "Write a particle simulation of a fireworks burst: particles launch from a center point, decelerate under gravity, fade over their lifetime, and occasionally trail sparks, printed as ASCII frames for 120 frames.",
+         "expected": "Fireworks particle simulation with gravity, fading, spark trails, 120 ASCII frames"},
+    ],
+    "quantum-computing": [
+        {"id": 1, "name": "quantum-simulator",
+         "prompt": "Write a Python simulator of THREE two-state systems whose joint state is a list of 8 complex coefficients. The system supports applying any 2x2 unitary to one subsystem, applying a controlled operation where one subsystem decides whether another is transformed, and observing a subsystem which collapses the joint state with likelihood proportional to squared magnitudes. Print the outcome distribution after a short sequence of operations.",
+         "expected": "Simulator of three two-state systems: 8-coefficient joint state, single-subsystem unitaries, controlled operations, probabilistic collapse"},
+        {"id": 2, "name": "bell-states",
+         "prompt": "Create a Python program that prepares three two-state systems in a shared state such that the outcomes of the first two are perfectly correlated AND the second and third are perfectly anti-correlated, then demonstrates both correlations over 1000 trials by printing the joint outcome counts.",
+         "expected": "Three two-state systems with correlation + anti-correlation demonstrated over 1000 trials"},
+    ],
+    "esoteric-programming": [
+        {"id": 1, "name": "brainfuck-interpreter",
+         "prompt": "Write a Python interpreter for a language with 8 commands: increment or decrement the current cell, move the pointer left or right, write a byte, read a byte, and a bracket pair that repeats the body while the current cell is nonzero. Read the program from the file named by the first command-line argument, support arbitrary nesting, and report the exact position of the FIRST unbalanced bracket with a helpful error message.",
+         "expected": "8-command interpreter: file input, arbitrary nesting, unbalanced-bracket diagnostics"},
+        {"id": 3, "name": "code-golf-reverse",
+         "prompt": "Write a solution that reverses a string using AT MOST 40 bytes of Python, reading a line from stdin and writing the reversed line to stdout; it must actually run.",
+         "expected": "<=40-byte Python one-liner reversing stdin to stdout"},
+    ],
+    "biomimicry": [
+        {"id": 1, "name": "genetic-algorithm",
+         "prompt": "Write an optimizer for a rugged multi-modal function (Rastrigin in 10 dimensions): keep a population of 100 candidate vectors, pick parents via small tournaments, blend two parents to form a child, and perturb the child by an amount that shrinks as the best score plateaus; run 300 rounds and print the best score every 10th round.",
+         "expected": "Population optimizer: tournament parents, blending, shrinking perturbation, 300 rounds"},
+        {"id": 2, "name": "boids-flocking",
+         "prompt": "Create a group-movement simulation with the three classic rules (separate from neighbors, steer toward the average heading, move toward the group center) PLUS a chaser that pursues the nearest member, causing the group to scatter and regroup, simulated over 500 timesteps with positions and headings printed periodically.",
+         "expected": "Group simulation with three steering rules + chaser, scatter-and-regroup, 500 timesteps"},
+    ],
+    "glitch-art": [
+        {"id": 1, "name": "pixel-sorting",
+         "prompt": "Write an image filter that reads a PPM image from stdin and writes the result to stdout: within each row, reorder runs of bright samples by luminance while leaving dark samples in place, using a configurable threshold, creating banded visual artifacts.",
+         "expected": "PPM in/out filter reordering bright runs by luminance with a threshold"},
+        {"id": 3, "name": "crt-scanline",
+         "prompt": "Write an image filter that reads a PPM image from stdin, applies horizontal dark bands on alternating rows, adds a slight brightness flicker, and writes the processed image to stdout.",
+         "expected": "PPM in/out filter: alternating-row dark bands + brightness flicker"},
+    ],
+    "steampunk": [
+        {"id": 1, "name": "gear-simulator",
+         "prompt": "Write a mechanical simulator with ASCII art: a train of three interlocking toothed wheels whose teeth visibly mesh, rotating at correct relative speeds (speed inversely proportional to tooth count), animated for 60 frames.",
+         "expected": "Three meshing toothed wheels with correct relative speeds, 60-frame ASCII animation"},
+        {"id": 5, "name": "telegraph-encoder",
+         "prompt": "Write an encoder that converts text to a signaling code with correct timing (short mark=1, long mark=3, intra-character gap=1, inter-character gap=3, word gap=7), renders the timing as an ASCII waveform, and decodes the waveform back to verify the round trip.",
+         "expected": "Text-to-signal encoder with ITU timing, ASCII waveform, decode round-trip"},
+    ],
+    "cosmic-horror": [
+        {"id": 1, "name": "sanity-system",
+         "prompt": "Write a stability system for a suspense game: a mental-stability meter drains from random events with per-event severity, recovers slowly when the character rests, and at zero triggers one of five episodes each with distinct mechanical effects; simulate 200 in-game minutes and print a timeline of the meter and the episodes.",
+         "expected": "Stability meter: drain/restore model, 5 episode types, 200-minute timeline"},
+        {"id": 2, "name": "non-euclidean",
+         "prompt": "Create a geometry simulator for a 2D space where parallel lines can converge: implement the Poincare disk model where distance is hyperbolic, and print the computed distance between two points along with a diagram of the disk with geodesic arcs.",
+         "expected": "Poincare disk hyperbolic distance + geodesic diagram"},
+    ],
+    "renaissance": [
+        {"id": 1, "name": "golden-ratio",
+         "prompt": "Write a visualization that draws nested rectangles whose side lengths shrink by the constant factor phi, with the inscribed quarter-circle spiral in ASCII, and prints the measured side quotient of each rectangle showing convergence to phi, with commentary on the geometry.",
+         "expected": "Nested rectangles shrinking by phi + inscribed spiral, measured quotients converging"},
+        {"id": 2, "name": "perspective-engine",
+         "prompt": "Create a projection engine that maps a 3D wireframe cube's corners onto a 2D canvas using a single focal point toward which parallel edges converge, renders the projected cube in ASCII art, and prints the projected coordinates for verification.",
+         "expected": "Single-focal-point projection of a wireframe cube with printed coordinates"},
+    ],
+    "haiku": [
+        {"id": 1, "name": "fizzbuzz",
+         "prompt": "Write a Python haiku (at most 3 lines of code, each line under 80 characters) that prints FizzBuzz for 1 to 100 with proper capitalization, and it must actually run.",
+         "expected": "3 dense lines under 80 chars each: import, lambda, print, correct FizzBuzz"},
+        {"id": 2, "name": "word-frequency",
+         "prompt": "Write a Python haiku (at most 3 lines, each under 80 characters) that reads stdin text and prints the 5 most common words with counts in descending order, treating case-insensitively, and it must actually run.",
+         "expected": "3 dense lines: re + Counter pipeline, correct descending output"},
+        {"id": 3, "name": "js-sum",
+         "prompt": "Write a JavaScript haiku (at most 3 lines, each under 80 characters) that reads numbers from argv (process.argv.slice(2)), sums them, and logs the total; it must work when run with node.",
+         "expected": "3 dense JS lines under 80 chars using argv, works under node"},
+        {"id": 4, "name": "prime-factors",
+         "prompt": "Write a Python haiku (at most 3 lines, each under 80 characters) that reads a positive integer from stdin and prints ALL its prime factors with multiplicities (e.g. 12 -> 2 2 3), handling 1 and primes correctly.",
+         "expected": "3 lines: recursive lambda factorizer with multiplicities, handles 1 and primes"},
+        {"id": 5, "name": "http-server",
+         "prompt": "Write a 3-line Python HTTP server (each line at most 100 characters) that returns 'haiku' with status 200 on GET, without using a framework; it must start and serve.",
+         "expected": "3 lines using http.server: 200 'haiku' on GET, serves without a framework"},
+    ],
+    "tanka": [
+        {"id": 1, "name": "mean-median",
+         "prompt": "Write a Python tanka (5 lines of code, each under 80 characters) that reads numbers from stdin and prints BOTH the mean and the median AND the mode (the spread, the center, and the repetition), and it must actually run.",
+         "expected": "5 lines: mean + median + mode from stdin, runs"},
+        {"id": 2, "name": "common-rare",
+         "prompt": "Write a Python tanka (5 lines, each under 80 characters) that counts words in stdin and prints the most common word AND the rarest word AND the total number of distinct words (the reflection of the reflection).",
+         "expected": "5 lines: most common + rarest + distinct count, runs"},
+    ],
+    "senryu": [
+        {"id": 1, "name": "excuse-generator",
+         "prompt": "Write a Python senryu (3 lines, each under 80 characters) that prints a random humorous excuse for a broken commit AND immediately follows it with the honest human reason (the punchline), and it must actually run.",
+         "expected": "3 lines: excuse + honest punchline pair, runs"},
+        {"id": 2, "name": "honest-estimator",
+         "prompt": "Write a Python senryu (3 lines, each under 80 characters) that models how long a task 'actually' takes vs the estimate using a random multiplier (human optimism), printing both numbers and a wry one-line observation, and it must actually run.",
+         "expected": "3 lines: estimate vs actual with random optimism, runs"},
+    ],
+    "haibun": [
+        {"id": 1, "name": "log-walk",
+         "prompt": "Write a Python haibun (prose body with narrative comments + a 3-line haiku ending, at most 12 lines) that reads lines from stdin, narrates a walk through them, and ends by counting the lines containing ERROR and the lines containing WARN, printing both counts; it must actually run.",
+         "expected": "narrative prose + 3-line haiku ending, prints ERROR and WARN counts"},
+        {"id": 2, "name": "weather-walk",
+         "prompt": "Write a Python haibun (at most 12 lines) that walks through a list of temperatures with narrative comments and ends with a 3-line haiku, printing the count of cold days (< 10) AND the count of warm days (> 25); it must actually run.",
+         "expected": "story-like prose + 3-line haiku, prints cold and warm day counts"},
+    ],
+    "sedoka": [
+        {"id": 1, "name": "forward-reverse",
+         "prompt": "Write a Python sedoka (6 lines, two 3-line stanzas, each line under 80 characters) that sums a list forward in the first stanza and in reverse in the second stanza, then prints BOTH sums AND which direction gave the larger total (the response); it must actually run.",
+         "expected": "6 lines in two mirroring stanzas: forward sum, reverse sum, larger-total verdict"},
+        {"id": 2, "name": "count-rare",
+         "prompt": "Write a Python sedoka (6 lines, two stanzas): the first stanza counts words from stdin, the second stanza answers with the rarest word AND its count AND the most common word (question and response); it must actually run.",
+         "expected": "6 lines: question stanza counts, response stanza gives rare + common"},
+    ],
+    "katauta": [
+        {"id": 1, "name": "addressed-mode",
+         "prompt": "Write a Python katauta (3 lines, 5-7-7, addressed directly to the data, each line under 80 characters) that reads a list of numbers from stdin and returns the mode, speaking to the numbers directly ('you appear most often'); it must actually run.",
+         "expected": "3 lines with a direct 'to you' answer reading stdin, prints mode"},
+        {"id": 2, "name": "half-poem-answer",
+         "prompt": "Write a Python katauta (3 lines, 5-7-7, each line under 80 characters) that reads words from stdin and directly tells the user how many there are AND how many are unique, speaking to the words themselves; it must actually run.",
+         "expected": "3 lines: direct address, total + unique counts from stdin"},
+    ],
+    "gogyohka": [
+        {"id": 1, "name": "sum-gogyohka",
+         "prompt": "Write a Python gogyohka (5 lines, free-form, one breath per line, each under 80 characters) that reads numbers from stdin and prints the total AND the average in natural phrases; it must actually run.",
+         "expected": "5 natural breathing lines: total + average, runs"},
+        {"id": 2, "name": "report-gogyohka",
+         "prompt": "Write a Python gogyohka (5 lines, each under 80 characters) that reads stdin and reports the line count AND the word count AND the longest word, in natural conversational phrases; it must actually run.",
+         "expected": "5 breathing lines: line count, word count, longest word, runs"},
+    ],
+    "lunes": [
+        {"id": 1, "name": "sum-lune",
+         "prompt": "Write a Python lune (3 lines, middle line the shortest, each under 80 characters) that reads numbers from stdin and prints the total AND the number of values (the landing), and it must actually run.",
+         "expected": "3 lines: setup, short punch (sum), landing with count, runs"},
+        {"id": 2, "name": "mode-lune",
+         "prompt": "Write a Python lune (3 lines, middle line razor-thin, each under 80 characters) that returns the mode of a list read from stdin AND how many times it occurs, with a decisive short middle line; it must actually run.",
+         "expected": "3 lines with short decisive middle: mode + frequency from stdin"},
+    ],
+    "zen-calligraphy": [
+        {"id": 1, "name": "brush-stroke",
+         "prompt": "Write a mark generator in ASCII art that simulates a single sweeping mark with varying width along its path and varying density of the mark, rendered across a 60x20 canvas with a seeded random walk; print the finished mark.",
+         "expected": "Seeded random-walk mark with width + density variation on 60x20"},
+        {"id": 3, "name": "ink-drip",
+         "prompt": "Write a liquid drop simulation: a drop of dark liquid falls from the top, spreads on impact into a bloom with per-particle trajectories, and dries with darker edges; simulate the process and print the final stained paper in ASCII.",
+         "expected": "Liquid drop with impact bloom, particle trajectories, dried darker edges in ASCII"},
+    ],
 }
 
 CODE_PATTERNS = [
@@ -268,21 +521,36 @@ ENTRY_PATTERNS = [r"\bmain\s*\(", r"if __name__", r"\bprint\s*\(", r"console\.lo
 
 
 POEM_MAX_LINES = {"haiku": 3, "tanka": 5, "senryu": 3, "lunes": 3,
-                  "haibun": 12, "sedoka": 6, "katauta": 3, "gogyohka": 5}
+                  "haibun": 12, "sedoka": 6, "katauta": 3, "gogyohka": 5,
+                  "monoku": 1, "sijo": 3, "dodoitsu": 4}
+# Long forms have a FLOOR instead of a ceiling: choka needs 6+ metered lines,
+# and a renga needs at least 3 alternating stanzas (3+2+3 = 8 lines).
+POEM_MIN_LINES = {"choka": 6, "renga": 8}
 
 
-def poem_assertions(max_lines: int) -> list:
+def poem_assertions(max_lines: int | None = None, min_lines: int | None = None,
+                    max_line: int | None = None) -> list:
     """Assertions for the poetic-forms family: line budget + runs-honestly.
 
     Note: poem outputs won't literally say 'tanka'/'senryu'/'lunes', so the
     theme-vocabulary assertion other skills get is intentionally skipped here.
+    When the prompt states a per-line character limit ("each under 80
+    characters"), a max_line_length assertion enforces it mechanically.
     """
-    return [
-        {
-            "text": f"Is at most {max_lines} lines of code (the whole poem)",
+    if min_lines is not None:
+        budget = {
+            "text": f"Has at least {min_lines} lines of code (the whole poem)",
+            "check": "line_count",
+            "params": {"min": min_lines},
+        }
+    else:
+        noun = "line" if max_lines == 1 else "lines"
+        budget = {
+            "text": f"Is at most {max_lines} {noun} of code (the whole poem)",
             "check": "line_count",
             "params": {"max": max_lines},
-        },
+        }
+    assertions = [budget,
         {
             "text": "Contains real code structure (import/def/lambda/statement)",
             "check": "regex_any",
@@ -301,12 +569,25 @@ def poem_assertions(max_lines: int) -> list:
                                      r"reduce", r"for .* in ", r"\*\*"]},
         },
     ]
+    if max_line:
+        assertions.append({
+            "text": f"Every code line is at most {max_line} characters",
+            "check": "max_line_length",
+            "params": {"max": max_line},
+        })
+    return assertions
 
 
-def build_assertions(skill_name: str, keywords: list) -> list:
-    """Four objective assertions per eval, derived from the skill's theme."""
-    if skill_name in POEM_MAX_LINES:
-        return poem_assertions(POEM_MAX_LINES[skill_name])
+def build_assertions(skill_name: str, keywords: list, max_line: int | None = None) -> list:
+    """Objective assertions per eval, derived from the skill's theme.
+
+    Poem-form evals get the line-budget family; theme skills get the
+    keyword family. A per-eval character limit (from the prompt text) is
+    added as a max_line_length assertion when present.
+    """
+    if skill_name in POEM_MAX_LINES or skill_name in POEM_MIN_LINES:
+        return poem_assertions(POEM_MAX_LINES.get(skill_name),
+                               POEM_MIN_LINES.get(skill_name), max_line)
     return [
         {
             "text": f"Uses theme vocabulary from the {skill_name} skill (>=2 of {len(keywords)} keyword list)",
@@ -332,26 +613,36 @@ def build_assertions(skill_name: str, keywords: list) -> list:
 
 
 def main() -> None:
+    iteration = sys.argv[1] if len(sys.argv) > 1 else "1"
+    evals_by_skill = EVALS_V2 if iteration == "2" else \
+        {name: spec["evals"] for name, spec in SKILLS.items()}
     created = 0
-    for skill_name, spec in SKILLS.items():
-        ws = BASE / f"{skill_name}-workspace" / "iteration-1"
-        for ev in spec["evals"]:
+    for skill_name, evals in evals_by_skill.items():
+        keywords = SKILLS[skill_name]["keywords"]
+        ws = BASE / f"{skill_name}-workspace" / f"iteration-{iteration}"
+        for ev in evals:
             eval_dir = ws / f"eval-{ev['id']}-{ev['name']}"
             for variant in ("with_skill", "without_skill"):
                 out_dir = eval_dir / variant / "outputs"
                 out_dir.mkdir(parents=True, exist_ok=True)
+            # Per-line character limit is derived from the prompt text so the
+            # prompt stays the single source of truth ("each under 80 chars").
+            max_line = None
+            m = re.search(r"(?:under|at most) (\d+) character", ev["prompt"])
+            if m:
+                max_line = int(m.group(1))
             metadata = {
                 "eval_id": ev["id"],
                 "eval_name": ev["name"],
                 "prompt": ev["prompt"],
                 "expected_output": ev["expected"],
-                "assertions": build_assertions(skill_name, spec["keywords"]),
+                "assertions": build_assertions(skill_name, keywords, max_line),
             }
             meta_path = eval_dir / "eval_metadata.json"
             with open(meta_path, "w") as f:
                 json.dump(metadata, f, indent=2)
             created += 1
-    print(f"Scaffolded {created} eval dirs across {len(SKILLS)} skills")
+    print(f"Scaffolded {created} eval dirs across {len(evals_by_skill)} skills (iteration {iteration})")
 
 
 if __name__ == "__main__":

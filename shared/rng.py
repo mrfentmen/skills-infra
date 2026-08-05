@@ -1,5 +1,5 @@
 """
-rng.py — shared seeded-randomness helper for themed skills.
+rng.py, shared seeded-randomness helper for themed skills.
 
 Provides a small deterministic PRNG plus value noise, so generative skills
 don't each reimplement `random` seeding and noise by hand. Copy next to your

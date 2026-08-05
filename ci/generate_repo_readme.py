@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate the README.md for a per-skill GitHub repo: not just the
-description, but a demo — a realistic usage prompt plus a taste of the
+description, but a demo: a realistic usage prompt plus a taste of the
 code style straight from the skill's own SKILL.md.
 
 Usage:
@@ -16,6 +16,7 @@ Reads:
 If out-file is omitted, prints the README to stdout.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,10 +24,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QUERIES = ROOT / "evals-infra" / "legacy" / "trigger_eval_queries.json"
 
+# GitHub owner for the per-repo Actions badge. Defaults to the account that
+# owns the skill repos (mrfentmen); overridable via the GITHUB_REPOSITORY_OWNER
+# env var (GitHub Actions sets it automatically), so the generator stays
+# portable if the repos ever move accounts.
+OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "mrfentmen")
+
+# Workflow file name inside every per-skill repo (see push_all_skills.sh).
+WORKFLOW_FILE = "audit-and-package.yml"
+
 MAX_SAMPLE_LINES = 20
 
 
 def frontmatter_desc(text: str) -> str:
+    # NOTE: keep the description-parsing logic in sync with
+    # evals-infra/static_skill_audit.py (both stay standalone because they
+    # are snapshotted into per-repo .github/scripts/).
     m = re.search(r"^---\s*\n(.*?)\n---", text, re.DOTALL)
     if not m:
         return ""
@@ -62,7 +75,9 @@ def style_sample(text: str) -> tuple[str, str]:
     lang, code = chosen.group(1), chosen.group(2).rstrip()
     code_lines = code.split("\n")
     if len(code_lines) > MAX_SAMPLE_LINES:
-        code = "\n".join(code_lines[:MAX_SAMPLE_LINES]) + "\n# …"
+        # language-agnostic truncation marker (not a comment char, which
+        # would be invalid syntax in half the languages)
+        code = "\n".join(code_lines[:MAX_SAMPLE_LINES]) + "\n…"
     return lang or "text", code
 
 
@@ -72,8 +87,9 @@ def usage_prompt(skill: str) -> str:
         for q in data["skills"][skill]["eval_queries"]:
             if q["should_trigger"]:
                 return q["query"]
-    except Exception:
-        pass
+    except (FileNotFoundError, KeyError, json.JSONDecodeError) as e:
+        print(f"warning: usage prompt fallback for {skill} ({e})",
+              file=sys.stderr)
     return f"Write a {skill.replace('-', ' ')} program"
 
 
@@ -85,8 +101,17 @@ def build(skill_dir: Path) -> str:
     lang, code = style_sample(text)
     prompt = usage_prompt(name)
 
+    # Audit & Package status badge: native GitHub workflow badge (renders for
+    # the signed-in owner on private repos; the image is fetched with the
+    # viewer's session cookie) linking to the repo's Actions tab.
+    badge = (f"[![Audit & Package](https://github.com/{OWNER}/{name}/actions/workflows/"
+             f"{WORKFLOW_FILE}/badge.svg)]"
+             f"(https://github.com/{OWNER}/{name}/actions)")
+
     out = [f"# {name}", ""]
-    out.append(f"A Claude Code skill: {desc}")
+    out.append(badge)
+    out.append("")
+    out.append(f"A coding skill: {desc}")
     out.append("")
     out.append("## Usage")
     out.append("")
@@ -106,21 +131,21 @@ def build(skill_dir: Path) -> str:
     out.append("")
     out.append("## What's inside")
     out.append("")
-    out.append("- `SKILL.md` — the skill definition (philosophy, patterns,"
+    out.append("- `SKILL.md`: the skill definition (philosophy, patterns,"
                " boundaries, checkable requirements)")
-    out.append("- `evals/` — eval cases")
-    out.append(f"- `{name}.skill` — packaged single-file skill")
-    out.append("- `shared/` — helper modules (ASCII canvas, box drawing, RNG)")
-    out.append("- `.github/workflows/audit-and-package.yml` — CI: static audit"
+    out.append("- `evals/`: eval cases")
+    out.append(f"- `{name}.skill`: packaged single-file skill")
+    out.append("- `shared/`: helper modules (ASCII canvas, box drawing, RNG)")
+    out.append("- `.github/workflows/audit-and-package.yml`: CI: static audit"
                " + repackage on every push (bad quality fails the run;"
-               " refreshed artifacts are committed back)")
+               " refreshed artifacts are committed back). Status is shown by"
+               " the badge at the top of this README.")
     out.append("")
     out.append("## Install")
     out.append("")
     out.append("Place this folder in your skills directory, or load the "
                f"packaged `{name}.skill`:")
     out.append("")
-    out.append("- **Claude Code**: `.claude/skills/`")
     out.append("- **Codex**: `.codex/skills/`")
     out.append("- **Freebuff**: `.agents/skills/`")
     out.append("")

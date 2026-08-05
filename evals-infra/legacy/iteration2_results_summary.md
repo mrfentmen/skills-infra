@@ -117,4 +117,4 @@ This document summarizes the re-evaluation results for all four skills after imp
 1. Review the detailed outputs in the workspace directories
 2. Consider further improvements based on these results
 3. Package skills for distribution
-4. Test with real AI agents (Claude, Codex) to validate actual output quality
+4. Test with real AI agents (Codex and other coding agents) to validate actual output quality

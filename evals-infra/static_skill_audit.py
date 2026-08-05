@@ -61,6 +61,11 @@ THEME_KEYWORDS = {
     "sedoka": ["sedoka", "stanza", "mirror", "response", "question", "echo"],
     "katauta": ["katauta", "5-7-7", "half", "addressed", "fragment", "falling"],
     "gogyohka": ["gogyohka", "five-line", "free", "breath", "phrase", "meter"],
+    "monoku": ["monoku", "one-line", "single line", "breath", "extreme", "semicolon"],
+    "sijo": ["sijo", "twist", "volta", "korean", "surprise", "reframe"],
+    "choka": ["choka", "couplet", "alternating", "long", "verse", "meter"],
+    "dodoitsu": ["dodoitsu", "folk", "7-7-7-5", "landing", "four lines", "settle"],
+    "renga": ["renga", "stanza", "linked", "pivot", "hokku", "chain"],
 }
 
 LANG_MARKERS = {
@@ -158,7 +163,7 @@ def main() -> None:
         if worst < min_score:
             worst_name = min(results, key=lambda r: r["score"])["skill"]
             print(f"\nGATE FAILED: {worst_name} scored {worst:.2f} < "
-                  f"required {min_score:.2f} — not shipping")
+                  f"required {min_score:.2f}, not shipping")
             sys.exit(1)
         print(f"GATE PASSED: all skills >= {min_score:.2f}")
 

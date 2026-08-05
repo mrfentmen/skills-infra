@@ -65,8 +65,8 @@ SPECS = {
     "retro-computing": {
         "name": "Retro Computing",
         "subject": "retro computing",
-        "tagline": "Return to the era of 8-bit wonder! This skill writes code that feels like it's running on a Commodore 64, a DOS terminal, or a boot sector — constrained hardware, direct memory, and chiptune soul.",
-        "quote": "640K ought to be enough for anybody. — folklore of the 8-bit age",
+        "tagline": "Return to the era of 8-bit wonder! This skill writes code that feels like it's running on a Commodore 64, a DOS terminal, or a boot sector, constrained hardware, direct memory, and chiptune soul.",
+        "quote": "640K ought to be enough for anybody. folklore of the 8-bit age",
         "principles": [
             "**Hardware constraints**: think in kilobytes, cycles, and pixels",
             "**Direct control**: peek and poke your way through memory",
@@ -150,7 +150,7 @@ def pixelate(data, width, height, palette=PALETTE):
     "mathematical-elegance": {
         "name": "Mathematical Elegance",
         "subject": "mathematically elegant",
-        "tagline": "Code as mathematical poetry — where each function is a theorem and every loop an elegant descent.",
+        "tagline": "Code as mathematical poetry, where each function is a theorem and every loop an elegant descent.",
         "quote": "The elegance of mathematics is not in its difficulty, but in its inevitability.",
         "principles": [
             "**Purity**: functions without side effects, results without surprises",
@@ -181,7 +181,7 @@ def pixelate(data, width, height, palette=PALETTE):
             ("Mandelbrot Commentary", """def mandelbrot(c, max_iter=100):
     \"\"\"Membership in the Mandelbrot set.
     z_{n+1} = z_n^2 + c. If |z_n| escapes 2, c is not in the set.
-    The boundary is where order gives way to chaos — infinite
+    The boundary is where order gives way to chaos, infinite
     complexity from one quadratic equation.\"\"\"
     z = 0j
     for n in range(max_iter):
@@ -191,7 +191,7 @@ def pixelate(data, width, height, palette=PALETTE):
     return max_iter"""),
             ("Tower of Hanoi", """def hanoi(n, source, target, spare):
     \"\"\"Move n disks. Insight: to free the largest disk, first move
-    n-1 disks onto the spare peg — a recursive reduction with a
+    n-1 disks onto the spare peg, a recursive reduction with a
     one-line invariant.\"\"\"
     if n == 0:
         return
@@ -225,8 +225,8 @@ def pixelate(data, width, height, palette=PALETTE):
     "minimalist-zen": {
         "name": "Minimalist Zen",
         "subject": "minimalist",
-        "tagline": "Write the fewest lines that say everything — code as stillness.",
-        "quote": "If you can't explain it simply, you don't understand it well enough. — Einstein, probably",
+        "tagline": "Write the fewest lines that say everything, code as stillness.",
+        "quote": "If you can't explain it simply, you don't understand it well enough. Einstein, probably",
         "principles": [
             "**Essentialism**: if a line can go, it should go",
             "**Clarity over cleverness**: obvious beats impressive",
@@ -282,8 +282,8 @@ HTTPServer(("", 8000), QuietHandler).serve_forever()"""),
     "artistic-creative": {
         "name": "Artistic Creative",
         "subject": "artistic",
-        "tagline": "Code as canvas — generative art, particle light, and the beauty of emergence.",
-        "quote": "Computers are magnificent tools for the realization of our dreams. — a kinder motto",
+        "tagline": "Code as canvas, generative art, particle light, and the beauty of emergence.",
+        "quote": "Computers are magnificent tools for the realization of our dreams. a kinder motto",
         "principles": [
             "**Emergence**: complex beauty from simple rules",
             "**Noise as pigment**: randomness shaped by intent",
@@ -353,7 +353,7 @@ def update(particles, dt=1):
     "esoteric-programming": {
         "name": "Esoteric Programming",
         "subject": "esoteric",
-        "tagline": "Programming languages as performance art — Brainfuck, Befunge, Malbolge, and the glorious one-liner.",
+        "tagline": "Programming languages as performance art, Brainfuck, Befunge, Malbolge, and the glorious one-liner.",
         "quote": "Any sufficiently advanced esolang is indistinguishable from magic.",
         "principles": [
             "**Brevity**: say it in as few tokens as possible",
@@ -420,7 +420,7 @@ def update(particles, dt=1):
     "biomimicry": {
         "name": "Biomimicry",
         "subject": "biomimetic",
-        "tagline": "Algorithms borrowed from life — evolution, swarms, and the wisdom of organisms.",
+        "tagline": "Algorithms borrowed from life, evolution, swarms, and the wisdom of organisms.",
         "quote": "Nature has had billions of years to debug its algorithms.",
         "principles": [
             "**Evolution**: selection, crossover, mutation, fitness",
@@ -489,7 +489,7 @@ def genetic_algorithm(fitness, population, gens=50, rate=0.1):
     "glitch-art": {
         "name": "Glitch Art",
         "subject": "glitch",
-        "tagline": "Break it beautifully — pixel sorting, data bending, and the aesthetic of corruption.",
+        "tagline": "Break it beautifully, pixel sorting, data bending, and the aesthetic of corruption.",
         "quote": "Art is the error in the signal.",
         "principles": [
             "**Corruption as medium**: break files on purpose",
@@ -559,7 +559,7 @@ def bend(data, strength=0.01, seed=3):
     "cosmic-horror": {
         "name": "Cosmic Horror",
         "subject": "cosmic horror",
-        "tagline": "Write code that whispers from the abyss — sanity meters, impossible geometry, and the dread of the infinite.",
+        "tagline": "Write code that whispers from the abyss, sanity meters, impossible geometry, and the dread of the infinite.",
         "quote": "That is not dead which can eternal lie.",
         "principles": [
             "**Dread**: atmosphere over jump scares",
@@ -626,8 +626,8 @@ def bend(data, strength=0.01, seed=3):
     "renaissance": {
         "name": "Renaissance",
         "subject": "renaissance",
-        "tagline": "Code as classical art — the golden ratio, one-point perspective, and the harmony of proportion.",
-        "quote": "Simplicity is the ultimate sophistication. — Leonardo da Vinci",
+        "tagline": "Code as classical art, the golden ratio, one-point perspective, and the harmony of proportion.",
+        "quote": "Simplicity is the ultimate sophistication. Leonardo da Vinci",
         "principles": [
             "**Proportion**: everything relates to everything by ratio",
             "**Harmony**: parts that agree with the whole",

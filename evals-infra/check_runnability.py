@@ -134,21 +134,26 @@ def main() -> None:
         for meta_path in sorted(args.root.glob("*-workspace/iteration-*/eval-*/eval_metadata.json")):
             eval_dir = meta_path.parent
             for variant in ("with_skill", "without_skill"):
-                out_dir = eval_dir / variant / "outputs"
-                files = sorted(f for f in out_dir.glob("*")
-                               if f.suffix.lower() in CODE_EXTS) if out_dir.exists() else []
-                if not files:
-                    continue
-                results = [check_file(f, args.timeout, tmpdirs) for f in files]
-                ran = sum(1 for r in results if r["ran"])
-                checked += len(results)
-                for r in results:
-                    if not r["ran"]:
-                        failed += 1
-                        failures.append(r)
-                (eval_dir / variant / "runnability.json").write_text(json.dumps({
-                    "ran": ran, "total": len(results), "files": results,
-                    "all_run": ran == len(results)}, indent=2))
+                # the canonical outputs/ dir plus any variance-analysis
+                # run-N/outputs dirs (scaffolded with `scaffold_evals.py N R`)
+                out_dirs = [eval_dir / variant / "outputs"]
+                out_dirs += sorted(
+                    (eval_dir / variant).glob("run-*/outputs"))
+                for out_dir in out_dirs:
+                    files = sorted(f for f in out_dir.glob("*")
+                                   if f.suffix.lower() in CODE_EXTS) if out_dir.exists() else []
+                    if not files:
+                        continue
+                    results = [check_file(f, args.timeout, tmpdirs) for f in files]
+                    ran = sum(1 for r in results if r["ran"])
+                    checked += len(results)
+                    for r in results:
+                        if not r["ran"]:
+                            failed += 1
+                            failures.append(r)
+                    (out_dir.parent / "runnability.json").write_text(json.dumps({
+                        "ran": ran, "total": len(results), "files": results,
+                        "all_run": ran == len(results)}, indent=2))
     finally:
         for d in tmpdirs:
             shutil.rmtree(d, ignore_errors=True)

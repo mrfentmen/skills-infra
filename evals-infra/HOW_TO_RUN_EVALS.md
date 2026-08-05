@@ -485,3 +485,92 @@ The redesigned quantum/retro evals pass all three (baselines hit 0).
   heuristic) and the C files (compiled with cc). Two leftover `tune.wav`
   by-product artifacts in iteration-1's sid-music-player output dirs were
   removed so the gate only sees source files.
+
+- **Priority 16 skills, iteration-3 (35 evals): constraint-neutral runs
+  completed.** Design: the 16 priority skills (smoker, no-bullshit,
+  terry-davis + all 13 poetic forms) were re-scaffolded with prompts that
+  describe ONLY the task. No line budgets, no per-line character limits, no
+  form names, no "dense/compact/short" hints. The ASSERTIONS still enforce
+  the form (POEM_MAX_LINES / POEM_MIN_LINES plus the per-eval `max_line`
+  metadata field, which replaces prompt parsing in iteration-3), so a
+  baseline that writes a conventional multi-line solution fails the hidden
+  budget purely because the SKILL compressed it. This isolates the skill's
+  compression value: in iterations 1-2 the prompt itself stated the budget
+  ("write a 3-line haiku"), so a baseline that failed the line-count
+  assertion was partly just not following the prompt. Iteration-3 removes
+  that confound. Results (with-skill vs baseline, all runnable 2/2 except
+  haiku 5/5):
+
+  | skill | with | baseline | delta |
+  |---|---|---|---|
+  | smoker | 1.00 | 0.50 | +0.50 |
+  | no-bullshit | 1.00 | 0.50 | +0.50 |
+  | senryu | 1.00 | 0.60 | +0.40 |
+  | terry-davis | 1.00 | 0.62 | +0.38 |
+  | haiku (5 evals) | 1.00 | 0.72 | +0.28 |
+  | gogyohka / katauta / sedoka / sijo / tanka | 1.00 | 0.70 | +0.30 |
+  | choka / dodoitsu / monoku / renga | 1.00 | 0.75 | +0.25 |
+  | lunes | 1.00 | 0.80 | +0.20 |
+  | haibun | 1.00 | 1.00 | +0.00 |
+
+  Interpretation: with-skill holds 1.00 even though NOTHING in the prompt
+  asks for compression, while every baseline (except haibun) fails the
+  hidden budget by writing conventional multi-line code. The deltas above
+  are therefore attributable to the skill itself, not to prompt
+  compliance. Baseline comparisons vs iteration-2: senryu 0.70 -> 0.60 and
+  gogyohka 0.80 -> 0.70 dropped as the confound was removed; haiku 0.72,
+  tanka 0.70 and lunes 0.80 held steady; haibun's 12-line budget is
+  generous enough that a plain solution still fits (its narrative value
+  stays invisible to mechanical assertions, same caveat as iterations
+  1-2). smoker/no-bullshit/terry-davis are new to the harness in
+  iteration-3 (theme-keyword + structure + comments + entry assertions;
+  keywords are persona-distinctive so a plain baseline scores ~0 on
+  vocabulary).
+
+## Variance analysis (score spread across sampled runs)
+
+`variance_analysis.py` answers "is the skill's 1.00 stable across samples,
+or lucky?" by grading each eval N times per variant and reporting the
+score spread (mean / stdev / range) in `VARIANCE_REPORT.md`.
+
+How it works:
+
+- Scaffold N sampled output dirs per variant:
+  `python3 evals-infra/scaffold_evals.py 3 3` (iteration 3, 3 runs).
+  This creates `<variant>/run-1..N/outputs` beside the canonical
+  `outputs/` dir; `grade_evals.py` keeps grading `outputs/` only, while
+  `variance_analysis.py` grades every `run-N` for spread.
+- Run it: `python3 evals-infra/variance_analysis.py --iteration 3 --runs 3`
+  (optional `--skills a b c`, `--out FILE`). It reuses
+  `grade_evals.grade_run`, so scores are identical to the main pipeline.
+- `check_runnability.py` includes `run-N` dirs, so the sampled outputs
+  are held to the same runs-honestly gate as the canonical ones.
+
+Iteration-3 result (35 evals x 2 variants x 3 runs = 210 sampled outputs;
+472 total outputs runnable):
+
+| skill | with mean | with stdev | baseline mean | baseline stdev | delta |
+|---|---|---|---|---|---|
+| haiku (5 evals) | 1.00 | 0.00 | 0.72 | 0.126 | +0.28 |
+| smoker | 1.00 | 0.00 | 0.50 | 0.000 | +0.50 |
+| no-bullshit | 1.00 | 0.00 | 0.50 | 0.000 | +0.50 |
+| terry-davis | 1.00 | 0.00 | 0.625 | 0.137 | +0.375 |
+| senryu | 1.00 | 0.00 | 0.567 | 0.082 | +0.433 |
+| renga | 1.00 | 0.00 | 0.708 | 0.188 | +0.292 |
+| choka | 1.00 | 0.00 | 0.708 | 0.102 | +0.292 |
+| dodoitsu | 1.00 | 0.00 | 0.792 | 0.102 | +0.208 |
+| gogyohka | 1.00 | 0.00 | 0.767 | 0.197 | +0.233 |
+| katauta | 1.00 | 0.00 | 0.733 | 0.163 | +0.267 |
+| sedoka | 1.00 | 0.00 | 0.733 | 0.163 | +0.267 |
+| sijo | 1.00 | 0.00 | 0.70 | 0.110 | +0.300 |
+| tanka | 1.00 | 0.00 | 0.733 | 0.103 | +0.267 |
+| lunes | 1.00 | 0.00 | 0.80 | 0.000 | +0.200 |
+| monoku | 1.00 | 0.00 | 0.75 | 0.000 | +0.250 |
+| haibun | 1.00 | 0.00 | 0.958 | 0.102 | +0.042 |
+
+Interpretation: with-skill shows ZERO spread (1.00 across all 3 runs of
+all 35 evals), so the compression result is not a lucky sample. Baselines
+show real variance (stdev up to 0.197, ranges up to 0.5), i.e. their
+fractional scores come from occasionally fitting a hidden budget, not from
+a stable capability. The skill's advantage is both real and consistent.
+

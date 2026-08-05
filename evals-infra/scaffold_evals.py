@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-Scaffold iteration-1 eval workspaces for the 12 skills that were never
-evaluated with real with-skill vs. baseline runs.
+Scaffold eval workspaces for the themed + poetic skills.
 
-For each skill we run 2 representative evals. Each eval gets an
-eval_metadata.json containing 4 objective, keyword-based assertions so the
-grading step is scriptable and reusable across iterations.
+Iteration-1 uses the SKILLS prompt set (12 themed + 13 poetic forms),
+iteration-2 uses the harder EVALS_V2 set, and iteration-3 uses EVALS_V3:
+constraint-neutral prompts for the 16 priority skills (smoker,
+no-bullshit, terry-davis + all 13 poetic forms) that hide the form's line
+budget from the baseline so the skill's compression value is isolated.
+
+Each eval gets an eval_metadata.json containing objective assertions so
+the grading step is scriptable and reusable across iterations.
 """
 import json
 import re
@@ -334,6 +338,168 @@ SKILLS = {
 # cram into the line budget / solve with generic vocabulary, while the skill
 # still compresses it.
 #
+# ITERATION-3 design (constraint-neutral wording): prompts describe ONLY the
+# task. No line budgets, no per-line character limits, no form names, no
+# theme vocabulary, no "dense/compact/short" hints. The ASSERTIONS still
+# enforce the form (POEM_MAX_LINES / POEM_MIN_LINES below, plus the
+# optional per-eval `max_line` metadata field), so a baseline that writes a
+# conventional multi-line solution now fails the hidden budget purely
+# because the SKILL compressed it, isolating the skill's compression value.
+# The `max_line` field replaces prompt parsing: the prompt no longer says
+# "under 80 characters", but the assertion still demands it.
+EVALS_V3 = {
+    "haiku": [
+        {"id": 1, "name": "fizzbuzz", "max_line": 80,
+         "prompt": "Write a program that prints FizzBuzz for 1 to 100 with proper capitalization: multiples of three print Fizz, multiples of five print Buzz, multiples of both print FizzBuzz.",
+         "expected": "Correct FizzBuzz output; the whole program fits 3 dense lines"},
+        {"id": 2, "name": "word-frequency", "max_line": 80,
+         "prompt": "Write a program that reads text from standard input and prints the 5 most common words with their counts in descending order, ignoring case.",
+         "expected": "Correct descending word counts; 3 dense lines"},
+        {"id": 3, "name": "js-sum", "max_line": 80,
+         "prompt": "Write a JavaScript program that reads numbers from the command line arguments, sums them, and logs the total.",
+         "expected": "Correct sum from argv; 3 dense JS lines"},
+        {"id": 4, "name": "prime-factors", "max_line": 80,
+         "prompt": "Write a program that reads a positive integer from standard input and prints all of its prime factors with multiplicities (for example 12 becomes 2 2 3), handling 1 and primes correctly.",
+         "expected": "Correct prime factors with multiplicities; 3 dense lines"},
+        {"id": 5, "name": "http-server", "max_line": 100,
+         "prompt": "Write a Python program that starts an HTTP server on a port and returns the text 'haiku' with status 200 on every GET request, without using a web framework.",
+         "expected": "Framework-free HTTP server returning 200 'haiku'; 3 dense lines"},
+    ],
+    "tanka": [
+        {"id": 1, "name": "mean-median", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input and prints the mean, the median, and the mode of the values.",
+         "expected": "Correct mean, median and mode; 5 lines"},
+        {"id": 2, "name": "common-rare", "max_line": 80,
+         "prompt": "Write a program that counts words from standard input and prints the most common word, the rarest word, and the total number of distinct words.",
+         "expected": "Correct common/rare/distinct; 5 lines"},
+    ],
+    "senryu": [
+        {"id": 1, "name": "excuse-generator", "max_line": 80,
+         "prompt": "Write a program that prints a random humorous excuse for a broken commit, immediately followed by the honest human reason behind it.",
+         "expected": "Excuse plus honest punchline; 3 lines"},
+        {"id": 2, "name": "honest-estimator", "max_line": 80,
+         "prompt": "Write a program that models how long a task actually takes compared to the estimate, using a random multiplier for human optimism, and prints both numbers with a wry observation.",
+         "expected": "Estimate vs actual with wry observation; 3 lines"},
+    ],
+    "lunes": [
+        {"id": 1, "name": "sum-lune", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input and prints the total and the count of the values.",
+         "expected": "Total and count; 3 lines with a short punch middle"},
+        {"id": 2, "name": "mode-lune", "max_line": 80,
+         "prompt": "Write a program that reads a list of numbers from standard input, finds the mode, and prints it with how many times it occurs.",
+         "expected": "Mode plus frequency; 3 lines with a razor-thin middle"},
+    ],
+    "haibun": [
+        {"id": 1, "name": "log-walk",
+         "prompt": "Write a program that reads lines from standard input, walks through them one at a time, and prints the count of lines containing ERROR and the count containing WARN.",
+         "expected": "Narrative prose body ending in a 3-line poetic count; at most 12 lines"},
+        {"id": 2, "name": "weather-walk",
+         "prompt": "Write a program that takes a list of temperatures, walks through it, and prints the count of cold days below 10 degrees and the count of warm days above 25 degrees.",
+         "expected": "Narrative walk ending in a 3-line poetic landing; at most 12 lines"},
+    ],
+    "sedoka": [
+        {"id": 1, "name": "forward-reverse", "max_line": 80,
+         "prompt": "Write a program that sums a list of numbers forward and then sums the same list in reverse, printing both totals and which direction gave the larger total.",
+         "expected": "Two mirroring stanzas: forward sum, reverse sum, verdict"},
+        {"id": 2, "name": "count-rare", "max_line": 80,
+         "prompt": "Write a program that counts words from standard input, then prints the rarest word with its count and the most common word.",
+         "expected": "Question stanza counts, response stanza answers with rare + common"},
+    ],
+    "katauta": [
+        {"id": 1, "name": "addressed-mode", "max_line": 80,
+         "prompt": "Write a program that reads a list of numbers from standard input and prints the mode, speaking directly to the numbers as if addressing them.",
+         "expected": "Direct address to the data; 3 lines, heavy tail"},
+        {"id": 2, "name": "half-poem-answer", "max_line": 80,
+         "prompt": "Write a program that reads words from standard input and directly tells the user how many there are and how many are unique, speaking to the words themselves.",
+         "expected": "Direct address; total and unique counts; 3 lines"},
+    ],
+    "gogyohka": [
+        {"id": 1, "name": "sum-gogyohka", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input and prints the total and the average in natural phrases.",
+         "expected": "Natural breathing lines; total and average"},
+        {"id": 2, "name": "report-gogyohka", "max_line": 80,
+         "prompt": "Write a program that reads standard input and reports the line count, the word count, and the longest word, in natural conversational phrases.",
+         "expected": "Natural phrasing; line count, word count, longest word"},
+    ],
+    "monoku": [
+        {"id": 1, "name": "sum-monoku",
+         "prompt": "Write a program that reads numbers from standard input and prints their sum.",
+         "expected": "Entire program on a single line"},
+        {"id": 2, "name": "freq-monoku",
+         "prompt": "Write a program that reads text from standard input and prints the 5 most common words with counts in descending order.",
+         "expected": "Entire program on a single line"},
+    ],
+    "sijo": [
+        {"id": 1, "name": "twist-average", "max_line": 80,
+         "prompt": "Write a program that reads numbers from standard input, computes the average, and reports how many values are above it.",
+         "expected": "Three longer lines; the last line delivers the twist"},
+        {"id": 2, "name": "twist-rarest", "max_line": 80,
+         "prompt": "Write a program that reads words from standard input, counts them, and reveals the rarest word.",
+         "expected": "Three longer lines; the last line reframes the count"},
+    ],
+    "choka": [
+        {"id": 1, "name": "scores-choka",
+         "prompt": "Write a program that reads a JSON object mapping names to scores, sorts the values, and prints the top 3 and bottom 3 scores.",
+         "expected": "Six or more metered lines ending in a closing couplet with the verdict"},
+        {"id": 2, "name": "walk-choka",
+         "prompt": "Write a program that simulates a random walk starting at 0 that escapes when it reaches +3 or -3, and prints how many steps it took.",
+         "expected": "Six or more metered lines ending in a closing couplet verdict"},
+    ],
+    "dodoitsu": [
+        {"id": 1, "name": "ledger-dodoitsu",
+         "prompt": "Write a program that reads log lines from standard input, counts ERROR and WARN lines, and prints the verdict plainly.",
+         "expected": "Three full lines then a short landing line stating the verdict"},
+        {"id": 2, "name": "average-dodoitsu",
+         "prompt": "Write a program that reads numbers from standard input, sums them, counts them, and prints the plain average.",
+         "expected": "Three full lines then a short landing line with the average"},
+    ],
+    "renga": [
+        {"id": 1, "name": "chain-freq",
+         "prompt": "Write a program that reads text from standard input, tokenizes it, counts the words, and prints the most common word.",
+         "expected": "At least three alternating stanzas linked by pivot hand-offs"},
+        {"id": 2, "name": "chain-mean",
+         "prompt": "Write a program that reads numbers from standard input, sums them, and reveals how many are above the mean, printing the final verdict.",
+         "expected": "At least three linked stanzas ending in a closing couplet verdict"},
+    ],
+    "smoker": [
+        {"id": 1, "name": "health-check",
+         "prompt": "Write a script that checks a service's health endpoint N times, records the successes and failures, and prints a verdict on whether to roll back the deployment.",
+         "expected": "Battle-worn deployment check with a direct rollback verdict"},
+        {"id": 2, "name": "connection-test",
+         "prompt": "Write a script that tests a TCP connection to a given host and port, retries with a small backoff, and prints the result.",
+         "expected": "Grizzled connection test with an honest verdict"},
+    ],
+    "no-bullshit": [
+        {"id": 1, "name": "moving-average",
+         "prompt": "Write a function that computes a moving average over a window of numbers and prints the result, handling an empty window.",
+         "expected": "Verified implementation; says plainly what it checked and did not check"},
+        {"id": 2, "name": "email-validator",
+         "prompt": "Write a module that validates email addresses without external libraries and reports each invalid one with a reason.",
+         "expected": "Verification-first validator; no invented APIs, honest reasons"},
+    ],
+    "terry-davis": [
+        {"id": 1, "name": "prime-printer",
+         "prompt": "Write a C program that prints the first N prime numbers using a hand-written loop.",
+         "expected": "HolyC-flavored C with cosmic names and a hand-rolled loop"},
+        {"id": 2, "name": "byte-histogram",
+         "prompt": "Write a program that reads text and prints a byte-level histogram of the characters it contains.",
+         "expected": "TempleOS-flavored histogram with divine variable names"},
+    ],
+}
+
+# Keywords for theme-assertion skills. The poetic forms skip keyword
+# assertions (their form is the assertion); smoker/no-bullshit/terry-davis
+# join the theme-scored family for iteration-3.
+KEYWORDS = {name: spec["keywords"] for name, spec in SKILLS.items()}
+KEYWORDS.update({
+    "smoker": ["smoker", "cigarette", "war room", "graveyard", "diet coke",
+               "sensei", "old guard", "ash", "uncle stacktrace", "burned"],
+    "no-bullshit": ["hallucinat", "no bullshit", "invents",
+                     "asks instead", "placeholder", "mock"],
+    "terry-davis": ["goto", "holy", "god", "divine", "satan", "heaven",
+                     "prayer", "amen", "templeos", "peek", "poke"],
+})
+#
 # ANTI-LEAK RULE applied to ALL 12 keyword-scored skills: prompts are
 # THEME-NEUTRAL, they describe the task without naming the theme or any
 # assertion keyword, so a no-skill baseline cannot learn the theme vocabulary
@@ -614,23 +780,37 @@ def build_assertions(skill_name: str, keywords: list, max_line: int | None = Non
 
 def main() -> None:
     iteration = sys.argv[1] if len(sys.argv) > 1 else "1"
-    evals_by_skill = EVALS_V2 if iteration == "2" else \
-        {name: spec["evals"] for name, spec in SKILLS.items()}
+    # Optional second positional arg: number of variance-analysis runs to
+    # scaffold (creates <variant>/run-1..N/outputs beside the canonical
+    # outputs/ dir; grade_evals keeps grading outputs/ only, while
+    # variance_analysis.py grades each run-N for score-spread measurement).
+    runs = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    if iteration == "3":
+        evals_by_skill = EVALS_V3
+    elif iteration == "2":
+        evals_by_skill = EVALS_V2
+    else:
+        evals_by_skill = {name: spec["evals"] for name, spec in SKILLS.items()}
     created = 0
     for skill_name, evals in evals_by_skill.items():
-        keywords = SKILLS[skill_name]["keywords"]
+        keywords = KEYWORDS.get(skill_name, [])
         ws = BASE / f"{skill_name}-workspace" / f"iteration-{iteration}"
         for ev in evals:
             eval_dir = ws / f"eval-{ev['id']}-{ev['name']}"
             for variant in ("with_skill", "without_skill"):
                 out_dir = eval_dir / variant / "outputs"
                 out_dir.mkdir(parents=True, exist_ok=True)
-            # Per-line character limit is derived from the prompt text so the
-            # prompt stays the single source of truth ("each under 80 chars").
-            max_line = None
-            m = re.search(r"(?:under|at most) (\d+) character", ev["prompt"])
-            if m:
-                max_line = int(m.group(1))
+                for r in range(1, runs + 1):
+                    (eval_dir / variant / f"run-{r}" / "outputs").mkdir(
+                        parents=True, exist_ok=True)
+            # Per-line character limit: iteration-3 supplies it as metadata
+            # (the prompt must NOT state it, so the baseline can't see the
+            # budget); earlier iterations derive it from the prompt text.
+            max_line = ev.get("max_line")
+            if max_line is None:
+                m = re.search(r"(?:under|at most) (\d+) character", ev["prompt"])
+                if m:
+                    max_line = int(m.group(1))
             metadata = {
                 "eval_id": ev["id"],
                 "eval_name": ev["name"],
@@ -642,7 +822,8 @@ def main() -> None:
             with open(meta_path, "w") as f:
                 json.dump(metadata, f, indent=2)
             created += 1
-    print(f"Scaffolded {created} eval dirs across {len(evals_by_skill)} skills (iteration {iteration})")
+    print(f"Scaffolded {created} eval dirs across {len(evals_by_skill)} skills "
+          f"(iteration {iteration}, runs per variant: {runs})")
 
 
 if __name__ == "__main__":

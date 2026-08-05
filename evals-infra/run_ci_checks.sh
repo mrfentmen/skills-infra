@@ -20,7 +20,7 @@ PY="${PYTHON:-python3}"
 QUIET=0
 [ "${1:-}" = "--quiet" ] && QUIET=1
 
-# Per-skill quality floor for the static audit (all 24 skills score 1.00
+# Per-skill quality floor for the static audit (all 29 skills score 1.00
 # today, so this only trips on genuine regressions).
 MIN_SCORE="${MIN_SCORE:-0.75}"
 # Which checks to run: all | overlap | audit | eval | sync

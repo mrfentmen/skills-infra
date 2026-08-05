@@ -82,6 +82,11 @@ SWAPS = {
       "a walk through the days, one reading at a time")],
     [("cold mornings linger", "cold days linger"),
      ("warm evenings pass", "warm days pass")]],
+ 'haibun-workspace/iteration-3/eval-3-visit-walk': [
+    [("the day arrives hour by hour", "the day unfolds hour by hour"),
+     ("the quiet hours hide their story", "the calm hours hide their story")],
+    [("the empty hour waits", "the still hour waits"),
+     ("the busy hour shouts", "the loud hour shouts")]],
  'sedoka-workspace/iteration-3/eval-1-forward-reverse': [
     [("forward sum", "forward total"), ("reverse sum", "reverse total")],
     [("the larger is", "the winner is")]],

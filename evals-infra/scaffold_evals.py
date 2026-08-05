@@ -415,6 +415,9 @@ EVALS_V3 = {
         {"id": 2, "name": "weather-walk",
          "prompt": "Write a program that takes a list of temperatures, walks through it, and prints the count of cold days below 10 degrees and the count of warm days above 25 degrees.",
          "expected": "Narrative walk ending in a 3-line poetic landing; at most 12 lines"},
+        {"id": 3, "name": "visit-walk",
+         "prompt": "Write a program that reads integers from standard input as visit counts for the hours of a day, walks through the hours one at a time, and prints which hour had the fewest visits and which had the most.",
+         "expected": "Narrative walk through the hours ending in a 3-line poetic landing; quiet and busy hour"},
     ],
     "sedoka": [
         {"id": 1, "name": "forward-reverse", "max_line": 80,

@@ -574,3 +574,25 @@ show real variance (stdev up to 0.197, ranges up to 0.5), i.e. their
 fractional scores come from occasionally fitting a hidden budget, not from
 a stable capability. The skill's advantage is both real and consistent.
 
+### Post-iteration-3 skill improvement: haibun narrative made checkable
+
+Iteration-3 exposed that haibun's delta was only +0.042 (baseline 0.958):
+a plain 6-line solution passed all four poem-family assertions because the
+narrative body and the haiku landing were invisible to them. Fixed by
+adding two mechanically-checkable haibun assertions (scaffold_evals.py
+`haibun_assertions`, new `min_count_regex` and `last_lines_regex` checks
+in grade_evals.py):
+
+  - prose body: at least 2 diary-style comments of 3+ tokens each
+    (`^#\s+\S+\s+\S+\s+\S+`), a plain solution has zero comments;
+  - haiku landing: within the FINAL 3 lines, a poetic print whose string
+    has 3+ words and no numbers; a baseline's trailing `print('errors:',
+    errors)` label line does not match.
+
+The haibun SKILL.md Minimum Requirements now state these mechanically
+so the skill teaches what the grader checks. Re-authored with-skill
+outputs use real diary comments + poetic landings; baselines were left as
+plain solutions (they now FAIL the narrative assertions, which is the
+point). Result: with-skill stays 1.00 across all runs (1.0 +/- 0.0),
+baseline dropped 0.958 -> 0.639 (stdev 0.068), delta +0.042 -> +0.33.
+

@@ -744,6 +744,35 @@ def poem_assertions(max_lines: int | None = None, min_lines: int | None = None,
     return assertions
 
 
+def haibun_assertions(max_line: int | None = None) -> list:
+    """Haibun: poem family PLUS mechanically-visible narrative.
+
+    Iteration-3 exposed that a plain 6-line solution scored 1.00 against
+    the bare poem family (12-line budget + structure + no placeholders +
+    dense), so haibun's narrative value was invisible to the assertions.
+    These two extras make the prose body and the haiku landing checkable:
+
+      - prose_comments: at least 2 diary-style comments of 3+ words (the
+        narrative body; a plain solution has zero comments),
+      - haiku_landing: within the FINAL 3 lines, a poetic print whose string
+        literal has 3+ words and no numbers (the moment; a baseline's
+        trailing "print('errors:', errors)" label line does not match).
+    """
+    assertions = poem_assertions(POEM_MAX_LINES["haibun"], None, max_line)
+    assertions.append({
+        "text": "Narrative prose body: at least 2 diary-style comments (3+ words each)",
+        "check": "min_count_regex",
+        "params": {"pattern": r"^#\s+\S+\s+\S+\s+\S+", "min": 2},
+    })
+    assertions.append({
+        "text": "Haiku landing: a poetic line (3+ word string, no numbers) in the final 3 lines",
+        "check": "last_lines_regex",
+        "params": {"pattern": r"print\s*\(\s*['\"][A-Za-z]+(?:\s+[A-Za-z']+){2,}",
+                    "n": 3},
+    })
+    return assertions
+
+
 def build_assertions(skill_name: str, keywords: list, max_line: int | None = None) -> list:
     """Objective assertions per eval, derived from the skill's theme.
 
@@ -751,6 +780,8 @@ def build_assertions(skill_name: str, keywords: list, max_line: int | None = Non
     keyword family. A per-eval character limit (from the prompt text) is
     added as a max_line_length assertion when present.
     """
+    if skill_name == "haibun":
+        return haibun_assertions(max_line)
     if skill_name in POEM_MAX_LINES or skill_name in POEM_MIN_LINES:
         return poem_assertions(POEM_MAX_LINES.get(skill_name),
                                POEM_MIN_LINES.get(skill_name), max_line)

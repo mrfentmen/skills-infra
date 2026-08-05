@@ -1,20 +1,13 @@
 # Cross-Skill Trigger-Overlap Report
 
-- Skills: 29 | Queries: 290
+- Skills: 17 | Queries: 170
 
 ## Strong overlaps (true query hits >=2 of another skill's terms), 0
 
 - none
 
-## Weak overlaps (1 term, boundary cases worth knowing), 38
+## Weak overlaps (1 term, boundary cases worth knowing), 24
 
-- `biomimicry` x `minimalist-zen`:
-    - "Implement a simple neural network from scratch" via ['simple']
-- `cosmic-horror` x `terry-davis`:
-    - "I want code with Lovecraftian cosmic horror themes" via ['cosmic']
-- `glitch-art` x `artistic-creative`:
-    - "I want code that creates visual glitches" via ['visual']
-    - "Create a visual interference pattern generator" via ['visual']
 - `gogyohka` x `tanka`:
     - "Write a free-form 5-line gogyohka reporting line and word counts" via ['5-line']
     - "Write a 5-line one-breath-per-line program (gogyohka style)" via ['5-line']
@@ -27,10 +20,6 @@
     - "Write a lune: short setup, one sharp middle operation, short landing" via ['short landing']
 - `lunes` x `haiku`:
     - "Write a lunes-style 3-line program with a 3-token punch middle line" via ['3-line']
-- `mathematical-elegance` x `artistic-creative`:
-    - "I want beautiful code that's mathematically pure" via ['beautiful']
-- `minimalist-zen` x `renaissance`:
-    - "Create a minimalist Fibonacci function with zen clarity" via ['fibonacci']
 - `psych` x `artistic-creative`:
     - "I want algorithmic art that evolves and changes" via ['art']
     - "Write a fractal generator with mind-bending visual effects" via ['visual']
@@ -38,16 +27,10 @@
     - "Create a neural network visualization with emergent behavior" via ['neural network']
 - `psych` x `minimalist-zen`:
     - "Create code that generates complex behavior from simple rules" via ['simple']
-- `renaissance` x `artistic-creative`:
-    - "Create mathematical art with classical aesthetics" via ['art']
-- `renaissance` x `mathematical-elegance`:
-    - "Create mathematical art with classical aesthetics" via ['mathematical']
 - `renga` x `choka`:
     - "Write a chain poem in code (renga) alternating 5-7-5 and 7-7 stanzas" via ['alternating']
 - `renga` x `haiku`:
     - "Write a chain poem in code (renga) alternating 5-7-5 and 7-7 stanzas" via ['5-7-5']
-- `retro-computing` x `artistic-creative`:
-    - "Write a pixel art generator for old computer graphics" via ['art']
 - `sedoka` x `katauta`:
     - "A sedoka 5-7-7 / 5-7-7: a pass and its reverse pass" via ['5-7-7']
 - `senryu` x `haiku`:
@@ -62,19 +45,10 @@
     - "Write production-ready code with that graveyard shift energy" via ['production-ready']
 - `smoker` x `renaissance`:
     - "Give me the veteran engineer perspective on this problem" via ['perspective']
-- `steampunk` x `artistic-creative`:
-    - "Write a gear mechanism simulator with ASCII art" via ['art']
 - `tanka` x `haiku`:
     - "I want a 5-7-5-7-7 tanka: first sum the list, then show the spread" via ['5-7-5']
 - `tanka` x `katauta`:
     - "I want a 5-7-5-7-7 tanka: first sum the list, then show the spread" via ['5-7-7']
-- `zen-calligraphy` x `artistic-creative`:
-    - "Write a brush stroke generator in ASCII art" via ['art']
-- `zen-calligraphy` x `haiku`:
-    - "Create a haiku generator for code comments" via ['haiku']
-- `zen-calligraphy` x `minimalist-zen`:
-    - "Create a zen garden simulator" via ['zen']
-    - "I want code with meditative, zen-like simplicity" via ['zen']
 
 ## Self-check violations (false query hits its own terms), 0
 
@@ -82,49 +56,13 @@
 
 ## False-query routing (what each false query points at)
 
-- `artistic-creative` -> {} (0/5 routed)
-    - unrouted: 'Write a function to calculate factorial'
-    - unrouted: 'Create a todo list application'
-    - unrouted: 'Write a file parser'
-    - unrouted: 'Help me optimize this database query'
-    - unrouted: 'Create a logging system'
-- `biomimicry` -> {'retro-computing': 2, 'minimalist-zen': 1} (3/5 routed)
-    - unrouted: 'Write a k-means clustering implementation'
-    - unrouted: 'Create a data preprocessing pipeline'
 - `choka` -> {'haibun': 1, 'haiku': 1, 'renga': 1, 'dodoitsu': 1, 'tanka': 1} (5/5 routed)
-- `cosmic-horror` -> {} (0/5 routed)
-    - unrouted: 'Write a normal AI chatbot'
-    - unrouted: 'Create a game scoring system'
-    - unrouted: 'Write a geometry calculation library'
-    - unrouted: 'Help me build a text adventure game'
-    - unrouted: 'Create a player inventory system'
 - `dodoitsu` -> {'haiku': 1, 'tanka': 1, 'sedoka': 1, 'monoku': 1, 'choka': 1} (5/5 routed)
-- `esoteric-programming` -> {'minimalist-zen': 1} (1/5 routed)
-    - unrouted: 'Create a well-structured class hierarchy'
-    - unrouted: 'Write readable, maintainable code'
-    - unrouted: 'Help me refactor for better code quality'
-    - unrouted: 'Create a code review checklist'
-- `glitch-art` -> {} (0/5 routed)
-    - unrouted: 'Write an image processing library'
-    - unrouted: 'Create a photo editing application'
-    - unrouted: 'Write a compression algorithm'
-    - unrouted: 'Help me fix image loading issues'
-    - unrouted: 'Create a file format converter'
 - `gogyohka` -> {'tanka': 1, 'haiku': 1, 'sedoka': 1, 'senryu': 1, 'lunes': 1} (5/5 routed)
 - `haibun` -> {'haiku': 1, 'tanka': 1, 'senryu': 1, 'sedoka': 1, 'lunes': 1} (5/5 routed)
 - `haiku` -> {'esoteric-programming': 1, 'minimalist-zen': 1, 'tanka': 1, 'no-bullshit': 1, 'senryu': 1} (5/5 routed)
 - `katauta` -> {'haiku': 1, 'senryu': 1, 'tanka': 1, 'sedoka': 1, 'esoteric-programming': 1} (5/5 routed)
 - `lunes` -> {'haiku': 1, 'senryu': 1, 'tanka': 1, 'katauta': 1, 'minimalist-zen': 1} (5/5 routed)
-- `mathematical-elegance` -> {'retro-computing': 1, 'minimalist-zen': 1} (2/5 routed)
-    - unrouted: 'Write a for loop that prints numbers 1 to 10'
-    - unrouted: 'Write a function to validate email addresses'
-    - unrouted: 'Help me fix this bug in my code'
-- `minimalist-zen` -> {} (0/5 routed)
-    - unrouted: 'Write a comprehensive enterprise application'
-    - unrouted: 'Create a feature-rich dashboard with many widgets'
-    - unrouted: 'Write a complex microservices architecture'
-    - unrouted: 'Help me build a full-stack application'
-    - unrouted: 'Create a distributed system with caching'
 - `monoku` -> {'haiku': 1, 'tanka': 1, 'esoteric-programming': 1, 'minimalist-zen': 1, 'senryu': 1} (5/5 routed)
 - `no-bullshit` -> {'minimalist-zen': 1} (1/5 routed)
     - unrouted: 'Explain how authentication works'
@@ -137,22 +75,7 @@
     - unrouted: 'Write a database migration script'
     - unrouted: 'Help me optimize this function for better performance'
     - unrouted: 'Create a user authentication system'
-- `quantum-computing` -> {'renaissance': 1} (1/5 routed)
-    - unrouted: 'Write a regular random number generator'
-    - unrouted: 'Write a binary search implementation'
-    - unrouted: 'Help me understand probability theory'
-    - unrouted: 'Create a statistics calculator'
-- `renaissance` -> {'retro-computing': 1, 'minimalist-zen': 1} (2/5 routed)
-    - unrouted: 'Write a regular calculator'
-    - unrouted: 'Create a standard drawing application'
-    - unrouted: 'Write a number sequence generator'
 - `renga` -> {'sedoka': 1, 'haiku': 1, 'choka': 1, 'haibun': 1, 'tanka': 1} (5/5 routed)
-- `retro-computing` -> {} (0/5 routed)
-    - unrouted: 'Write a modern React component'
-    - unrouted: 'Create a REST API with Express.js'
-    - unrouted: 'Write a machine learning model'
-    - unrouted: 'Help me build a mobile app'
-    - unrouted: 'Create a cloud deployment script'
 - `sedoka` -> {'haiku': 2, 'tanka': 1, 'senryu': 1, 'lunes': 1} (5/5 routed)
 - `senryu` -> {'haiku': 2, 'tanka': 1, 'sedoka': 1} (4/5 routed)
     - unrouted: 'Write production code with error handling and tests'
@@ -161,21 +84,9 @@
     - unrouted: 'Explain the concept of inheritance in OOP'
     - unrouted: "What's the difference between SQL and NoSQL?"
     - unrouted: 'Create a tutorial for beginners'
-- `steampunk` -> {} (0/5 routed)
-    - unrouted: 'Write a modern web application'
-    - unrouted: 'Create a cloud-native microservice'
-    - unrouted: 'Write a serverless function'
-    - unrouted: 'Help me set up a CI/CD pipeline'
-    - unrouted: 'Create a Docker container configuration'
 - `tanka` -> {'haiku': 1, 'senryu': 1, 'lunes': 1, 'esoteric-programming': 1, 'katauta': 1} (5/5 routed)
 - `terry-davis` -> {'minimalist-zen': 2, 'no-bullshit': 1} (3/5 routed)
     - unrouted: 'Help me refactor this legacy code to follow best practices'
     - unrouted: 'Create a responsive web dashboard with modern UI'
-- `zen-calligraphy` -> {} (0/5 routed)
-    - unrouted: 'Write a regular text generator'
-    - unrouted: 'Create a standard farm simulation game'
-    - unrouted: 'Write a poem generator'
-    - unrouted: 'Help me create a meditation app'
-    - unrouted: 'Write a calming UI component'
 
-- Completeness: 145/145 false queries accounted for (79 routed to a real sibling, 66 unrouted clean negatives). Routed targets always come from the sibling skill list; routing uses looser (word-prefix) matching than the gate's strict word-boundary overlap checks, so the two sections may disagree on an edge query.
+- Completeness: 85/85 false queries accounted for (70 routed to a real sibling, 15 unrouted clean negatives). Routed targets always come from the sibling skill list; routing uses looser (word-prefix) matching than the gate's strict word-boundary overlap checks, so the two sections may disagree on an edge query.

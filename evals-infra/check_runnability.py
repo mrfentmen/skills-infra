@@ -40,7 +40,7 @@ SERVER_MARKERS = ("serve_forever")
 # Only source files are checked; by-product artifacts (tune.wav, frames.png,
 # output.bin …) that programs legitimately write next to their source must
 # not count against the gate.
-CODE_EXTS = (".py", ".js", ".c")
+CODE_EXTS = (".py", ".js", ".c", ".go", ".sh")
 
 
 def prepare(path: Path):
@@ -56,6 +56,13 @@ def prepare(path: Path):
         if not node:
             return "js", "no node binary", None
         return "js", [node, str(path)], None
+    if ext == ".go":
+        go = shutil.which("go")
+        if not go:
+            return "go", "no go binary", None
+        return "go", [go, "run", str(path)], None
+    if ext == ".sh":
+        return "sh", ["bash", str(path)], None
     if ext == ".c":
         cc = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
         if not cc:

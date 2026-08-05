@@ -48,10 +48,19 @@ def main() -> int:
     data = json.loads(QUERIES.read_text())
     skills = data.get("skills", {})
     changed = missing = 0
+    to_prune = []
     for skill, spec in sorted(skills.items()):
         desc = frontmatter_description(BASE / skill / "SKILL.md")
         if desc is None:
-            print(f"MISSING {skill}: no trustworthy frontmatter description")
+            # SKILL.md is gone (the skill was moved out of the repo, or its
+            # frontmatter lost its description): the trigger set is derived
+            # from the filesystem, so drop the orphaned entry instead of
+            # failing forever. --check reports it so CI flags accidental loss.
+            if check_only:
+                print(f"MISSING {skill}: no frontmatter description (would prune)")
+            else:
+                print(f"pruned {skill}: SKILL.md no longer present")
+                to_prune.append(skill)
             missing += 1
             continue
         old = spec.get("description", "")
@@ -73,18 +82,17 @@ def main() -> int:
         if name not in skills:
             print(f"MISSING {name}: no entry in trigger_eval_queries.json")
             missing += 1
-    if missing or (check_only and changed):
-        if check_only:
-            print(f"\nFAILED: {missing} missing, {changed} DRIFTED (run sync_descriptions.py to fix)")
-        else:
-            print(f"\nFAILED: {missing} missing, {changed} synced")
+    if check_only and (missing or changed):
+        print(f"\nFAILED: {missing} missing, {changed} DRIFTED (run sync_descriptions.py to fix)")
         return 1
     if not check_only:
+        for skill in to_prune:
+            skills.pop(skill, None)
         QUERIES.write_text(json.dumps(data, indent=2) + "\n")
     if check_only:
         print(f"\nOK: descriptions in sync ({changed} drifted), 0 missing")
     else:
-        print(f"\nOK: {changed} descriptions synced, 0 missing")
+        print(f"\nOK: {changed} descriptions synced, {missing} pruned/missing, 0 drifted")
     return 0
 
 

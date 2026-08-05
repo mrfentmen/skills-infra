@@ -5,36 +5,6 @@ Mark YES if the description would fire on that request, NO if not.
 Ground-truth answers are intentionally NOT shown, and the query
 order is scrambled per skill, position carries no signal.
 
-## artistic-creative
-
-**Description:** Write code as art: generative, visual, and beautiful. Use this skill when the user wants creative coding that produces something worth looking at. Triggers on requests for: "generative art", "code as art", "creative coding", "visual", "canvas", "palette", "particle system", "flow field", "procedural", "beautiful", "aesthetic", "abstract". Also triggers when the user wants art that emerges from algorithms - noise, recursion, rules, chaos. Make sure to use this skill whenever the user wants code that transcends function. This skill is NOT for glitch or corruption aesthetics (use glitch-art), NOT for fractal mathematics with proofs (use mathematical-elegance), NOT for calligraphy or ink aesthetics (use zen-calligraphy), and NOT for pixel-art retro hardware (use retro- computing).
-
-1. Create generative art with beautiful abstract patterns
-2. Help me optimize this database query
-3. Create a todo list application
-4. Write a particle system that simulates natural phenomena
-5. Create a logging system
-6. Write a function to calculate factorial
-7. I want code that creates visual art
-8. Write an interactive art piece that responds to input
-9. Create a musical visualization that transforms sound into art
-10. Write a file parser
-
-## biomimicry
-
-**Description:** Write algorithms modeled on life: evolution, swarms, neural networks, and ecosystems. Use this skill when the user wants nature-inspired computation. Triggers on requests for: "genetic algorithm", "evolution", "selection", "mutation", "crossover", "fitness", "boids", "flocking", "swarm", "ant colony", "pheromone", "neural network", "natural selection", "biomimicry". Also triggers when the user wants populations, agents, or organisms in code. Make sure to use this skill whenever the user wants algorithms that learn or adapt the way life does. This skill is NOT for psychedelic or emergent aesthetics (use psych) and NOT for pure-mathematics elegance (use mathematical- elegance).
-
-1. Write an ant colony optimization algorithm
-2. Create a basic decision tree
-3. Implement a simple neural network from scratch
-4. Help me understand machine learning basics
-5. Create a flocking simulation (boids algorithm)
-6. Write a simple linear regression
-7. Write a genetic algorithm to optimize a function
-8. Create a data preprocessing pipeline
-9. Write a k-means clustering implementation
-10. I want code that mimics natural selection
-
 ## choka
 
 **Description:** Write code as a choka: the long form of the haiku family - a program of 6 or more lines alternating short and long (5-7-5-7-5-7...) and ending with a heavy 7-7 closing couplet that lands the result. Use this skill when the user wants a LONGER poem-shaped program that still follows strict verse rhythm, a task too big for 3-5 lines but too small for prose, or a step-by-step algorithm metered like the ancient long poems. Make sure to use this skill whenever the user mentions choka, long verse, alternating line rhythm, or wants a multi-step program shaped as a poem with a strong closing couplet. This skill is NOT for 3-line forms (use haiku, senryu, lunes, katauta, or sijo), NOT for 5-line forms (use tanka or gogyohka), NOT for 4-line folk forms (use dodoitsu), NOT for prose-with- verse (use haibun), NOT for linked chains of stanzas (use renga), and NOT for one-line programs (use monoku).
@@ -50,21 +20,6 @@ order is scrambled per skill, position carries no signal.
 9. Write a choka: an 8-line program alternating short and long lines
 10. Write a 10-line metered program with alternating line lengths, ending in a couplet
 
-## cosmic-horror
-
-**Description:** Write code that whispers from the abyss: Lovecraftian dread, madness, and the unknowable. Use this skill when the user wants cosmic horror in code - sanity systems, impossible geometry, forbidden knowledge. Triggers on requests for: "cosmic horror", "lovecraft", "eldritch", "cthulhu", "sanity", "madness", "dread", "unknowable", "abyss", "non-euclidean", "forbidden knowledge". Also triggers when the user wants unsettling, reality-bending mechanics. Make sure to use this skill whenever the user wants the horror of the infinite in code. This skill is NOT for general game AI without horror framing and NOT for abstract generative art (use artistic-creative).
-
-1. I want code with Lovecraftian cosmic horror themes
-2. Write a forbidden knowledge tome simulator
-3. Help me build a text adventure game
-4. Write a normal AI chatbot
-5. Create a game scoring system
-6. Write a sanity system for a horror game
-7. Create an Eldritch AI that drives users mad
-8. Write a geometry calculation library
-9. Create a non-Euclidean geometry simulator
-10. Create a player inventory system
-
 ## dodoitsu
 
 **Description:** Write code as a dodoitsu: the 4-line folk form of the haiku family - three full lines of work (~7 tokens each) and a short landing line (~5 tokens) that settles the matter like the punchy last verse of a folk song. Use this skill when the user wants a complete working program in four lines with the weight on the first three and a quick, plain- spoken finish - the everyday workhorse of the poetic forms. Make sure to use this skill whenever the user mentions dodoitsu, four-line verse, the folk form, 7-7-7-5 rhythm, or wants a program with three heavy lines and a short closing line. This skill is NOT for 3-line forms (use haiku, senryu, lunes, katauta, or sijo), NOT for 5-line forms (use tanka or gogyohka), NOT for long verse (use choka), NOT for one-line programs (use monoku), and NOT for prose-with-verse (use haibun). For the rest of the poetic family, use: haiku for the 5-7-5 moment, sijo for a twist ending, choka for long alternating verse, and renga for a linked chain of stanzas.
@@ -79,36 +34,6 @@ order is scrambled per skill, position carries no signal.
 8. Write a one-line monoku
 9. Write a 7-7-7-5 program: three heavy lines, one short verdict
 10. Write a dodoitsu that reads words and reports the count
-
-## esoteric-programming
-
-**Description:** Write code in esoteric languages and extreme brevity: Brainfuck, Befunge, Malbolge, code golf, quines, and mind-bending one-liners. Use this skill when the user wants esolangs, golfed code, or obfuscated puzzles. Triggers on requests for: "brainfuck", "befunge", "malbolge", "esolang", "code golf", "golfed", "quine", "obfuscated", "whitespace", "one- liner", "shortest possible". Also triggers when the user wants programming as a puzzle or performance art. Make sure to use this skill whenever the user wants the tightest, strangest, or most minimal code. This skill is NOT for obfuscation in the name of security (use a security review), NOT for readable production code (use no-bullshit), and NOT for a dense 3-line one-shot that must run cleanly (use haiku).
-
-1. Create an obfuscated calculator
-2. Create a code review checklist
-3. Write a clean Python function
-4. Write a Brainfuck interpreter in Python
-5. Create Hello World in at least 3 esoteric languages
-6. I want to see some code golf solutions
-7. Write a self-replicating program (quine)
-8. Write readable, maintainable code
-9. Create a well-structured class hierarchy
-10. Help me refactor for better code quality
-
-## glitch-art
-
-**Description:** Write code that breaks things beautifully: pixel sorting, data bending, datamoshing, and CRT effects. Use this skill when the user wants glitch aesthetics or intentional corruption. Triggers on requests for: "glitch", "pixel sort", "data bend", "datamosh", "corrupt", "artifact", "CRT", "scanline", "distort", "visual noise", "broken image". Also triggers when the user wants failure made aesthetic. Make sure to use this skill whenever the user wants the machine's errors as art. This skill is NOT for intentional pixel-art generators (use retro-computing or artistic-creative) and NOT for retro hardware simulation (use retro-computing).
-
-1. Create a file format converter
-2. Write a pixel sorting algorithm for images
-3. Create a visual interference pattern generator
-4. Create a photo editing application
-5. Write an image processing library
-6. Write a compression algorithm
-7. Create a data bending tool that corrupts files aesthetically
-8. I want code that creates visual glitches
-9. Help me fix image loading issues
-10. Write a CRT scanline effect generator
 
 ## gogyohka
 
@@ -185,36 +110,6 @@ order is scrambled per skill, position carries no signal.
 9. Write a lune: short setup, one sharp middle operation, short landing
 10. Write a lunes-style 3-line program with a 3-token punch middle line
 
-## mathematical-elegance
-
-**Description:** Write code that reads like a proof: mathematically beautiful, elegant, and pure. Use this skill when the user wants an algorithm with an elegant core - clean recursion, a closed form, or an invariant worth stating. Triggers on requests for: "mathematical elegance", "elegant algorithm", "beautiful code", "pure functions", "proof", "invariant", "lemma", "theorem", "code as math", "functional elegance", "mathematical beauty". Also triggers when the user wants code that is not just correct but insightful. Make sure to use this skill whenever the user wants the mathematics of the code made visible. This skill is NOT for quantum concepts (use quantum-computing), NOT for golden- ratio or classical-proportion art (use renaissance), and NOT for generative visual art (use artistic-creative).
-
-1. Write a for loop that prints numbers 1 to 10
-2. Help me fix this bug in my code
-3. Create a basic CRUD API
-4. I want beautiful code that's mathematically pure
-5. Write an elegant implementation of the Euclidean algorithm
-6. Create an elegant Tower of Hanoi solution
-7. Create a functional quicksort with elegant partitioning
-8. Write a function to validate email addresses
-9. Write a Mandelbrot set visualization with mathematical commentary
-10. Create a simple calculator app
-
-## minimalist-zen
-
-**Description:** Write the fewest lines that honestly do the job: minimal, clean code stripped to its essence. Use this skill when the user wants simple, essential code with nothing extra. Triggers on requests for: "minimalist", "zen", "less is more", "simple code", "clean code", "essential", "no gold-plating", "stripped down", "quiet code", "clarity", "stillness", "code meditation". Also triggers when the user wants a small, dependency- free solution without ceremony. Make sure to use this skill whenever the user wants maximum impact with minimum means. This skill is NOT for ink-brush art or zen-garden visuals (use zen-calligraphy), NOT for extreme code golf (use esoteric-programming), NOT for retro terminal aesthetics (use retro-computing), and NOT for a dense 3-line one-shot that must run (use haiku).
-
-1. Create a feature-rich dashboard with many widgets
-2. Create a minimalist Fibonacci function with zen clarity
-3. Write a complex microservices architecture
-4. Create a distributed system with caching
-5. Write the most minimal possible hello world in Python
-6. Help me build a full-stack application
-7. Write a minimal HTTP server
-8. Write a comprehensive enterprise application
-9. Create a zen-like data processing pipeline
-10. I want simple code, less is more
-
 ## monoku
 
 **Description:** Write code as a monoku: the ENTIRE working program on a single line - the one-line haiku, a whole task in one breath of code that runs. Use this skill when the user wants an ultra-dense single-line solution, a one-shot script squeezed onto one line, a complete program in one expression, or the extreme of the haiku family. Make sure to use this skill whenever the user mentions monoku, one-line haiku, single-line programs, or asks to write the whole thing on one line. This skill is NOT for 3-line forms (use haiku, senryu, lunes, or katauta), NOT for code golf or shortest-possible trophy code (use esoteric-programming), NOT for minimal architecture across a codebase (use minimalist-zen), and NOT for 5-line forms (use tanka or gogyohka). For the rest of the poetic family, use: sijo for a 3-line Korean twist form, choka for a long alternating verse, dodoitsu for the 4-line folk form, and renga for a linked chain of stanzas.
@@ -260,36 +155,6 @@ order is scrambled per skill, position carries no signal.
 9. Write a psychedelic Mandelbrot set generator with emergent patterns
 10. Create a REST API with proper authentication
 
-## quantum-computing
-
-**Description:** Write code that embodies quantum mechanics: superposition, entanglement, quantum gates, and probabilistic measurement. Use this skill when the user wants quantum-inspired or quantum-simulating code. Triggers on requests for: "quantum", "qubit", "superposition", "entanglement", "quantum gate", "Hadamard", "Bell state", "wave function", "Schrodinger". Also triggers when the user wants probability amplitudes, complex coefficients, or measurement collapse. Make sure to use this skill whenever the user mentions quantum computing or quantum-inspired patterns. This skill is NOT for psychedelic or emergent aesthetics (use psych) and NOT for pure-classical probability problems.
-
-1. Help me understand probability theory
-2. Write a binary search implementation
-3. I want code that simulates quantum superposition
-4. Implement Grover's quantum search algorithm
-5. Create a classical sorting algorithm
-6. Create a statistics calculator
-7. Create a quantum entanglement demonstration
-8. Write a quantum random number generator
-9. Write a regular random number generator
-10. Write a quantum computing simulator with qubits and gates
-
-## renaissance
-
-**Description:** Write code as classical art: the golden ratio, one-point perspective, and humanist proportion. Use this skill when the user wants da Vinci-style code with harmony and proportion. Triggers on requests for: "renaissance", "da vinci", "golden ratio", "phi", "vitruvian", "perspective", "vanishing point", "classical", "fibonacci", "proportion", "harmony". Also triggers when the user wants mathematically classical visuals. Make sure to use this skill whenever the user wants proportion made visible. This skill is NOT for pure-mathematics elegance (use mathematical-elegance) and NOT for generative art without classical framing (use artistic-creative).
-
-1. Help me with basic math operations
-2. Create mathematical art with classical aesthetics
-3. I want code inspired by Leonardo da Vinci's notebooks
-4. Create a standard drawing application
-5. Create a simple animation
-6. Write a golden ratio visualization generator
-7. Write a regular calculator
-8. Write a number sequence generator
-9. Write a Vitruvian proportions calculator
-10. Create a perspective drawing engine
-
 ## renga
 
 **Description:** Write code as a renga: a linked chain of poem-stanzas that becomes one complete working program - alternating 5-7-5 stanzas (3 lines) and 7-7 couplets (2 lines), where each stanza hands its result to the next through a shared pivot, like the kakekotoba that linked ancient linked-verse. Use this skill when the user wants a multi-part pipeline shaped as linked verse, a program built from stanzas that chain, or the social form of the haiku family - each stanza continues where the last left off. Make sure to use this skill whenever the user mentions renga, linked verse, chain poems, stanza pipelines, alternating 5-7-5 and 7-7 stanzas, or wants code where each part hands off to the next. This skill is NOT for a single 3-line moment (use haiku), NOT for one long alternating poem (use choka), NOT for prose-with-verse (use haibun), and NOT for 4 or 5-line single forms (use dodoitsu, tanka, or gogyohka). For the rest of the poetic family, use: haiku for the single moment, choka for the long alternating poem, and dodoitsu for the 4-line folk form.
@@ -304,21 +169,6 @@ order is scrambled per skill, position carries no signal.
 8. Write a renga whose stanzas chain through a shared variable
 9. Write a 5-line tanka
 10. Write a kakekotoba-linked program: 3+ stanzas, each continuing the last
-
-## retro-computing
-
-**Description:** Write code inspired by the 8-bit era: DOS, Commodore 64, early Macintosh, and the constraints that made programmers clever - limited memory, tiny palettes, and direct hardware. Use this skill when the user wants nostalgic, vintage code that respects old hardware. Triggers on requests for: "retro computing", "8-bit", "DOS", "Commodore", "C64", "vintage code", "old school", "pixel art", "sprite", "peek and poke", "SID chip", "raster", "scanline", "assembly", "BASIC". Also triggers when the user wants hardware- flavored code: memory maps, chip names, or boot-screen aesthetics. Make sure to use this skill whenever the user wants code that feels like 1985. This skill is NOT for CRT glitches or corrupted visuals (use glitch-art), NOT for abstract generative art (use artistic-creative), and NOT for retro-futuristic brass machinery (use steampunk).
-
-1. I want 8-bit style music player code
-2. Write a pixel art generator for old computer graphics
-3. Write a machine learning model
-4. Create a retro game emulator core
-5. Help me build a mobile app
-6. Create a DOS style text adventure game
-7. Create a REST API with Express.js
-8. Create a cloud deployment script
-9. Write a modern React component
-10. Write a Commodore64 style sprite animation in C
 
 ## sedoka
 
@@ -380,21 +230,6 @@ order is scrambled per skill, position carries no signal.
 9. What's the difference between SQL and NoSQL?
 10. Create a monitoring system, battle-tested style
 
-## steampunk
-
-**Description:** Write code with Victorian-era aesthetics: brass, gears, clockwork, telegraphs, and mechanical computation. Use this skill when the user wants steampunk or brass-and-steam code. Triggers on requests for: "steampunk", "victorian", "brass", "gear", "cog", "clockwork", "telegraph", "morse", "steam", "Babbage", "Analytical Engine". Also triggers when the user wants mechanical-metaphor code with gauges and cogs. Make sure to use this skill whenever the user wants retro-futuristic machinery in code. This skill is NOT for 8-bit retro computing (use retro-computing) and NOT for Victorian horror or madness (use cosmic-horror).
-
-1. Create a Docker container configuration
-2. Write a modern web application
-3. Create a Victorian-era computing engine simulator
-4. Write a gear mechanism simulator with ASCII art
-5. Create a cloud-native microservice
-6. Create a brass clockwork automaton
-7. Write a steam pressure system with gauges
-8. Write a serverless function
-9. Help me set up a CI/CD pipeline
-10. I want steampunk style code with brass aesthetics
-
 ## tanka
 
 **Description:** Write code as a tanka: a complete, working program in five lines that first captures a moment and then expands it - the 5-7-5-7-7 rhythm with tokens as the code analog of syllables (setup, turn, landing, then two expanding lines). Use this skill when the user wants a 5-line dense program, or a solution that shows a result and then its deeper view (mean and median, common and rare, before and after). Make sure to use this skill whenever the user mentions tanka, five-line poems, 5-7-5-7-7, or wants a dense working program with an expanded second view. This skill is NOT for 3-line forms (use haiku, senryu, or lunes) and NOT for code golf (use esoteric-programming).
@@ -424,18 +259,3 @@ order is scrambled per skill, position carries no signal.
 8. Make me some unconventional code that breaks all the rules
 9. Write Python code with recursive main functions and CIA surveillance comments
 10. Write production-ready code with proper error handling
-
-## zen-calligraphy
-
-**Description:** Write code as calligraphy: brush strokes, ink flow, and meditative simplicity. Use this skill when the user wants ink-and-brush aesthetics or zen art in code. Triggers on requests for: "zen calligraphy", "brush", "ink", "sumi", "stroke", "wabi", "calligraphy", "meditative", "ink painting", "zen garden". Also triggers when the user wants Eastern minimalist aesthetics in the output. Make sure to use this skill whenever the user wants code that breathes like brushwork. This skill is NOT for minimal code (use minimalist-zen), NOT for mechanical or brass aesthetics (use steampunk), and NOT for retro hardware (use retro-computing).
-
-1. Write a regular text generator
-2. I want code with meditative, zen-like simplicity
-3. Write a poem generator
-4. Write a calming UI component
-5. Write an ink drip simulation
-6. Create a zen garden simulator
-7. Create a haiku generator for code comments
-8. Help me create a meditation app
-9. Write a brush stroke generator in ASCII art
-10. Create a standard farm simulation game

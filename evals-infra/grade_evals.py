@@ -90,6 +90,129 @@ def check_assertion(assertion: dict, content: str) -> dict:
         passed = matched
         evidence = ("matched in final lines" if matched
                     else "no match in final lines")
+    elif check == "line_rank":
+        # Structural form signature: a specific line must be the shortest
+        # (lune: razor-thin middle; dodoitsu: short 7-7-7-5 landing) or
+        # the longest (sijo: long sweeping lines) of all code lines.
+        rank = params.get("rank", 1)  # 0-based index; -1 = last line
+        comparison = params.get("comparison", "shortest")
+        lines = [l for l in content.splitlines() if l.strip()]
+        fences = [i for i, l in enumerate(lines) if l.strip().startswith("```")]
+        if len(fences) >= 2:
+            lines = [l for k, l in enumerate(lines)
+                     if any(fences[j] < k < fences[j + 1]
+                            for j in range(0, len(fences) - 1, 2))]
+        idx = rank if rank >= 0 else len(lines) + rank
+        if idx < 0 or idx >= len(lines) or len(lines) < 2:
+            passed, evidence = False, f"line {idx + 1} missing among {len(lines)} lines"
+        else:
+            target = len(lines[idx])
+            others = [len(l) for k, l in enumerate(lines) if k != idx]
+            if comparison == "shortest":
+                passed = target < min(others)
+                evidence = (f"line {idx + 1} len {target} vs others {others}"
+                            + (" (shortest)" if passed else " (NOT shortest)"))
+            elif comparison == "longest":
+                passed = target > max(others)
+                evidence = (f"line {idx + 1} len {target} vs others {others}"
+                            + (" (longest)" if passed else " (NOT longest)"))
+            else:
+                passed, evidence = False, f"unknown comparison {comparison}"
+    elif check == "closing_couplet":
+        # Choka-style ending: the final lines are a couplet, similar in
+        # length to each other and both longer than the median middle
+        # line, because they land the poem's result.
+        n = params.get("n", 2)
+        tolerance = params.get("tolerance", 0.4)
+        lines = [l for l in content.splitlines() if l.strip()]
+        fences = [i for i, l in enumerate(lines) if l.strip().startswith("```")]
+        if len(fences) >= 2:
+            lines = [l for k, l in enumerate(lines)
+                     if any(fences[j] < k < fences[j + 1]
+                            for j in range(0, len(fences) - 1, 2))]
+        if len(lines) < n + 1:
+            passed, evidence = False, f"need {n + 1}+ lines, got {len(lines)}"
+        else:
+            couplet = [len(lines[i]) for i in range(len(lines) - n, len(lines))]
+            rest = sorted(len(l) for l in lines[:-n])
+            median = rest[len(rest) // 2] if rest else 0
+            hi, lo = max(couplet), min(couplet)
+            rel = (hi - lo) / hi if hi else 0
+            both_long = all(c >= median for c in couplet)
+            passed = both_long and rel <= tolerance
+            evidence = (f"couplet {couplet} vs median {median}, "
+                        f"rel diff {rel:.2f}, long={both_long}")
+    elif check == "stanzas":
+        # Renga: the poem is 3+ blank-line-separated stanzas, and a pivot
+        # identifier (the thread) is reused across at least two stanzas.
+        min_blocks = params.get("min_blocks", 3)
+        require_pivot = params.get("pivot_reuse", True)
+        raw_lines = content.splitlines()
+        code = [l for l in raw_lines if not l.strip().startswith("```")]
+        blocks, cur = [], []
+        for l in code:
+            if l.strip() == "":
+                if cur:
+                    blocks.append(cur)
+                    cur = []
+            else:
+                cur.append(l)
+        if cur:
+            blocks.append(cur)
+        passed = len(blocks) >= min_blocks
+        pivot = False
+        if passed and require_pivot:
+            import keyword
+            stop = set(keyword.kwlist) | {
+                "import", "from", "print", "sys", "return", "if", "else",
+                "elif", "while", "for", "in", "def", "class", "lambda",
+                "not", "and", "or", "is", "None", "True", "False", "as"}
+            idents = []
+            for b in blocks:
+                s = set(re.findall(r"\b[a-zA-Z_]\w*\b", "\n".join(b))) - stop
+                idents.append(s)
+            for i in range(len(idents)):
+                for j in range(i + 1, len(idents)):
+                    if idents[i] & idents[j]:
+                        pivot = True
+                        break
+            passed = passed and pivot
+            evidence = f"{len(blocks)} stanzas, pivot reuse={pivot}"
+        else:
+            evidence = f"{len(blocks)} stanzas (min {min_blocks})"
+    elif check == "logic_lines":
+        # Count LOGIC lines only; language-mandated ceremony is free:
+        # shebangs, package/import lines (incl. multi-line import blocks),
+        # func main() wrappers, bare braces, comment-only lines, and bash
+        # block keywords (done/fi/do/then/else) do not count. Used for the
+        # cross-language haiku evals (Go, Bash) where ceremony would
+        # otherwise blow the line budget.
+        max_logic = params.get("max")
+        count = 0
+        in_import = False
+        for l in content.splitlines():
+            s = l.strip()
+            if not s:
+                continue
+            if in_import:
+                if s == ")":
+                    in_import = False
+                continue
+            if s.startswith("#!") or s.startswith("#") or s.startswith("//"):
+                continue
+            if re.match(r"^import\s*\(", s):
+                in_import = True
+                continue
+            if re.match(r"^import\b|^package\s+[A-Za-z_]", s):
+                continue
+            if re.match(r"^func\s+\w+\s*\([^)]*\)\s*\{?$", s):
+                continue
+            if s in ("{", "}", ")", "done", "fi", "do", "then", "else",
+                     "elif", "esac"):
+                continue
+            count += 1
+        passed = count <= max_logic
+        evidence = f"{count} logic lines (max {max_logic})"
     elif check == "max_line_length":
         max_len = params.get("max", 80)
         lines = [l for l in content.splitlines() if l.strip()]

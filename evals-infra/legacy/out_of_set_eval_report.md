@@ -5,59 +5,85 @@
 
 ## Headline
 
-**Top-1 routing accuracy: 1.000 (60/60)**
+**Top-1 routing accuracy: 0.600 (36/60)**
 
 | Scope | Precision | Recall | F1 |
 |---|---|---|---|
-| Macro (30 labels = 29 skills + none) | 1.000 | 1.000 | 1.000 |
+| Macro (18 labels = 17 skills + none) | 1.000 | 1.000 | 1.000 |
 
 ## Per-type accuracy
 
 | Type | Correct | Total | Accuracy |
 |---|---|---|---|
-| boundary | 20 | 20 | 1.000 |
+| boundary | 13 | 20 | 0.650 |
 | none | 2 | 2 | 1.000 |
-| paraphrase | 29 | 29 | 1.000 |
-| trap | 9 | 9 | 1.000 |
+| paraphrase | 17 | 29 | 0.586 |
+| trap | 4 | 9 | 0.444 |
 
 ## Per-label (TP/FP/FN, precision/recall/F1)
 
 | Label | TP | FP | FN | Prec | Rec | F1 |
 |---|---|---|---|---|---|---|
-| artistic-creative | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| biomimicry | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | choka | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| cosmic-horror | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | dodoitsu | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| esoteric-programming | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| glitch-art | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | gogyohka | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | haibun | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | haiku | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | katauta | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | lunes | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| mathematical-elegance | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| minimalist-zen | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | monoku | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | no-bullshit | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | psych | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| quantum-computing | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| renaissance | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | renga | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| retro-computing | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | sedoka | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | senryu | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | sijo | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | smoker | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| steampunk | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | tanka | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | terry-davis | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
-| zen-calligraphy | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | none | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 
 ## Confusion pairs (wrong routes)
 
-- none - perfect routing
+- 2x  minimalist-zen -> <invalid>
+- 2x  renaissance -> <invalid>
+- 2x  biomimicry -> <invalid>
+- 2x  zen-calligraphy -> <invalid>
+- 2x  retro-computing -> <invalid>
+- 2x  esoteric-programming -> <invalid>
+- 2x  glitch-art -> <invalid>
+- 2x  cosmic-horror -> <invalid>
+- 2x  quantum-computing -> <invalid>
+- 2x  steampunk -> <invalid>
+- 2x  mathematical-elegance -> <invalid>
+- 2x  artistic-creative -> <invalid>
+
+## Invalid answers (not a skill name / none)
+
+- Prompt 2: 'minimalist-zen' (normalized to 'minimalist-zen', counted wrong)
+- Prompt 4: 'renaissance' (normalized to 'renaissance', counted wrong)
+- Prompt 5: 'biomimicry' (normalized to 'biomimicry', counted wrong)
+- Prompt 9: 'zen-calligraphy' (normalized to 'zen-calligraphy', counted wrong)
+- Prompt 12: 'retro-computing' (normalized to 'retro-computing', counted wrong)
+- Prompt 13: 'esoteric-programming' (normalized to 'esoteric-programming', counted wrong)
+- Prompt 14: 'glitch-art' (normalized to 'glitch-art', counted wrong)
+- Prompt 17: 'minimalist-zen' (normalized to 'minimalist-zen', counted wrong)
+- Prompt 20: 'zen-calligraphy' (normalized to 'zen-calligraphy', counted wrong)
+- Prompt 23: 'renaissance' (normalized to 'renaissance', counted wrong)
+- Prompt 24: 'cosmic-horror' (normalized to 'cosmic-horror', counted wrong)
+- Prompt 25: 'biomimicry' (normalized to 'biomimicry', counted wrong)
+- Prompt 30: 'quantum-computing' (normalized to 'quantum-computing', counted wrong)
+- Prompt 34: 'steampunk' (normalized to 'steampunk', counted wrong)
+- Prompt 37: 'cosmic-horror' (normalized to 'cosmic-horror', counted wrong)
+- Prompt 38: 'mathematical-elegance' (normalized to 'mathematical-elegance', counted wrong)
+- Prompt 41: 'steampunk' (normalized to 'steampunk', counted wrong)
+- Prompt 44: 'quantum-computing' (normalized to 'quantum-computing', counted wrong)
+- Prompt 46: 'retro-computing' (normalized to 'retro-computing', counted wrong)
+- Prompt 47: 'artistic-creative' (normalized to 'artistic-creative', counted wrong)
+- Prompt 50: 'artistic-creative' (normalized to 'artistic-creative', counted wrong)
+- Prompt 56: 'mathematical-elegance' (normalized to 'mathematical-elegance', counted wrong)
+- Prompt 57: 'esoteric-programming' (normalized to 'esoteric-programming', counted wrong)
+- Prompt 59: 'glitch-art' (normalized to 'glitch-art', counted wrong)
 
 ## Caveats
 

@@ -633,3 +633,47 @@ style, the baseline cannot produce theme vocabulary; the +0.25 delta is
 entirely attributable to the skill. All 29 skills now have a comparable
 iteration-3 result in ALL_SKILLS_BENCHMARK.md.
 
+## Form-signature hardening (focus-15, Aug 5)
+
+Scope was locked to the 15 focus skills (haiku, tanka, senryu, haibun,
+sedoka, katauta, gogyohka, lunes, monoku, sijo, choka, dodoitsu, renga,
+smoker, no-bullshit); the theme skills moved out of the repo.
+
+The weakest measured deltas came from forms whose signature was invisible
+to the assertions: a plain multi-line baseline cleared the form by merely
+hitting a line budget. New check types in grade_evals.py make each form's
+distinguishing feature mechanically checkable:
+
+  - line_rank (rank +/-1, shortest/longest): lunes (middle line is the
+    punch, shortest), dodoitsu (7-7-7-5 landing, last shortest), sijo
+    (twist in the final line, last longest)
+  - closing_couplet: choka's final 2 lines similar length and longer than
+    the median line (the verdict couplet)
+  - stanzas (min_blocks + pivot_reuse): renga = 3+ linked stanzas sharing
+    a pivot identifier; sedoka = 2 mirrored stanzas
+  - last_lines_regex: tanka's final line reflects the data (f-string
+    landing, not a fixed string)
+  - min_count_regex: senryu prints two distinct lines (setup + punchline)
+  - keywords: katauta addresses the data directly (you/yours)
+  - smoker: battle-worn commentary (war room / graveyard / old guard)
+  - no-bullshit: plainly states what it checked and what it did not check
+
+These live in scaffold_evals.py (FORM_SIGNATURES + theme-skill branches)
+so regenerating metadata is reproducible. Cross-language haiku evals were
+added: eval-6 Go and eval-7 Bash (the SKILL.md Cross-Language Examples,
+now proven in the harness) using a new `logic_lines` check that counts
+only real work lines, language ceremony is free (package/import/main /
+braces / shebang). check_runnability.py gained .go and .sh support.
+
+Result (ALL_SKILLS_BENCHMARK.md), every focus skill:
+
+  - with-skill 1.00 across all evals, all 3 variance runs (stdev 0.00)
+  - baselines dropped to 0.40-0.80; deltas now +0.25 to +0.60
+  - runnable 370/370 (all iterations, both variants, all runs)
+
+Harness now tolerates skills moving out: push_all_skills.sh derives its
+list from the filesystem, and sync_descriptions.py prunes trigger-eval
+entries whose SKILL.md is gone (re-commit decisions with
+run_real_trigger_eval.py --no-wait after pruning). The real trigger-eval
+on the 17 present skills scores precision/recall 1.000/1.000
+(model-scored) and 0.970 F1 (keyword router).

@@ -5,54 +5,42 @@
 
 ## Headline
 
-**Top-1 routing accuracy: 0.167 (10/60)**
+**Top-1 routing accuracy: 0.117 (7/60)**
 
 | Scope | Precision | Recall | F1 |
 |---|---|---|---|
-| Macro (30 labels = 29 skills + none) | 0.179 | 0.167 | 0.173 |
+| Macro (18 labels = 17 skills + none) | 0.188 | 0.194 | 0.191 |
 
 ## Per-type accuracy
 
 | Type | Correct | Total | Accuracy |
 |---|---|---|---|
-| boundary | 5 | 20 | 0.250 |
+| boundary | 4 | 20 | 0.200 |
 | none | 2 | 2 | 1.000 |
-| paraphrase | 1 | 29 | 0.034 |
-| trap | 2 | 9 | 0.222 |
+| paraphrase | 0 | 29 | 0.000 |
+| trap | 1 | 9 | 0.111 |
 
 ## Per-label (TP/FP/FN, precision/recall/F1)
 
 | Label | TP | FP | FN | Prec | Rec | F1 |
 |---|---|---|---|---|---|---|
-| artistic-creative | 0 | 2 | 2 | 0.00 | 0.00 | 0.00 |
-| biomimicry | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | choka | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
-| cosmic-horror | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | dodoitsu | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| esoteric-programming | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| glitch-art | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
 | gogyohka | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
 | haibun | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | haiku | 1 | 2 | 1 | 0.33 | 0.50 | 0.40 |
 | katauta | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | lunes | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| mathematical-elegance | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| minimalist-zen | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
 | monoku | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
 | no-bullshit | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | psych | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| quantum-computing | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| renaissance | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | renga | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
-| retro-computing | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | sedoka | 1 | 1 | 1 | 0.50 | 0.50 | 0.50 |
 | senryu | 0 | 0 | 2 | 0.00 | 0.00 | 0.00 |
 | sijo | 1 | 0 | 1 | 1.00 | 0.50 | 0.67 |
 | smoker | 1 | 0 | 1 | 1.00 | 0.50 | 0.67 |
-| steampunk | 1 | 0 | 1 | 1.00 | 0.50 | 0.67 |
 | tanka | 1 | 1 | 1 | 0.50 | 0.50 | 0.50 |
 | terry-davis | 0 | 1 | 2 | 0.00 | 0.00 | 0.00 |
-| zen-calligraphy | 2 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | none | 2 | 38 | 0 | 0.05 | 1.00 | 0.10 |
 
 ## Confusion pairs (wrong routes)
@@ -60,10 +48,11 @@
 - 2x  minimalist-zen -> none
 - 2x  renaissance -> none
 - 2x  haibun -> none
+- 2x  zen-calligraphy -> <invalid>
 - 2x  monoku -> none
 - 2x  esoteric-programming -> none
 - 2x  glitch-art -> none
-- 2x  psych -> artistic-creative
+- 2x  psych -> <invalid>
 - 2x  no-bullshit -> none
 - 2x  quantum-computing -> none
 - 2x  mathematical-elegance -> none
@@ -71,7 +60,7 @@
 - 2x  artistic-creative -> none
 - 2x  terry-davis -> none
 - 1x  senryu -> none
-- 1x  biomimicry -> minimalist-zen
+- 1x  biomimicry -> <invalid>
 - 1x  renga -> none
 - 1x  renga -> choka
 - 1x  lunes -> haiku
@@ -85,15 +74,26 @@
 - 1x  senryu -> haiku
 - 1x  gogyohka -> none
 - 1x  sijo -> none
+- 1x  steampunk -> <invalid>
 - 1x  smoker -> none
 - 1x  dodoitsu -> none
 - 1x  cosmic-horror -> terry-davis
 - 1x  sedoka -> none
 - 1x  steampunk -> none
-- 1x  retro-computing -> glitch-art
+- 1x  retro-computing -> <invalid>
 - 1x  tanka -> gogyohka
 - 1x  lunes -> none
 - 1x  haiku -> none
+
+## Invalid answers (not a skill name / none)
+
+- Prompt 5: 'minimalist-zen' (normalized to 'minimalist-zen', counted wrong)
+- Prompt 9: 'zen-calligraphy' (normalized to 'zen-calligraphy', counted wrong)
+- Prompt 18: 'artistic-creative' (normalized to 'artistic-creative', counted wrong)
+- Prompt 20: 'zen-calligraphy' (normalized to 'zen-calligraphy', counted wrong)
+- Prompt 34: 'steampunk' (normalized to 'steampunk', counted wrong)
+- Prompt 45: 'artistic-creative' (normalized to 'artistic-creative', counted wrong)
+- Prompt 46: 'glitch-art' (normalized to 'glitch-art', counted wrong)
 
 ## Caveats
 

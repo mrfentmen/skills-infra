@@ -364,6 +364,16 @@ EVALS_V3 = {
         {"id": 5, "name": "http-server", "max_line": 100,
          "prompt": "Write a Python program that starts an HTTP server on a port and returns the text 'haiku' with status 200 on every GET request, without using a web framework.",
          "expected": "Framework-free HTTP server returning 200 'haiku'; 3 dense lines"},
+        # Cross-language haikus (the SKILL.md Cross-Language Examples,
+        # proven in the harness). Go and Bash carry language-mandated
+        # ceremony (package/import/main/braces, shebang), so the budget
+        # counts LOGIC lines only via the logic_lines check.
+        {"id": 6, "name": "go-sum", "logic_lines": 3,
+         "prompt": "Write a Go program that reads integers from standard input, sums them, and prints the total.",
+         "expected": "Correct sum from stdin; 3 logic lines plus ceremony"},
+        {"id": 7, "name": "bash-sum", "logic_lines": 3,
+         "prompt": "Write a Bash script that reads numbers from standard input, one per line, sums them, and prints the total.",
+         "expected": "Correct sum; 3 logic lines plus shebang"},
     ],
     "tanka": [
         {"id": 1, "name": "mean-median", "max_line": 80,
@@ -848,7 +858,9 @@ def poem_assertions(max_lines: int | None = None, min_lines: int | None = None,
             "text": "Contains real code structure (import/def/lambda/statement)",
             "check": "regex_any",
             "params": {"patterns": [r"^(import|from|def|class|const|let|var|fn)",
-                                     r"lambda", r"print\s*\(", r"console\.log"]},
+                                     r"lambda", r"print\s*\(", r"console\.log",
+                                     r"^#!", r"\b(printf|echo)\b",
+                                     r"\b(while|for|case)\b"]},
         },
         {
             "text": "Has no placeholders or ellipses (must actually work)",
@@ -900,6 +912,59 @@ def haibun_assertions(max_line: int | None = None) -> list:
     return assertions
 
 
+# Mechanical form-signature assertions (iteration-3 hardening): each poetic
+# form's distinguishing feature made checkable, so a conventional baseline
+# that merely hits a line budget can no longer clear the form. These live in
+# the scaffold so regenerating metadata is reproducible and lossless.
+FORM_SIGNATURES = {
+    "lunes": [{
+        "text": "The middle line is the shortest line (the punch)",
+        "check": "line_rank",
+        "params": {"rank": 1, "comparison": "shortest"},
+    }],
+    "dodoitsu": [{
+        "text": "The last line is the shortest line (the 7-7-7-5 landing)",
+        "check": "line_rank",
+        "params": {"rank": -1, "comparison": "shortest"},
+    }],
+    "sijo": [{
+        "text": "The final line is the longest line (the twist carries the reveal)",
+        "check": "line_rank",
+        "params": {"rank": -1, "comparison": "longest"},
+    }],
+    "choka": [{
+        "text": "The final two lines are a closing couplet (similar length, both longer than the middle lines)",
+        "check": "closing_couplet",
+        "params": {"n": 2, "tolerance": 0.4},
+    }],
+    "renga": [{
+        "text": "Is split into 3+ stanzas that share a pivot identifier (the thread)",
+        "check": "stanzas",
+        "params": {"min_blocks": 3, "pivot_reuse": True},
+    }],
+    "sedoka": [{
+        "text": "Is two mirrored stanzas (blank-line separated) sharing a pivot identifier",
+        "check": "stanzas",
+        "params": {"min_blocks": 2, "pivot_reuse": True},
+    }],
+    "tanka": [{
+        "text": "The final line reflects the data (an f-string landing, not a fixed string)",
+        "check": "last_lines_regex",
+        "params": {"pattern": r"f[\"']", "n": 1},
+    }],
+    "senryu": [{
+        "text": "Prints two distinct lines (the setup, then the punchline)",
+        "check": "min_count_regex",
+        "params": {"pattern": r"print\s*\(", "min": 2},
+    }],
+    "katauta": [{
+        "text": "Speaks directly to the data (addresses it with 'you' or 'yours')",
+        "check": "keywords",
+        "params": {"keywords": ["you", "yours"], "min_count": 1},
+    }],
+}
+
+
 def build_assertions(skill_name: str, keywords: list, max_line: int | None = None) -> list:
     """Objective assertions per eval, derived from the skill's theme.
 
@@ -910,9 +975,11 @@ def build_assertions(skill_name: str, keywords: list, max_line: int | None = Non
     if skill_name == "haibun":
         return haibun_assertions(max_line)
     if skill_name in POEM_MAX_LINES or skill_name in POEM_MIN_LINES:
-        return poem_assertions(POEM_MAX_LINES.get(skill_name),
-                               POEM_MIN_LINES.get(skill_name), max_line)
-    return [
+        assertions = poem_assertions(POEM_MAX_LINES.get(skill_name),
+                                     POEM_MIN_LINES.get(skill_name), max_line)
+        assertions += FORM_SIGNATURES.get(skill_name, [])
+        return assertions
+    assertions = [
         {
             "text": f"Uses theme vocabulary from the {skill_name} skill (>=2 of {len(keywords)} keyword list)",
             "check": "keywords",
@@ -934,6 +1001,26 @@ def build_assertions(skill_name: str, keywords: list, max_line: int | None = Non
             "params": {"patterns": ENTRY_PATTERNS},
         },
     ]
+    # Theme-skill signatures that lock the distinct value-add into the
+    # assertions (smoker: battle-worn commentary; no-bullshit: the honesty
+    # statement about what was checked and what was not).
+    if skill_name == "smoker":
+        assertions.append({
+            "text": "Carries battle-worn commentary (war-room or graveyard observations)",
+            "check": "regex_any",
+            "params": {"patterns": [r"war room", r"graveyard", r"old guard",
+                                     r"burned once", r"diet coke", r"sensei",
+                                     r"uncle stacktrace"]},
+        })
+    elif skill_name == "no-bullshit":
+        assertions.append({
+            "text": "States plainly what it checked and what it did not check",
+            "check": "regex_any",
+            "params": {"patterns": [r"checked", r"did not check",
+                                     r"never claims", r"no bullshit",
+                                     r"invents", r"placeholder", r"mock"]},
+        })
+    return assertions
 
 
 def main() -> None:
@@ -969,12 +1056,23 @@ def main() -> None:
                 m = re.search(r"(?:under|at most) (\d+) character", ev["prompt"])
                 if m:
                     max_line = int(m.group(1))
+            assertions = build_assertions(skill_name, keywords, max_line)
+            # Cross-language haikus: swap the raw line budget for a logic-line
+            # budget so language ceremony (package/import/main/braces/shebang)
+            # is free and only real work lines count.
+            if ev.get("logic_lines"):
+                assertions = [a for a in assertions if a["check"] != "line_count"]
+                assertions.insert(0, {
+                    "text": f"Carries at most {ev['logic_lines']} logic lines (language ceremony is free)",
+                    "check": "logic_lines",
+                    "params": {"max": ev["logic_lines"]},
+                })
             metadata = {
                 "eval_id": ev["id"],
                 "eval_name": ev["name"],
                 "prompt": ev["prompt"],
                 "expected_output": ev["expected"],
-                "assertions": build_assertions(skill_name, keywords, max_line),
+                "assertions": assertions,
             }
             meta_path = eval_dir / "eval_metadata.json"
             with open(meta_path, "w") as f:

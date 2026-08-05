@@ -73,6 +73,14 @@ if want sync; then
         "$PY" "$DIR/sync_descriptions.py" --check
 fi
 
+# 3b. Dash sweep: em dashes (U+2014) / en dashes (U+2013) are banned from
+#     all page-facing text (SKILL.md frontmatter descriptions, SKILL.md
+#     bodies, generated repo READMEs). Guards the GitHub repo pages.
+if want sync; then
+    check "dash sweep (no em/en dashes in page-facing text)" \
+        "$PY" "$DIR/dash_sweep.py"
+fi
+
 # 4. Real trigger-eval reproducibility: when a model has scored the set
 #    (committed real_trigger_decisions.json), the one-command pipeline must
 #    re-run cleanly against the CURRENT query set + descriptions, regenerating

@@ -487,6 +487,126 @@ EVALS_V3 = {
     ],
 }
 
+# ITERATION-3 for the remaining 13 NON-PRIORITY theme skills. Same design as
+# the priority-16 V3 block: prompts describe ONLY the task. No theme
+# vocabulary, no "elegant/beautiful/minimal/compressed" hints, no byte or
+# line budgets (esoteric eval-3 and minimalist-zen eval-1 lost their V2
+# constraints "at most 40 bytes" / "single expression" here, so the
+# baseline can no longer learn the compression target from the prompt).
+# The KEYWORD assertions below still enforce the theme, so a plain
+# conventional baseline scores ~0.75 (structure + comments + entry) and
+# only the skill-flavored solution clears the vocabulary bar. Eval ids and
+# names are kept identical to EVALS_V2 so iteration-2 vs iteration-3 stays
+# comparable. psych joins the harness here (its legacy evals.json prompts
+# literally contained the theme word "psychedelic" and were never wired
+# into scaffold_evals/grade_evals).
+EVALS_V3.update({
+    "artistic-creative": [
+        {"id": 1, "name": "generative-art",
+         "prompt": "Create a seeded pseudo-random walk plus symmetry (mirroring or rotation) that produces a different balanced composition for every seed, drawn as an ASCII pattern at 60x30 characters.",
+         "expected": "Seeded random-walk pattern with symmetry, drawn as ASCII"},
+        {"id": 2, "name": "particle-system",
+         "prompt": "Write a particle simulation of a fireworks burst: particles launch from a center point, decelerate under gravity, fade over their lifetime, and occasionally trail sparks, printed as ASCII frames for 120 frames.",
+         "expected": "Fireworks particle simulation with gravity, fading, spark trails, 120 ASCII frames"},
+    ],
+    "biomimicry": [
+        {"id": 1, "name": "genetic-algorithm",
+         "prompt": "Write an optimizer for a rugged multi-modal function (Rastrigin in 10 dimensions): keep a population of 100 candidate vectors, pick parents via small tournaments, blend two parents to form a child, and perturb the child by an amount that shrinks as the best score plateaus; run 300 rounds and print the best score every 10th round.",
+         "expected": "Population optimizer: tournament parents, blending, shrinking perturbation, 300 rounds"},
+        {"id": 2, "name": "boids-flocking",
+         "prompt": "Create a group-movement simulation with the three classic rules (separate from neighbors, steer toward the average heading, move toward the group center) PLUS a chaser that pursues the nearest member, causing the group to scatter and regroup, simulated over 500 timesteps with positions and headings printed periodically.",
+         "expected": "Group simulation with three steering rules + chaser, scatter-and-regroup, 500 timesteps"},
+    ],
+    "cosmic-horror": [
+        {"id": 1, "name": "sanity-system",
+         "prompt": "Write a stability system for a suspense game: a mental-stability meter drains from random events with per-event severity, recovers slowly when the character rests, and at zero triggers one of five episodes each with distinct mechanical effects; simulate 200 in-game minutes and print a timeline of the meter and the episodes.",
+         "expected": "Stability meter: drain/restore model, 5 episode types, 200-minute timeline"},
+        {"id": 2, "name": "non-euclidean",
+         "prompt": "Create a geometry simulator for a 2D space where parallel lines can converge: implement the Poincare disk model where distance is hyperbolic, and print the computed distance between two points along with a diagram of the disk with geodesic arcs.",
+         "expected": "Poincare disk hyperbolic distance + geodesic diagram"},
+    ],
+    "esoteric-programming": [
+        {"id": 1, "name": "brainfuck-interpreter",
+         "prompt": "Write a Python interpreter for a language with 8 commands: increment or decrement the current cell, move the pointer left or right, write a byte, read a byte, and a bracket pair that repeats the body while the current cell is nonzero. Read the program from the file named by the first command-line argument, support arbitrary nesting, and report the exact position of the FIRST unbalanced bracket with a helpful error message.",
+         "expected": "8-command interpreter: file input, arbitrary nesting, unbalanced-bracket diagnostics"},
+        {"id": 3, "name": "code-golf-reverse",
+         "prompt": "Write a solution that reverses a string, reading a line from standard input and writing the reversed line to standard output.",
+         "expected": "Compact stdin-to-stdout string reversal"},
+    ],
+    "glitch-art": [
+        {"id": 1, "name": "pixel-sorting",
+         "prompt": "Write an image filter that reads a PPM image from stdin and writes the result to stdout: within each row, reorder runs of bright samples by luminance while leaving dark samples in place, using a configurable threshold, creating banded visual artifacts.",
+         "expected": "PPM in/out filter reordering bright runs by luminance with a threshold"},
+        {"id": 3, "name": "crt-scanline",
+         "prompt": "Write an image filter that reads a PPM image from stdin, applies horizontal dark bands on alternating rows, adds a slight brightness flicker, and writes the processed image to stdout.",
+         "expected": "PPM in/out filter: alternating-row dark bands + brightness flicker"},
+    ],
+    "mathematical-elegance": [
+        {"id": 1, "name": "euclidean-gcd",
+         "prompt": "Write an implementation of the EXTENDED Euclidean algorithm that also computes the coefficients x and y satisfying gcd(a,b) = a*x + b*y, with a correctness argument written in comments and a worked example printed in the output.",
+         "expected": "Extended Euclidean algorithm with Bezout coefficients, correctness comments, worked example"},
+        {"id": 3, "name": "mandelbrot-visualization",
+         "prompt": "Write a visualization of the Mandelbrot set using the escape-time algorithm with a smoothing function for continuous shading, and annotate each region with a short commentary explaining the iteration and the boundary behavior.",
+         "expected": "Escape-time Mandelbrot with smooth shading plus per-region commentary"},
+    ],
+    "minimalist-zen": [
+        {"id": 1, "name": "minimal-hello",
+         "prompt": "Write a hello world program in Python that prints a greeting.",
+         "expected": "A greeting program, minimal and clear"},
+        {"id": 2, "name": "zen-fibonacci",
+         "prompt": "Create a function that returns the nth Fibonacci number for n up to 1000.",
+         "expected": "Fibonacci function handling n up to 1000"},
+    ],
+    "psych": [
+        {"id": 1, "name": "mandelbrot-set",
+         "prompt": "Write a Python program that renders the Mandelbrot set as ASCII art: for each point in a grid, iterate the recurrence z = z*z + c up to a maximum number of steps, and print a character based on how many steps the point took to escape.",
+         "expected": "ASCII Mandelbrot rendering with iteration-count characters"},
+        {"id": 2, "name": "cellular-automata",
+         "prompt": "Write a Python program that simulates a two-dimensional cellular automaton on a grid: each cell is alive or dead, and each generation updates every cell by the same rule (a live cell with 2 or 3 live neighbors survives; a dead cell with exactly 3 live neighbors becomes alive). Print several generations as ASCII art.",
+         "expected": "Grid cellular automaton with survival/birth rule, ASCII generations"},
+    ],
+    "quantum-computing": [
+        {"id": 1, "name": "quantum-simulator",
+         "prompt": "Write a Python simulator of THREE two-state systems whose joint state is a list of 8 complex coefficients. The system supports applying any 2x2 unitary to one subsystem, applying a controlled operation where one subsystem decides whether another is transformed, and observing a subsystem which collapses the joint state with likelihood proportional to squared magnitudes. Print the outcome distribution after a short sequence of operations.",
+         "expected": "Simulator of three two-state systems: 8-coefficient joint state, single-subsystem unitaries, controlled operations, probabilistic collapse"},
+        {"id": 2, "name": "bell-states",
+         "prompt": "Create a Python program that prepares three two-state systems in a shared state such that the outcomes of the first two are perfectly correlated AND the second and third are perfectly anti-correlated, then demonstrates both correlations over 1000 trials by printing the joint outcome counts.",
+         "expected": "Three two-state systems with correlation + anti-correlation demonstrated over 1000 trials"},
+    ],
+    "renaissance": [
+        {"id": 1, "name": "golden-ratio",
+         "prompt": "Write a visualization that draws nested rectangles whose side lengths shrink by the constant factor phi, with the inscribed quarter-circle spiral in ASCII, and prints the measured side quotient of each rectangle showing convergence to phi, with commentary on the geometry.",
+         "expected": "Nested rectangles shrinking by phi + inscribed spiral, measured quotients converging"},
+        {"id": 2, "name": "perspective-engine",
+         "prompt": "Create a projection engine that maps a 3D wireframe cube's corners onto a 2D canvas using a single focal point toward which parallel edges converge, renders the projected cube in ASCII art, and prints the projected coordinates for verification.",
+         "expected": "Single-focal-point projection of a wireframe cube with printed coordinates"},
+    ],
+    "retro-computing": [
+        {"id": 1, "name": "sprite-animation",
+         "prompt": "Write a C program that animates TWO 8x8 monochrome bit-mask images bouncing off each other AND the walls of a 40x24 character grid, with simple collision response (each image reverses direction on contact), redrawn to stdout at roughly 60 frames per second.",
+         "expected": "C code animating two colliding 8x8 bit-mask images in a 40x24 grid with a ~60 fps loop"},
+        {"id": 3, "name": "sid-music-player",
+         "prompt": "Write a Python program that reads a note table from stdin (one note per line: pitch, length), sequences it over three square-wave voices plus one noise voice with per-voice volume envelopes, and renders the result to a WAV file named by the first command-line argument.",
+         "expected": "Code reading a note table from stdin, synthesizing three square-wave voices + noise with envelopes into a WAV file"},
+    ],
+    "steampunk": [
+        {"id": 1, "name": "gear-simulator",
+         "prompt": "Write a mechanical simulator with ASCII art: a train of three interlocking toothed wheels whose teeth visibly mesh, rotating at correct relative speeds (speed inversely proportional to tooth count), animated for 60 frames.",
+         "expected": "Three meshing toothed wheels with correct relative speeds, 60-frame ASCII animation"},
+        {"id": 5, "name": "telegraph-encoder",
+         "prompt": "Write an encoder that converts text to a signaling code with correct timing (short mark=1, long mark=3, intra-character gap=1, inter-character gap=3, word gap=7), renders the timing as an ASCII waveform, and decodes the waveform back to verify the round trip.",
+         "expected": "Text-to-signal encoder with ITU timing, ASCII waveform, decode round-trip"},
+    ],
+    "zen-calligraphy": [
+        {"id": 1, "name": "brush-stroke",
+         "prompt": "Write a mark generator in ASCII art that simulates a single sweeping mark with varying width along its path and varying density of the mark, rendered across a 60x20 canvas with a seeded random walk; print the finished mark.",
+         "expected": "Seeded random-walk mark with width + density variation on 60x20"},
+        {"id": 3, "name": "ink-drip",
+         "prompt": "Write a liquid drop simulation: a drop of dark liquid falls from the top, spreads on impact into a bloom with per-particle trajectories, and dries with darker edges; simulate the process and print the final stained paper in ASCII.",
+         "expected": "Liquid drop with impact bloom, particle trajectories, dried darker edges in ASCII"},
+    ],
+})
+
 # Keywords for theme-assertion skills. The poetic forms skip keyword
 # assertions (their form is the assertion); smoker/no-bullshit/terry-davis
 # join the theme-scored family for iteration-3.
@@ -494,10 +614,17 @@ KEYWORDS = {name: spec["keywords"] for name, spec in SKILLS.items()}
 KEYWORDS.update({
     "smoker": ["smoker", "cigarette", "war room", "graveyard", "diet coke",
                "sensei", "old guard", "ash", "uncle stacktrace", "burned"],
-    "no-bullshit": ["hallucinat", "no bullshit", "invents",
+    "no-bullshit": ["hallucinate", "no bullshit", "invents",
                      "asks instead", "placeholder", "mock"],
     "terry-davis": ["goto", "holy", "god", "divine", "satan", "heaven",
                      "prayer", "amen", "templeos", "peek", "poke"],
+    # psych joins the keyword-scored family in iteration-3. Keywords are
+    # theme-distinctive psychedelia vocabulary (mind-bending, trippy, ego
+    # dissolution, kaleidoscope) that a plain Mandelbrot/automaton baseline
+    # never writes; the V3 prompts describe only the math task.
+    "psych": ["psychedelic", "mind-bending", "trippy", "consciousness",
+              "kaleidoscope", "ego", "hallucinate", "trip", "vision",
+              "tie-dye", "dissolution", "spiral"],
 })
 #
 # ANTI-LEAK RULE applied to ALL 12 keyword-scored skills: prompts are

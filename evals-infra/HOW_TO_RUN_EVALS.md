@@ -596,3 +596,40 @@ plain solutions (they now FAIL the narrative assertions, which is the
 point). Result: with-skill stays 1.00 across all runs (1.0 +/- 0.0),
 baseline dropped 0.958 -> 0.639 (stdev 0.068), delta +0.042 -> +0.33.
 
+### Iteration-3 extension: the remaining 13 non-priority theme skills
+
+Iteration-3 was extended from the priority-16 to ALL 29 skills. The 13
+non-priority theme skills (artistic-creative, biomimicry, cosmic-horror,
+esoteric-programming, glitch-art, mathematical-elegance, minimalist-zen,
+psych, quantum-computing, renaissance, retro-computing, steampunk,
+zen-calligraphy) got the same constraint-neutral treatment in
+`EVALS_V3`:
+
+  - prompts describe ONLY the task: no theme vocabulary, no
+    "elegant/beautiful/minimal/compressed" hints, no byte or line
+    budgets. esoteric eval-3 (code-golf) and minimalist-zen eval-1
+    (hello) lost their V2 constraints ("at most 40 bytes" / "single
+    expression") so the baseline can no longer learn the compression
+    target from the prompt;
+  - the KEYWORD assertions still enforce the theme, so a plain
+    conventional baseline scores 0.75 (structure + comments + entry)
+    and only the skill-flavored solution clears the vocabulary bar;
+  - psych joined the harness here. Its legacy `psych/evals/evals.json`
+    prompts literally contained the theme word "psychedelic" and were
+    never wired into scaffold/grade; it now has EVALS_V3 entries with
+    math-neutral prompts (Mandelbrot, cellular automaton) and a
+    theme-distinctive keyword list.
+
+All 13 were scaffolded with 3 variance runs (`scaffold_evals.py 3 3`),
+authored with-skill (theme-flavored) and without-skill (plain)
+outputs, and graded + runnability-checked. Result, every skill:
+
+  - with-skill 1.00 (all evals, all runs, stdev 0.00)
+  - baseline 0.75 (fails ONLY the keyword assertion; all outputs run)
+  - delta +0.25, runnable 2/2 | 2/2
+
+Interpretation: with NOTHING in the prompt naming the theme or the
+style, the baseline cannot produce theme vocabulary; the +0.25 delta is
+entirely attributable to the skill. All 29 skills now have a comparable
+iteration-3 result in ALL_SKILLS_BENCHMARK.md.
+

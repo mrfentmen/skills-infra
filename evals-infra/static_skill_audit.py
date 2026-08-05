@@ -11,6 +11,8 @@ can measure improvement across the enhancement pass:
   6. success_criteria    - has an explicit checkable "requirements" section
   7. boundaries          - has a "not for / use X instead" boundary line
   8. bundled_scripts     - references shared/ helpers or has scripts/ dir
+  9. no_mock_code        - explicitly bans mock / fake / pseudo code (real
+                          runnable output only, in the checkable section)
 
 Works in BOTH layouts:
   - monorepo:  skills/<name>/SKILL.md  (scans all skill dirs)
@@ -127,6 +129,12 @@ def audit_skill(skill: str, path: Path | None = None) -> dict:
                              "better fit", "instead use", "see the"])
     result["checks"]["bundled_scripts"] = ("shared/" in lower
                                            or (BASE / skill / "scripts").exists())
+    # 9. no_mock_code: the skill must explicitly forbid mock / fake / pseudo
+    # output. The canonical phrasing lives in the Minimum Requirements
+    # section of every SKILL.md; any variant containing these terms counts.
+    result["checks"]["no_mock_code"] = bool(re.search(
+        r"no mock|no fake|no pseudo|mock, fake, or pseudo|never present fake|not (a|an) mock",
+        lower))
     return result
 
 

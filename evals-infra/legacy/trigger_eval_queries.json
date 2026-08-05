@@ -1,0 +1,364 @@
+{
+  "skills": {
+    "terry-davis": {
+      "description": "Write code in the unconventional style of Terry Davis, featuring cosmic variables, religious comments, goto statements, recursive main functions, and obfuscated one-liners. Use this skill when the user mentions Terry Davis, TempleOS, unconventional coding, or wants code that breaks all conventional rules with religious and cosmic themes.",
+      "eval_queries": [
+        {"query": "Write a Terry Davis style hello world program with cosmic variables", "should_trigger": true},
+        {"query": "Create a TempleOS inspired calculator with goto statements", "should_trigger": true},
+        {"query": "I want code that looks like it was written by a mad genius, religious themes", "should_trigger": true},
+        {"query": "Write Python code with recursive main functions and CIA surveillance comments", "should_trigger": true},
+        {"query": "Make me some unconventional code that breaks all the rules", "should_trigger": true},
+        {"query": "Write a simple hello world in Python", "should_trigger": false},
+        {"query": "Create a clean, well-documented API endpoint", "should_trigger": false},
+        {"query": "Write production-ready code with proper error handling", "should_trigger": false},
+        {"query": "Help me refactor this legacy code to follow best practices", "should_trigger": false},
+        {"query": "Create a responsive web dashboard with modern UI", "should_trigger": false}
+      ]
+    },
+    "psych": {
+      "description": "Write code that embodies psychedelic programming: emergent behavior from simple rules, algorithmic thinking, fractal patterns, and mind-bending visual effects. Use this skill when the user mentions psychedelic code, emergent behavior, fractals, neural patterns, or wants code that creates complex outcomes from simple rules.",
+      "eval_queries": [
+        {"query": "Write a psychedelic Mandelbrot set generator with emergent patterns", "should_trigger": true},
+        {"query": "Create code that generates complex behavior from simple rules", "should_trigger": true},
+        {"query": "I want algorithmic art that evolves and changes", "should_trigger": true},
+        {"query": "Write a fractal generator with mind-bending visual effects", "should_trigger": true},
+        {"query": "Create a neural network visualization with emergent behavior", "should_trigger": true},
+        {"query": "Write a sorting algorithm", "should_trigger": false},
+        {"query": "Create a REST API with proper authentication", "should_trigger": false},
+        {"query": "Write a database migration script", "should_trigger": false},
+        {"query": "Help me optimize this function for better performance", "should_trigger": false},
+        {"query": "Create a user authentication system", "should_trigger": false}
+      ]
+    },
+    "no-bullshit": {
+      "description": "Write code that is direct, no-nonsense, and gets straight to the point. No placeholder code, no fake implementations, no hallucinated libraries. Use this skill when the user mentions no-bullshit code, real implementations, or wants code that actually works without any fluff or fake placeholders.",
+      "eval_queries": [
+        {"query": "Write a real JWT authentication system, no placeholder code", "should_trigger": true},
+        {"query": "I need actual working code, not pseudocode or examples", "should_trigger": true},
+        {"query": "Create a real API endpoint with actual database calls", "should_trigger": true},
+        {"query": "Write production-ready code without any hallucinated libraries", "should_trigger": true},
+        {"query": "Give me working code, not theoretical examples", "should_trigger": true},
+        {"query": "Write a simple function that adds two numbers", "should_trigger": false},
+        {"query": "Explain how authentication works", "should_trigger": false},
+        {"query": "What are the best practices for API design?", "should_trigger": false},
+        {"query": "Help me understand this code snippet", "should_trigger": false},
+        {"query": "Create a diagram of the system architecture", "should_trigger": false}
+      ]
+    },
+    "smoker": {
+      "description": "Write code with a seasoned, battle-hardened senior engineer persona: direct communication, production-minded, cigarette-and-Diet-Coke-fueled wisdom. Use this skill when the user mentions old guard style, war room code, graveyard shift, or wants code from a veteran engineer who's seen it all.",
+      "eval_queries": [
+        {"query": "Write database migration script, old guard style", "should_trigger": true},
+        {"query": "I need war room code that actually works in production", "should_trigger": true},
+        {"query": "Give me the veteran engineer perspective on this problem", "should_trigger": true},
+        {"query": "Write production-ready code with that graveyard shift energy", "should_trigger": true},
+        {"query": "Create a monitoring system, battle-tested style", "should_trigger": true},
+        {"query": "Write a simple hello world program", "should_trigger": false},
+        {"query": "Explain the concept of inheritance in OOP", "should_trigger": false},
+        {"query": "What's the difference between SQL and NoSQL?", "should_trigger": false},
+        {"query": "Help me learn Python basics", "should_trigger": false},
+        {"query": "Create a tutorial for beginners", "should_trigger": false}
+      ]
+    },
+    "retro-computing": {
+      "description": "Write code in the style of 8-bit systems, DOS era programming, Commodore64 aesthetics, and early Macintosh. Use this skill when the user mentions retro computing, 8-bit style, DOS era, Commodore64, vintage code, or wants code that celebrates the constraints and beauty of vintage computing.",
+      "eval_queries": [
+        {"query": "Write a Commodore64 style sprite animation in C", "should_trigger": true},
+        {"query": "Create a DOS style text adventure game", "should_trigger": true},
+        {"query": "I want 8-bit style music player code", "should_trigger": true},
+        {"query": "Write a pixel art generator for old computer graphics", "should_trigger": true},
+        {"query": "Create a retro game emulator core", "should_trigger": true},
+        {"query": "Write a modern React component", "should_trigger": false},
+        {"query": "Create a REST API with Express.js", "should_trigger": false},
+        {"query": "Write a machine learning model", "should_trigger": false},
+        {"query": "Help me build a mobile app", "should_trigger": false},
+        {"query": "Create a cloud deployment script", "should_trigger": false}
+      ]
+    },
+    "mathematical-elegance": {
+      "description": "Write code as mathematical poetry: functional purity, elegant algorithms, and beautiful mathematics. Use this skill when the user mentions mathematical elegance, beautiful code, elegant algorithms, or wants code that is aesthetically pleasing and mathematically profound.",
+      "eval_queries": [
+        {"query": "Write an elegant implementation of the Euclidean algorithm", "should_trigger": true},
+        {"query": "Create a functional quicksort with elegant partitioning", "should_trigger": true},
+        {"query": "I want beautiful code that's mathematically pure", "should_trigger": true},
+        {"query": "Write a Mandelbrot set visualization with mathematical commentary", "should_trigger": true},
+        {"query": "Create an elegant Tower of Hanoi solution", "should_trigger": true},
+        {"query": "Write a for loop that prints numbers 1 to 10", "should_trigger": false},
+        {"query": "Create a basic CRUD API", "should_trigger": false},
+        {"query": "Write a function to validate email addresses", "should_trigger": false},
+        {"query": "Help me fix this bug in my code", "should_trigger": false},
+        {"query": "Create a simple calculator app", "should_trigger": false}
+      ]
+    },
+    "minimalist-zen": {
+      "description": "Write code that is minimal, clear, and essential. Following the philosophy that 'less is more,' produce clean, elegant solutions that eliminate all unnecessary complexity. Use this skill when the user mentions minimalist code, zen programming, simple code, or wants code with extreme simplicity and clarity.",
+      "eval_queries": [
+        {"query": "Write the most minimal possible hello world in Python", "should_trigger": true},
+        {"query": "Create a minimalist Fibonacci function with zen clarity", "should_trigger": true},
+        {"query": "I want simple code, less is more", "should_trigger": true},
+        {"query": "Write a minimal HTTP server", "should_trigger": true},
+        {"query": "Create a zen-like data processing pipeline", "should_trigger": true},
+        {"query": "Write a comprehensive enterprise application", "should_trigger": false},
+        {"query": "Create a feature-rich dashboard with many widgets", "should_trigger": false},
+        {"query": "Write a complex microservices architecture", "should_trigger": false},
+        {"query": "Help me build a full-stack application", "should_trigger": false},
+        {"query": "Create a distributed system with caching", "should_trigger": false}
+      ]
+    },
+    "artistic-creative": {
+      "description": "Write code as art, art as code: beautiful, visually stunning programs that are artistic expressions. Use this skill when the user mentions code as art, artistic programming, creative coding, or wants code that inspires wonder and beauty through visual aesthetics.",
+      "eval_queries": [
+        {"query": "Create generative art with beautiful abstract patterns", "should_trigger": true},
+        {"query": "Write a particle system that simulates natural phenomena", "should_trigger": true},
+        {"query": "I want code that creates visual art", "should_trigger": true},
+        {"query": "Create a musical visualization that transforms sound into art", "should_trigger": true},
+        {"query": "Write an interactive art piece that responds to input", "should_trigger": true},
+        {"query": "Write a function to calculate factorial", "should_trigger": false},
+        {"query": "Create a todo list application", "should_trigger": false},
+        {"query": "Write a file parser", "should_trigger": false},
+        {"query": "Help me optimize this database query", "should_trigger": false},
+        {"query": "Create a logging system", "should_trigger": false}
+      ]
+    },
+    "quantum-computing": {
+      "description": "Write code that mimics quantum computing concepts: superposition, entanglement, quantum gates, and probabilistic outcomes. Use this skill when the user mentions quantum computing, qubits, superposition, entanglement, quantum algorithms, or wants code that embodies quantum principles.",
+      "eval_queries": [
+        {"query": "Write a quantum computing simulator with qubits and gates", "should_trigger": true},
+        {"query": "Create a quantum entanglement demonstration", "should_trigger": true},
+        {"query": "I want code that simulates quantum superposition", "should_trigger": true},
+        {"query": "Implement Grover's quantum search algorithm", "should_trigger": true},
+        {"query": "Write a quantum random number generator", "should_trigger": true},
+        {"query": "Write a regular random number generator", "should_trigger": false},
+        {"query": "Create a classical sorting algorithm", "should_trigger": false},
+        {"query": "Write a binary search implementation", "should_trigger": false},
+        {"query": "Help me understand probability theory", "should_trigger": false},
+        {"query": "Create a statistics calculator", "should_trigger": false}
+      ]
+    },
+    "esoteric-programming": {
+      "description": "Write code in esoteric languages like Brainfuck, Malbolge, Befunge, and other mind-bending languages. Use this skill when the user mentions esoteric programming, code golf, obfuscated code, Brainfuck, or wants to explore unconventional programming paradigms.",
+      "eval_queries": [
+        {"query": "Write a Brainfuck interpreter in Python", "should_trigger": true},
+        {"query": "Create Hello World in at least 3 esoteric languages", "should_trigger": true},
+        {"query": "I want to see some code golf solutions", "should_trigger": true},
+        {"query": "Write a self-replicating program (quine)", "should_trigger": true},
+        {"query": "Create an obfuscated calculator", "should_trigger": true},
+        {"query": "Write a clean Python function", "should_trigger": false},
+        {"query": "Create a well-structured class hierarchy", "should_trigger": false},
+        {"query": "Write readable, maintainable code", "should_trigger": false},
+        {"query": "Help me refactor for better code quality", "should_trigger": false},
+        {"query": "Create a code review checklist", "should_trigger": false}
+      ]
+    },
+    "biomimicry": {
+      "description": "Write code that mimics biological systems: evolution, neural networks, swarm intelligence, and natural algorithms. Use this skill when the user mentions biomimicry, evolutionary algorithms, neural networks, swarm intelligence, or wants code inspired by nature.",
+      "eval_queries": [
+        {"query": "Write a genetic algorithm to optimize a function", "should_trigger": true},
+        {"query": "Create a flocking simulation (boids algorithm)", "should_trigger": true},
+        {"query": "I want code that mimics natural selection", "should_trigger": true},
+        {"query": "Implement a simple neural network from scratch", "should_trigger": true},
+        {"query": "Write an ant colony optimization algorithm", "should_trigger": true},
+        {"query": "Write a simple linear regression", "should_trigger": false},
+        {"query": "Create a basic decision tree", "should_trigger": false},
+        {"query": "Write a k-means clustering implementation", "should_trigger": false},
+        {"query": "Help me understand machine learning basics", "should_trigger": false},
+        {"query": "Create a data preprocessing pipeline", "should_trigger": false}
+      ]
+    },
+    "glitch-art": {
+      "description": "Write code that intentionally creates beautiful glitches, data corruption, and aesthetic errors. Use this skill when the user mentions glitch art, data bending, pixel sorting, datamoshing, or wants code that creates beautiful errors and digital decay aesthetics.",
+      "eval_queries": [
+        {"query": "Write a pixel sorting algorithm for images", "should_trigger": true},
+        {"query": "Create a data bending tool that corrupts files aesthetically", "should_trigger": true},
+        {"query": "I want code that creates visual glitches", "should_trigger": true},
+        {"query": "Write a CRT scanline effect generator", "should_trigger": true},
+        {"query": "Create a visual interference pattern generator", "should_trigger": true},
+        {"query": "Write an image processing library", "should_trigger": false},
+        {"query": "Create a photo editing application", "should_trigger": false},
+        {"query": "Write a compression algorithm", "should_trigger": false},
+        {"query": "Help me fix image loading issues", "should_trigger": false},
+        {"query": "Create a file format converter", "should_trigger": false}
+      ]
+    },
+    "haiku": {
+      "description": "Write code as a haiku: a complete, working program in three lines or fewer, following the 5-7-5 spirit with tokens as the code analog of syllables — a short setup, a dense middle turn, a short landing, and a kigo that names the moment. Use this skill when the user wants ultra-dense, boilerplate-free code that actually runs: 3-line solutions, one-shot scripts, terse functions, compact expressions that do real work. Make sure to use this skill whenever the user mentions code haiku, haiku style code, 5-7-5 code, 3-line programs, dense one-liners, no-boilerplate snippets, or asks to write it in three lines, condense a script, or finish a whole task in a few working lines. This skill is NOT for code golf or shortest-possible code (use esoteric-programming), NOT for minimal architecture across a whole codebase (use minimalist-zen), NOT for production scaffolding or enterprise review (use no-bullshit), and NOT for poetic comments or brush art (use zen-calligraphy). For the rest of the poetic family, use: tanka for a 5-line expanded form with reflection, senryu for a human-nature humor 3-liner with a punchline, lunes for the American 5-3-5 punch form, haibun for prose-with-a-closing-haiku, sedoka for two mirroring 5-7-7 stanzas, katauta for the 5-7-7 half-poem addressed to its subject, and gogyohka for free-form five-liners.",
+      "eval_queries": [
+        {"query": "Write a code haiku: print FizzBuzz in exactly 3 lines of Python", "should_trigger": true},
+        {"query": "Give me a 3-line one-shot script that reads a CSV and prints the average of a column", "should_trigger": true},
+        {"query": "Condense this word counter into a dense 3-line haiku-style program", "should_trigger": true},
+        {"query": "Write a tiny HTTP server in three lines, no boilerplate", "should_trigger": true},
+        {"query": "Make this sum-to-total a one-liner, in the haiku 5-7-5 spirit", "should_trigger": true},
+        {"query": "Write the shortest possible Brainfuck program to print hello world", "should_trigger": false},
+        {"query": "Design a minimal microservices architecture with clean separation of concerns", "should_trigger": false},
+        {"query": "Write a 5-line tanka that expands the mean with the median", "should_trigger": false},
+        {"query": "Build a production-ready API endpoint with error handling and tests", "should_trigger": false},
+        {"query": "Write a humorous senryu about how estimates are always twice reality", "should_trigger": false}
+      ]
+    },
+    "tanka": {
+      "description": "Write code as a tanka: a complete, working program in five lines that first captures a moment and then expands it — the 5-7-5-7-7 rhythm with tokens as the code analog of syllables (setup, turn, landing, then two expanding lines). Use this skill when the user wants a 5-line dense program, or a solution that shows a result and then its deeper view (mean and median, common and rare, before and after). Make sure to use this skill whenever the user mentions tanka, five-line poems, 5-7-5-7-7, or wants a dense working program with an expanded second view. This skill is NOT for 3-line forms (use haiku, senryu, or lunes) and NOT for code golf (use esoteric-programming).",
+      "eval_queries": [
+        {"query": "Write a tanka: a 5-line Python program that prints the mean then the median of stdin numbers (the expansion)", "should_trigger": true},
+        {"query": "Write a 5-line tanka that counts words and reveals the rarest word as the second view", "should_trigger": true},
+        {"query": "Give me a 5-line tanka: print the total then the range as the reflection", "should_trigger": true},
+        {"query": "Write a tanka-style 5-line program that shows a result and its deeper view", "should_trigger": true},
+        {"query": "I want a 5-7-5-7-7 tanka: first sum the list, then show the spread", "should_trigger": true},
+        {"query": "Write a 3-line haiku that prints FizzBuzz", "should_trigger": false},
+        {"query": "Write a humorous senryu about a developer's excuses", "should_trigger": false},
+        {"query": "Write a lune with a razor-thin middle line", "should_trigger": false},
+        {"query": "Write the shortest possible golfed reverse", "should_trigger": false},
+        {"query": "Write a 3-line katauta addressed to the data", "should_trigger": false}
+      ]
+    },
+    "senryu": {
+      "description": "Write code as a senryu: a complete, working 3-line program with the haiku's 5-7-5 token rhythm but about human nature — humor, quirks, and the comedy of people, not nature and seasons. Use this skill when the user wants a witty 3-line program, a code joke that actually runs, or dense code about users, habits, bugs, and human behavior. Make sure to use this skill whenever the user mentions senryu, funny code, human-nature code, or wants a 3-line program with a punchline. This skill is NOT for nature/season poems (use haiku), NOT for 5-line forms (use tanka), and NOT for the American 5-3-5 form (use lunes). If the user wants the 5-7-7 half-poem, use katauta.",
+      "eval_queries": [
+        {"query": "Write a senryu: 3-line funny Python code about why estimates are wrong", "should_trigger": true},
+        {"query": "Write a witty 3-line senryu about a developer's commit excuses", "should_trigger": true},
+        {"query": "Give me a senryu code joke that actually runs, in 3 lines", "should_trigger": true},
+        {"query": "Write a 3-line program with a punchline about user behavior (senryu style)", "should_trigger": true},
+        {"query": "A senryu about procrastination: 3 lines, human nature, must run", "should_trigger": true},
+        {"query": "Write a nature haiku in 3 lines", "should_trigger": false},
+        {"query": "Write a 5-line tanka that expands mean with median", "should_trigger": false},
+        {"query": "Write a 3-line lune with a thin middle", "should_trigger": false},
+        {"query": "Write a 6-line sedoka mirror", "should_trigger": false},
+        {"query": "Write production code with error handling and tests", "should_trigger": false}
+      ]
+    },
+    "lunes": {
+      "description": "Write code as a lune: a complete, working 3-line program with the American 5-3-5 token rhythm — a short setup, a razor-thin 3-token middle line that is the punch, and a short landing. Use this skill when the user wants a minimal 3-line program with an abrupt decisive middle, or a tiny one-shot where the middle line does exactly one sharp thing. Make sure to use this skill whenever the user mentions lune, lunes, 5-3-5, or wants a very short dense program with a punchy middle line. This skill is NOT for the Japanese 5-7-5 (use haiku), NOT for the 5-line expanded form (use tanka), and NOT for human-humor forms (use senryu).",
+      "eval_queries": [
+        {"query": "Write a lune: 3 lines with a razor-thin middle that sums a list", "should_trigger": true},
+        {"query": "Write a lunes-style 3-line program with a 3-token punch middle line", "should_trigger": true},
+        {"query": "Give me a 5-3-5 lune that finds the mode in the middle line", "should_trigger": true},
+        {"query": "Write a lune: short setup, one sharp middle operation, short landing", "should_trigger": true},
+        {"query": "I want an American 5-3-5 lune that prints the word count", "should_trigger": true},
+        {"query": "Write a nature haiku 5-7-5", "should_trigger": false},
+        {"query": "Write a humorous senryu about humans", "should_trigger": false},
+        {"query": "Write a 5-line tanka with reflection", "should_trigger": false},
+        {"query": "Write a 3-line katauta 5-7-7 addressed to data", "should_trigger": false},
+        {"query": "Design a minimal microservices architecture with clean separation of concerns", "should_trigger": false}
+      ]
+    },
+    "katauta": {
+      "description": "Write code as a katauta: a 3-line program with the 5-7-7 rhythm — a short opening and a heavier two-line tail — addressed directly to its subject like a half-poem spoken to a lover. Use this skill when the user wants a 3-line program with a long falling ending, or code that speaks directly to its data. Make sure to use this skill whenever the user mentions katauta, katuka, 5-7-7, the half-poem, or a fragment verse addressed to its subject. This skill is NOT for the 5-7-5 forms (use haiku for nature, senryu for humor), NOT for the 5-3-5 form (use lunes), and two katauta make a sedoka when the user wants the pair.",
+      "eval_queries": [
+        {"query": "Write a katauta: 3 lines addressed directly to the data, 5-7-7", "should_trigger": true},
+        {"query": "Write a katauta that tells the list its mode, directly (to you)", "should_trigger": true},
+        {"query": "Give me a 3-line half-poem addressed to its subject (katauta)", "should_trigger": true},
+        {"query": "Write a katauta-style 5-7-7 program with a heavy falling tail", "should_trigger": true},
+        {"query": "A katauta that speaks to the numbers and counts them", "should_trigger": true},
+        {"query": "Write a nature haiku", "should_trigger": false},
+        {"query": "Write a humorous senryu", "should_trigger": false},
+        {"query": "Write a 5-line tanka", "should_trigger": false},
+        {"query": "Write two mirroring question-and-answer stanzas", "should_trigger": false},
+        {"query": "Write the shortest golfed code", "should_trigger": false}
+      ]
+    },
+    "sedoka": {
+      "description": "Write code as a sedoka: a 6-line program in two 3-line stanzas (5-7-7 / 5-7-7 tokens) where the second stanza mirrors the first — a question and its answer, a pass and its reverse, a count and its echo. Use this skill when the user wants a mirrored or response-shaped 6-line program. Make sure to use this skill whenever the user mentions sedoka, 6-line poems, two-stanza programs, 5-7-7, or question-and-response code. This skill is NOT for single 3-line stanzas (use haiku, senryu, lunes, or katauta) and NOT for 5-line forms (use tanka or gogyohka).",
+      "eval_queries": [
+        {"query": "Write a sedoka: 6 lines, two stanzas, sum forward then reverse", "should_trigger": true},
+        {"query": "Write a sedoka where the second stanza answers the first, question and response", "should_trigger": true},
+        {"query": "Give me a mirror sedoka: count words, then echo the rarest", "should_trigger": true},
+        {"query": "Write a 6-line two-stanza program that mirrors the first stanza", "should_trigger": true},
+        {"query": "A sedoka 5-7-7 / 5-7-7: a pass and its reverse pass", "should_trigger": true},
+        {"query": "Write a 3-line haiku", "should_trigger": false},
+        {"query": "Write a 5-line tanka with expansion", "should_trigger": false},
+        {"query": "Write a humorous senryu", "should_trigger": false},
+        {"query": "Write a single 3-line verse addressed to its subject", "should_trigger": false},
+        {"query": "Write a lune with a thin middle", "should_trigger": false}
+      ]
+    },
+    "haibun": {
+      "description": "Write code as a haibun: a flowing, narrative program (the prose — step-by-step code with story-like comments) that ends in a 3-line dense haiku (the moment). Use this skill when the user wants a program that tells a story about its data, a narrated walkthrough that finishes with a poetic summary, or a report that reads like a travel diary. Make sure to use this skill whenever the user mentions haibun, prose-and-haiku, narrated code, or a story-shaped program with a poetic ending. This skill is NOT for pure 3-line forms (use haiku, senryu, lunes, or katauta) and NOT for strict-meter forms (use tanka or sedoka).",
+      "eval_queries": [
+        {"query": "Write a haibun: narrative Python code with story comments ending in a closing poem", "should_trigger": true},
+        {"query": "Write a prose-and-haiku program that walks through log lines and ends with a poetic count", "should_trigger": true},
+        {"query": "Give me a narrated code walkthrough that finishes with a poetic ending", "should_trigger": true},
+        {"query": "Write a haibun-style report about a temperature dataset with a poetic ending", "should_trigger": true},
+        {"query": "A story-shaped program (haibun) that reads stdin and ends in a haiku", "should_trigger": true},
+        {"query": "Write a 3-line haiku", "should_trigger": false},
+        {"query": "Write a 5-line tanka", "should_trigger": false},
+        {"query": "Write a humorous senryu", "should_trigger": false},
+        {"query": "Write a 6-line sedoka mirror", "should_trigger": false},
+        {"query": "Write a lune with a thin middle", "should_trigger": false}
+      ]
+    },
+    "gogyohka": {
+      "description": "Write code as a gogyohka: a 5-line program with no syllable or token counting — five lines, each one natural phrase, one breath per line, free verse for code. Use this skill when the user wants a 5-line program that is free and natural rather than metered, or dense code that breathes. Make sure to use this skill whenever the user mentions gogyohka, five-line poems, free-form five-liners, or one-breath-per-line code. This skill is NOT for the strict 5-7-5-7-7 tanka and NOT for 3-line forms (use haiku, senryu, lunes, or katauta).",
+      "eval_queries": [
+        {"query": "Write a gogyohka: 5 free lines, one breath per line, that sum stdin numbers", "should_trigger": true},
+        {"query": "Write a free-form 5-line gogyohka reporting line and word counts", "should_trigger": true},
+        {"query": "Give me a gogyohka, five natural lines, no meter", "should_trigger": true},
+        {"query": "Write a 5-line one-breath-per-line program (gogyohka style)", "should_trigger": true},
+        {"query": "A free verse gogyohka that reads stdin and reports the total", "should_trigger": true},
+        {"query": "Write a strict 5-7-5-7-7 tanka", "should_trigger": false},
+        {"query": "Write a 3-line haiku", "should_trigger": false},
+        {"query": "Write a 6-line sedoka mirror", "should_trigger": false},
+        {"query": "Write a humorous senryu", "should_trigger": false},
+        {"query": "Write a lune with a thin middle", "should_trigger": false}
+      ]
+    },
+    "steampunk": {
+      "description": "Write code with Victorian-era aesthetics, brass-punk elements, and mechanical computation themes. Use this skill when the user mentions steampunk, Victorian computing, brass mechanics, clockwork, or wants code with industrial revolution aesthetics and gear-driven logic.",
+      "eval_queries": [
+        {"query": "Write a gear mechanism simulator with ASCII art", "should_trigger": true},
+        {"query": "Create a Victorian-era computing engine simulator", "should_trigger": true},
+        {"query": "I want steampunk style code with brass aesthetics", "should_trigger": true},
+        {"query": "Write a steam pressure system with gauges", "should_trigger": true},
+        {"query": "Create a brass clockwork automaton", "should_trigger": true},
+        {"query": "Write a modern web application", "should_trigger": false},
+        {"query": "Create a cloud-native microservice", "should_trigger": false},
+        {"query": "Write a serverless function", "should_trigger": false},
+        {"query": "Help me set up a CI/CD pipeline", "should_trigger": false},
+        {"query": "Create a Docker container configuration", "should_trigger": false}
+      ]
+    },
+    "cosmic-horror": {
+      "description": "Write code inspired by Lovecraftian themes, existential dread, and cosmic uncertainty. Use this skill when the user mentions cosmic horror, Lovecraftian themes, existential dread, or wants code that embodies cosmic uncertainty, forbidden knowledge, and sanity mechanics.",
+      "eval_queries": [
+        {"query": "Write a sanity system for a horror game", "should_trigger": true},
+        {"query": "Create a non-Euclidean geometry simulator", "should_trigger": true},
+        {"query": "I want code with Lovecraftian cosmic horror themes", "should_trigger": true},
+        {"query": "Write a forbidden knowledge tome simulator", "should_trigger": true},
+        {"query": "Create an Eldritch AI that drives users mad", "should_trigger": true},
+        {"query": "Write a normal AI chatbot", "should_trigger": false},
+        {"query": "Create a game scoring system", "should_trigger": false},
+        {"query": "Write a geometry calculation library", "should_trigger": false},
+        {"query": "Help me build a text adventure game", "should_trigger": false},
+        {"query": "Create a player inventory system", "should_trigger": false}
+      ]
+    },
+    "renaissance": {
+      "description": "Write code inspired by Leonardo da Vinci's notebooks, mathematical beauty, and humanist ideals. Use this skill when the user mentions renaissance, da Vinci, mathematical beauty, golden ratio, or wants code that embodies classical aesthetics and the union of art and science.",
+      "eval_queries": [
+        {"query": "Write a golden ratio visualization generator", "should_trigger": true},
+        {"query": "Create a perspective drawing engine", "should_trigger": true},
+        {"query": "I want code inspired by Leonardo da Vinci's notebooks", "should_trigger": true},
+        {"query": "Write a Vitruvian proportions calculator", "should_trigger": true},
+        {"query": "Create mathematical art with classical aesthetics", "should_trigger": true},
+        {"query": "Write a regular calculator", "should_trigger": false},
+        {"query": "Create a standard drawing application", "should_trigger": false},
+        {"query": "Write a number sequence generator", "should_trigger": false},
+        {"query": "Help me with basic math operations", "should_trigger": false},
+        {"query": "Create a simple animation", "should_trigger": false}
+      ]
+    },
+    "zen-calligraphy": {
+      "description": "Write code as calligraphy, with brush strokes, ink flow, and meditative simplicity. Use this skill when the user mentions zen calligraphy, brush strokes, ink art, or wants code that embodies meditative simplicity, Eastern aesthetics, and the art of mindful programming.",
+      "eval_queries": [
+        {"query": "Write a brush stroke generator in ASCII art", "should_trigger": true},
+        {"query": "Create a zen garden simulator", "should_trigger": true},
+        {"query": "I want code with meditative, zen-like simplicity", "should_trigger": true},
+        {"query": "Write an ink drip simulation", "should_trigger": true},
+        {"query": "Create a haiku generator for code comments", "should_trigger": true},
+        {"query": "Write a regular text generator", "should_trigger": false},
+        {"query": "Create a standard farm simulation game", "should_trigger": false},
+        {"query": "Write a poem generator", "should_trigger": false},
+        {"query": "Help me create a meditation app", "should_trigger": false},
+        {"query": "Write a calming UI component", "should_trigger": false}
+      ]
+    }
+  }
+}

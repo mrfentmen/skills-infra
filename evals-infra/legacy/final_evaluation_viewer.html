@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Evaluation Viewer - Skill-Creator Workflow</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .workflow-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .workflow-step.completed {
+            border-top-color: #28a745;
+        }
+        
+        .step-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .step-status {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .skill-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-title {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .comparison-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .comparison-card.baseline {
+            border-left-color: #dc3545;
+        }
+        
+        .comparison-card.with-skill {
+            border-left-color: #28a745;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .improvement-banner {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .improvement-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .test-results {
+            margin-top: 30px;
+        }
+        
+        .test-result {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #dee2e6;
+        }
+        
+        .test-result.passed {
+            border-left-color: #28a745;
+        }
+        
+        .test-result.partial {
+            border-left-color: #ffc107;
+        }
+        
+        .test-result.failed {
+            border-left-color: #dc3545;
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .test-prompt {
+            font-weight: bold;
+            color: #495057;
+            flex: 1;
+        }
+        
+        .grade-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .grade-a { background: #d4edda; color: #155724; }
+        .grade-b { background: #fff3cd; color: #856404; }
+        .grade-c { background: #ffeaa7; color: #856404; }
+        .grade-d { background: #f8d7da; color: #721c24; }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .criterion {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .criterion-pass {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .criterion-fail {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .summary-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .summary-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .summary-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .summary-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .recommendations {
+            margin-top: 30px;
+        }
+        
+        .recommendation {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .recommendation-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Skill Evaluation Viewer</h1>
+            <p>Following the Skill-Creator Workflow for Comprehensive Evaluation</p>
+            <p>Generated: <span id="timestamp"></span></p>
+        </div>
+
+        <div class="workflow-steps">
+            <div class="workflow-step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">Create Test Cases</div>
+                <div class="step-status">✓ Completed</div>
+            </div>
+            <div class="workflow-step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">Run Evaluations</div>
+                <div class="step-status">✓ Completed</div>
+            </div>
+            <div class="workflow-step completed">
+                <div class="step-number">3</div>
+                <div class="step-title">Grade Outputs</div>
+                <div class="step-status">✓ Completed</div>
+            </div>
+            <div class="workflow-step completed">
+                <div class="step-number">4</div>
+                <div class="step-title">Create Benchmark</div>
+                <div class="step-status">✓ Completed</div>
+            </div>
+            <div class="workflow-step completed">
+                <div class="step-number">5</div>
+                <div class="step-title">Generate Viewer</div>
+                <div class="step-status">✓ Completed</div>
+            </div>
+        </div>
+
+        <div class="skill-section">
+            <h2 class="skill-title">Terry Davis Skill Evaluation</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card baseline">
+                    <div class="card-title">Baseline (Without Skill)</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">0.28</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Tests Evaluated</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">A Grades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">C Grades</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-card with-skill">
+                    <div class="card-title">With Skill</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">0.68</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Tests Evaluated</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">A Grades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">B Grades</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="improvement-banner">
+                <div class="improvement-value">+40.0% Improvement</div>
+                <div>The skill significantly improves code quality and style adherence</div>
+            </div>
+            
+            <div class="test-results">
+                <h3>Test Results Comparison</h3>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 1: Write a Terry Davis style hello world program in Python with cosmic variable names</div>
+                        <div>
+                            <span class="grade-badge grade-d">Baseline: D</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No cosmic variables</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has cosmic variables</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No religious comments</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has religious comments</div>
+                    </div>
+                </div>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 2: Create a sorting algorithm in C with goto spaghetti and recursive main functions</div>
+                        <div>
+                            <span class="grade-badge grade-c">Baseline: C</span>
+                            <span class="grade-badge grade-a">With Skill: A</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No cosmic variables</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has cosmic variables</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No religious comments</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has religious comments</div>
+                        <div class="criterion criterion-pass">✓ Baseline: Has goto patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has goto patterns</div>
+                    </div>
+                </div>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 3: Write a JavaScript function that uses eval for compile-time code injection and prototype manipulation</div>
+                        <div>
+                            <span class="grade-badge grade-c">Baseline: C</span>
+                            <span class="grade-badge grade-a">With Skill: A</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No cosmic variables</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has cosmic variables</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No religious comments</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has religious comments</div>
+                        <div class="criterion criterion-pass">✓ Baseline: Has eval patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has eval patterns</div>
+                    </div>
+                </div>
+                
+                <div class="test-result partial">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 4: Implement a linked list in Python with HolyC-inspired syntax and religious variable names</div>
+                        <div>
+                            <span class="grade-badge grade-d">Baseline: D</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No cosmic variables</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has cosmic variables</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No religious comments</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has religious comments</div>
+                    </div>
+                </div>
+                
+                <div class="test-result partial">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 5: Create a web server in Node.js with Terry Davis anti-bloat philosophy - no frameworks, raw HTTP</div>
+                        <div>
+                            <span class="grade-badge grade-d">Baseline: D</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No cosmic variables</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has cosmic variables</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No religious comments</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has religious comments</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skill-section">
+            <h2 class="skill-title">Psych Skill Evaluation</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card baseline">
+                    <div class="card-title">Baseline (Without Skill)</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">0.36</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Tests Evaluated</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">B Grades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">D Grades</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-card with-skill">
+                    <div class="card-title">With Skill</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">0.68</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Tests Evaluated</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">A Grades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">B Grades</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="improvement-banner">
+                <div class="improvement-value">+32.0% Improvement</div>
+                <div>The skill significantly enhances psychedelic programming patterns</div>
+            </div>
+            
+            <div class="test-results">
+                <h3>Test Results Comparison</h3>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 1: Write a psychedelic Mandelbrot set generator in Python that produces ASCII art</div>
+                        <div>
+                            <span class="grade-badge grade-c">Baseline: C</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ Baseline: Has visual output</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has visual output</div>
+                    </div>
+                </div>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 2: Create a cellular automata simulation in JavaScript that evolves complex patterns</div>
+                        <div>
+                            <span class="grade-badge grade-d">Baseline: D</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has fractal patterns</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No psychedelic elements</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has psychedelic elements</div>
+                    </div>
+                </div>
+                
+                <div class="test-result passed">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 3: Implement a genetic algorithm in C that evolves solutions to a fitness function</div>
+                        <div>
+                            <span class="grade-badge grade-b">Baseline: B</span>
+                            <span class="grade-badge grade-a">With Skill: A</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ Baseline: Has emergent behavior</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has emergent behavior</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No psychedelic elements</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has psychedelic elements</div>
+                    </div>
+                </div>
+                
+                <div class="test-result partial">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 4: Write a quine (self-replicating program) in Python with psychedelic variable names</div>
+                        <div>
+                            <span class="grade-badge grade-d">Baseline: D</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-fail">✗ Baseline: No fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has fractal patterns</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No psychedelic elements</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has psychedelic elements</div>
+                    </div>
+                </div>
+                
+                <div class="test-result partial">
+                    <div class="test-header">
+                        <div class="test-prompt">Test 5: Create a recursive fractal tree generator in JavaScript with emergent complexity</div>
+                        <div>
+                            <span class="grade-badge grade-c">Baseline: C</span>
+                            <span class="grade-badge grade-b">With Skill: B</span>
+                        </div>
+                    </div>
+                    <div class="criteria-grid">
+                        <div class="criterion criterion-pass">✓ Baseline: Has fractal patterns</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has fractal patterns</div>
+                        <div class="criterion criterion-fail">✗ Baseline: No psychedelic elements</div>
+                        <div class="criterion criterion-pass">✓ With Skill: Has psychedelic elements</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-section">
+            <h2 class="summary-title">Evaluation Summary</h2>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Terry Davis Skill</h3>
+                    <p><strong>Average Improvement:</strong> +40.0%</p>
+                    <p><strong>Best Performance:</strong> Sorting algorithm with goto spaghetti (Score: 0.8)</p>
+                    <p><strong>Weakest Area:</strong> Playful style (needs more "blessed" and "temple" comments)</p>
+                    <p><strong>Strengths:</strong> Cosmic variables, religious comments, unconventional patterns</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Psych Skill</h3>
+                    <p><strong>Average Improvement:</strong> +32.0%</p>
+                    <p><strong>Best Performance:</strong> Genetic algorithm in C (Score: 1.0)</p>
+                    <p><strong>Weakest Area:</strong> Emergent behavior (needs more evolution/complexity patterns)</p>
+                    <p><strong>Strengths:</strong> Fractal patterns, psychedelic elements, visual output</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Overall Assessment</h3>
+                    <p><strong>Both Skills:</strong> Show significant improvement over baseline</p>
+                    <p><strong>Key Finding:</strong> Skills successfully inject domain-specific patterns</p>
+                    <p><strong>Recommendation:</strong> Ready for real-world testing with AI agents</p>
+                </div>
+            </div>
+            
+            <div class="recommendations">
+                <h3>Recommendations for Improvement</h3>
+                
+                <div class="recommendation">
+                    <div class="recommendation-icon">🎯</div>
+                    <div>Enhance Terry Davis skill with more "playful style" examples - add more "blessed", "temple", and "WARNING" comments</div>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-icon">🧬</div>
+                    <div>Enhance Psych skill with more "emergent behavior" patterns - add cellular automata and evolutionary algorithm examples</div>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-icon">🧪</div>
+                    <div>Test with real AI agents (Claude, Codex) to validate actual output quality</div>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-icon">📦</div>
+                    <div>Package skills for distribution on GitHub or skill marketplaces</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Skill Evaluation System following Skill-Creator Workflow</p>
+            <p>View <a href="skills/README.md">Documentation</a> | <a href="skills/SHOWCASE.md">Showcase</a> | <a href="skills/evaluation_viewer.html">Simple Viewer</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Set timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>

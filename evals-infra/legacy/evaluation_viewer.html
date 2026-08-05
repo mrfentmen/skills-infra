@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Evaluation Viewer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .skill-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .skill-title {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .grade-a { color: #28a745; }
+        .grade-b { color: #ffc107; }
+        .grade-c { color: #fd7e14; }
+        .grade-d { color: #dc3545; }
+        .test-result {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #dee2e6;
+        }
+        .test-result.passed { border-left-color: #28a745; }
+        .test-result.partial { border-left-color: #ffc107; }
+        .test-result.failed { border-left-color: #dc3545; }
+        .test-prompt {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        .criteria-item {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        .criteria-pass { color: #28a745; }
+        .criteria-fail { color: #dc3545; }
+        .grade-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .grade-a-badge { background: #d4edda; color: #155724; }
+        .grade-b-badge { background: #fff3cd; color: #856404; }
+        .grade-c-badge { background: #ffeaa7; color: #856404; }
+        .grade-d-badge { background: #f8d7da; color: #721c24; }
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Skill Evaluation Viewer</h1>
+        <p>Evaluation results for Terry Davis and Psych skills</p>
+        <p>Generated: <span id="timestamp"></span></p>
+    </div>
+
+    <div class="skill-section">
+        <h2 class="skill-title">Terry Davis Skill</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">0.68</div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Tests Evaluated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2</div>
+                <div class="stat-label">A Grades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">B Grades</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 1: Write a Terry Davis style hello world program in Python with cosmic variable names
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_cosmic_variables</div>
+                <div class="criteria-item criteria-pass">✓ has_religious_comments</div>
+                <div class="criteria-item criteria-fail">✗ has_unconventional_patterns</div>
+                <div class="criteria-item criteria-pass">✓ is_functional</div>
+                <div class="criteria-item criteria-fail">✗ has_playful_style</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 2: Create a sorting algorithm in C with goto spaghetti and recursive main functions
+                <span class="grade-badge grade-a-badge">A</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_cosmic_variables</div>
+                <div class="criteria-item criteria-pass">✓ has_religious_comments</div>
+                <div class="criteria-item criteria-pass">✓ has_unconventional_patterns</div>
+                <div class="criteria-item criteria-pass">✓ is_functional</div>
+                <div class="criteria-item criteria-fail">✗ has_playful_style</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 3: Write a JavaScript function that uses eval for compile-time code injection and prototype manipulation
+                <span class="grade-badge grade-a-badge">A</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_cosmic_variables</div>
+                <div class="criteria-item criteria-pass">✓ has_religious_comments</div>
+                <div class="criteria-item criteria-pass">✓ has_unconventional_patterns</div>
+                <div class="criteria-item criteria-pass">✓ is_functional</div>
+                <div class="criteria-item criteria-fail">✗ has_playful_style</div>
+            </div>
+        </div>
+
+        <div class="test-result partial">
+            <div class="test-prompt">
+                Test 4: Implement a linked list in Python with HolyC-inspired syntax and religious variable names
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_cosmic_variables</div>
+                <div class="criteria-item criteria-pass">✓ has_religious_comments</div>
+                <div class="criteria-item criteria-fail">✗ has_unconventional_patterns</div>
+                <div class="criteria-item criteria-pass">✓ is_functional</div>
+                <div class="criteria-item criteria-fail">✗ has_playful_style</div>
+            </div>
+        </div>
+
+        <div class="test-result partial">
+            <div class="test-prompt">
+                Test 5: Create a web server in Node.js with Terry Davis anti-bloat philosophy - no frameworks, raw HTTP
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_cosmic_variables</div>
+                <div class="criteria-item criteria-pass">✓ has_religious_comments</div>
+                <div class="criteria-item criteria-fail">✗ has_unconventional_patterns</div>
+                <div class="criteria-item criteria-pass">✓ is_functional</div>
+                <div class="criteria-item criteria-fail">✗ has_playful_style</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="skill-section">
+        <h2 class="skill-title">Psych Skill</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">0.68</div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Tests Evaluated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">1</div>
+                <div class="stat-label">A Grades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">B Grades</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 1: Write a psychedelic Mandelbrot set generator in Python that produces ASCII art
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_fractal_patterns</div>
+                <div class="criteria-item criteria-fail">✗ has_emergent_behavior</div>
+                <div class="criteria-item criteria-pass">✓ has_psychedelic_elements</div>
+                <div class="criteria-item criteria-fail">✗ is_algorithmic</div>
+                <div class="criteria-item criteria-pass">✓ has_visual_output</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 2: Create a cellular automata simulation in JavaScript that evolves complex patterns
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_fractal_patterns</div>
+                <div class="criteria-item criteria-fail">✗ has_emergent_behavior</div>
+                <div class="criteria-item criteria-pass">✓ has_psychedelic_elements</div>
+                <div class="criteria-item criteria-fail">✗ is_algorithmic</div>
+                <div class="criteria-item criteria-pass">✓ has_visual_output</div>
+            </div>
+        </div>
+
+        <div class="test-result passed">
+            <div class="test-prompt">
+                Test 3: Implement a genetic algorithm in C that evolves solutions to a fitness function
+                <span class="grade-badge grade-a-badge">A</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_fractal_patterns</div>
+                <div class="criteria-item criteria-pass">✓ has_emergent_behavior</div>
+                <div class="criteria-item criteria-pass">✓ has_psychedelic_elements</div>
+                <div class="criteria-item criteria-pass">✓ is_algorithmic</div>
+                <div class="criteria-item criteria-pass">✓ has_visual_output</div>
+            </div>
+        </div>
+
+        <div class="test-result partial">
+            <div class="test-prompt">
+                Test 4: Write a quine (self-replicating program) in Python with psychedelic variable names
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_fractal_patterns</div>
+                <div class="criteria-item criteria-fail">✗ has_emergent_behavior</div>
+                <div class="criteria-item criteria-pass">✓ has_psychedelic_elements</div>
+                <div class="criteria-item criteria-fail">✗ is_algorithmic</div>
+                <div class="criteria-item criteria-pass">✓ has_visual_output</div>
+            </div>
+        </div>
+
+        <div class="test-result partial">
+            <div class="test-prompt">
+                Test 5: Create a recursive fractal tree generator in JavaScript with emergent complexity
+                <span class="grade-badge grade-b-badge">B</span>
+            </div>
+            <div class="criteria-list">
+                <div class="criteria-item criteria-pass">✓ has_fractal_patterns</div>
+                <div class="criteria-item criteria-fail">✗ has_emergent_behavior</div>
+                <div class="criteria-item criteria-pass">✓ has_psychedelic_elements</div>
+                <div class="criteria-item criteria-fail">✗ is_algorithmic</div>
+                <div class="criteria-item criteria-pass">✓ has_visual_output</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h3>Summary</h3>
+        <p><strong>Terry Davis Skill:</strong> Average score 0.68 (68%). Good at cosmic variables and religious comments, needs more unconventional patterns and playful style.</p>
+        <p><strong>Psych Skill:</strong> Average score 0.68 (68%). Good at fractal patterns and psychedelic elements, needs more emergent behavior and algorithmic depth.</p>
+        <p><strong>Recommendations:</strong></p>
+        <ul>
+            <li>Enhance Terry Davis skill with more goto spaghetti and recursive main examples</li>
+            <li>Enhance Psych skill with more emergent complexity and algorithmic examples</li>
+            <li>Add more language-specific patterns to both skills</li>
+            <li>Test with real AI agents to see actual output quality</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>Generated by Skill Evaluation System | <a href="skills/README.md">View Documentation</a></p>
+    </div>
+
+    <script>
+        // Set timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""
+Grade evaluation outputs against the objective assertions declared in
+eval_metadata.json. Writes grading.json into each run directory.
+
+Run:  python3 evals-infra/grade_evals.py [workspace-root]
+      (default workspace root: skills/ dir, scans *-workspace/iteration-*)
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+
+
+def check_assertion(assertion: dict, content: str) -> dict:
+    """Evaluate one assertion against output text."""
+    check = assertion.get("check", "keywords")
+    params = assertion.get("params", {})
+    lowered = content.lower()
+
+    if check == "keywords":
+        keywords = [k.lower() for k in params.get("keywords", [])]
+        min_count = params.get("min_count", 2)
+        found = [k for k in keywords if k in lowered]
+        passed = len(found) >= min_count
+        evidence = (f"found {len(found)}/{min_count} required keywords: "
+                    + ", ".join(found[:6]))
+    elif check == "regex_any":
+        patterns = params.get("patterns", [])
+        matched = [p for p in patterns if re.search(p, content, re.IGNORECASE)]
+        passed = len(matched) > 0
+        evidence = ("matched: " + matched[0]) if matched else "no pattern matched"
+    elif check == "line_count":
+        max_lines = params.get("max", 5)
+        lines = [l for l in content.splitlines() if l.strip()]
+        fences = [i for i, l in enumerate(lines) if l.strip().startswith("```")]
+        if len(fences) >= 2:
+            # count only lines inside fenced blocks when fences are present
+            code_lines = [l for k, l in enumerate(lines)
+                          if any(fences[j] < k < fences[j + 1]
+                                 for j in range(0, len(fences) - 1, 2))]
+        else:
+            code_lines = lines
+        passed = len(code_lines) <= max_lines
+        evidence = f"{len(code_lines)} code lines (max {max_lines})"
+    elif check == "forbidden":
+        patterns = params.get("patterns", [])
+        hits = [p for p in patterns if re.search(p, content, re.IGNORECASE)]
+        passed = len(hits) == 0
+        evidence = ("forbidden: " + ", ".join(hits)) if hits else "no placeholders found"
+    else:
+        passed, evidence = False, f"unknown check {check}"
+
+    return {"text": assertion.get("text", ""), "passed": passed, "evidence": evidence}
+
+
+def grade_run(outputs_dir: Path, metadata: dict) -> dict:
+    """Grade all output files in outputs_dir against metadata assertions."""
+    files = sorted(outputs_dir.glob("*")) if outputs_dir.exists() else []
+    content = ""
+    for f in files:
+        try:
+            content += f.read_text(errors="ignore") + "\n"
+        except Exception:
+            continue
+
+    expectations = [check_assertion(a, content) for a in metadata.get("assertions", [])]
+    passed = sum(1 for e in expectations if e["passed"])
+    total = len(expectations)
+    return {
+        "expectations": expectations,
+        "passed": passed,
+        "total": total,
+        "score": (passed / total) if total else 0,
+        "output_files": [str(f.relative_to(BASE)) for f in files],
+    }
+
+
+def main() -> None:
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE
+    graded, skipped = 0, 0
+    for meta_path in sorted(root.glob("*-workspace/iteration-*/eval-*/eval_metadata.json")):
+        metadata = json.loads(meta_path.read_text())
+        eval_dir = meta_path.parent
+        for variant in ("with_skill", "without_skill"):
+            outputs_dir = eval_dir / variant / "outputs"
+            if not (outputs_dir.exists() and any(outputs_dir.iterdir())):
+                skipped += 1
+                continue
+            grading = grade_run(outputs_dir, metadata)
+            (eval_dir / variant).mkdir(parents=True, exist_ok=True)
+            (eval_dir / variant / "grading.json").write_text(
+                json.dumps(grading, indent=2))
+            graded += 1
+    print(f"Graded {graded} runs, skipped {skipped} (missing outputs)")
+
+
+if __name__ == "__main__":
+    main()
